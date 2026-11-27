@@ -2787,7 +2787,8 @@
   "price": {
     "uzsApprox": "≈ {amount} UZS",
     "sum": "{amount} UZS",
-    "approx": "≈ {price}"
+    "approx": "≈ {price}",
+    "usd": "${amount} USD"
   },
   "legalPage": {
     "updated": "Version of {date}",

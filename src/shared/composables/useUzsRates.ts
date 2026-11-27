@@ -1,5 +1,6 @@
 import { useReferencesRepository } from '~/search_engine/repositories/references.repository'
 import type { IUzsRates } from '~/search_engine/contracts/references'
+import { formatNumber } from '~/shared/utils/format'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -31,8 +32,7 @@ export const useUzsRates = () => {
     return rate ? Math.round((money.amount * rate) / ROUND_TO) * ROUND_TO : null
   }
 
-  const amount = (value: number) =>
-    new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(value)
+  const amount = (value: number) => formatNumber(value, locale.value, { maximumFractionDigits: 0 })
 
   const approxUzs = (money: IMoneyLike): string => {
     if (money.currency === 'UZS') return ''

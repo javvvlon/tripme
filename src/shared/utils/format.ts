@@ -3,12 +3,21 @@ import type { Money } from '~/search_engine/contracts/search'
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
  */
+const GROUP_SPACE = '\u00A0'
+
+export function formatNumber(value: number, locale = 'ru', options: Intl.NumberFormatOptions = {}): string {
+  return new Intl.NumberFormat(locale, options)
+    .formatToParts(value)
+    .map(part => (part.type === 'group' ? GROUP_SPACE : part.value))
+    .join('')
+}
+
 export function formatMoney(money: Money, locale = 'ru'): string {
-  return new Intl.NumberFormat(locale, {
+  return formatNumber(money.amount, locale, {
     style: 'currency',
     currency: money.currency,
     maximumFractionDigits: 0,
-  }).format(money.amount)
+  })
 }
 
 export function formatCompactAmount(amount: number, locale = 'ru'): string {

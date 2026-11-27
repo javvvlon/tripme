@@ -278,7 +278,7 @@
     "hotelNothing": "Bunday mehmonxona operatorlarda yo‘q"
   },
   "results": {
-    "headline": "Turlar {destination}, {dates}, {price} dan",
+    "headline": "Turlar {destination}, {dates}, {price}dan",
     "route": "{from} dan {to} ga",
     "allTours": "Barcha turlar",
     "anywhere": "barcha yo‘nalishlar",
@@ -312,7 +312,7 @@
     "daysAll": "Barcha sanalar",
     "daysCheapest": "Eng arzon",
     "dayEmpty": "tur yo‘q",
-    "priceFrom": "{price} dan",
+    "priceFrom": "{price}dan",
     "departure": "Jo‘nash",
     "returnOn": "qaytish {date}",
     "perPerson": "≈ kishi boshiga {price}",
@@ -356,14 +356,14 @@
     },
     "modes": {
       "hotels": {
-        "headline": "Mehmonxonalar {destination}, {dates}, {price} dan",
+        "headline": "Mehmonxonalar {destination}, {dates}, {price}dan",
         "headlineBare": "Mehmonxonalar {destination}, {dates}",
         "crumb": "Mehmonxonalar: {to}",
         "seoTitle": "Mehmonxonalar — {destination} · TripMe",
         "days": "Kirish kuni bo‘yicha narxlar"
       },
       "excursions": {
-        "headline": "Ekskursion turlar {destination}, {dates}, {price} dan",
+        "headline": "Ekskursion turlar {destination}, {dates}, {price}dan",
         "headlineBare": "Ekskursion turlar {destination}, {dates}",
         "crumb": "Ekskursiyalar: {to}",
         "seoTitle": "Ekskursiyalar — {destination} · TripMe",
@@ -2787,7 +2787,8 @@
   "price": {
     "uzsApprox": "≈ {amount} so‘m",
     "sum": "{amount} so‘m",
-    "approx": "≈ {price}"
+    "approx": "≈ {price}",
+    "usd": "{amount} $"
   },
   "legalPage": {
     "updated": "{date} tahriri",

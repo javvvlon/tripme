@@ -1,7 +1,7 @@
 import type { Tour } from '~/search_engine/models/Tour'
 import type { IMoneyLike } from '~/shared/composables/useUzsRates'
 import { useUzsRates } from '~/shared/composables/useUzsRates'
-import { formatMoney } from '~/shared/utils/format'
+import { formatMoney, formatNumber } from '~/shared/utils/format'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -12,14 +12,15 @@ export const useTourPrice = () => {
   const { t, locale } = useI18n()
   const { toUzs } = useUzsRates()
 
-  const amount = (value: number): string =>
-    new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(value)
+  const amount = (value: number): string => formatNumber(value, locale.value, { maximumFractionDigits: 0 })
 
   const compact = (value: number): string =>
     new Intl.NumberFormat(locale.value, { notation: 'compact', maximumFractionDigits: 1 }).format(value)
 
   const foreign = (money: IMoneyLike): string =>
-    formatMoney({ amount: money.amount, currency: money.currency as 'USD' }, locale.value)
+    money.currency === 'USD'
+      ? t('price.usd', { amount: amount(money.amount) })
+      : formatMoney({ amount: money.amount, currency: money.currency as 'USD' }, locale.value)
 
   const sum = (value: number): string => t('price.sum', { amount: amount(value) })
 
