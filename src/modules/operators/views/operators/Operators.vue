@@ -74,6 +74,7 @@
                 <div class="tm-cms-operators__grid">
                     <Input v-model="draft.name" dense :label="t('cms.operators.fields.name')" />
                     <Input v-model="draft.siteUrl" dense :label="t('cms.operators.fields.siteUrl')" :tip="t('cms.operators.tips.siteUrl')" placeholder="https://" />
+                    <Input v-model="draft.tin" dense inputmode="numeric" :label="t('cms.operators.fields.tin')" :tip="t('cms.operators.tips.tin')" placeholder="123456789" />
                 </div>
 
                 <div class="tm-cms-operators__field">

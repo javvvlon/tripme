@@ -14,6 +14,7 @@ const blank = (): IOperatorDraft => ({
   apiKey: '',
   apiSecret: '',
   note: '',
+  tin: '',
 })
 
 export const useOperators = () => {
@@ -53,6 +54,7 @@ export const useOperators = () => {
       apiKey: '',
       apiSecret: '',
       note: operator.note,
+      tin: operator.tin ?? '',
     })
 
     error.value = ''

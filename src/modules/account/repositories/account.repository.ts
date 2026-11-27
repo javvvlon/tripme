@@ -3,6 +3,7 @@ import type { IUserRaw } from '~/modules/auth/models/User'
 import { toE164 } from '~/shared/helpers/phone'
 import type {
   ICustomerEsim, ICustomerOrder, ICustomerOrderDetail, ICustomerRequest, IPasswordDraft, IProfileDraft, ITraveller, ITravellerDraft,
+  IUzumCheck, IUzumOffer, IUzumStart, UzumPayKind,
 } from '../contracts/account'
 import type { AnyObject } from '~/shared/contracts/data'
 
@@ -81,7 +82,17 @@ export const useAccountRepository = () => {
     await http.call<void>('Account', 'removeDocument', { id })
   }
 
+  const uzumOffer = async (orderId: string): Promise<IUzumOffer> =>
+    (await http.call<IUzumOffer>('Account', 'uzumOffer', { id: orderId })).data
+
+  const uzumStart = async (orderId: string, kind: UzumPayKind, locale: string): Promise<IUzumStart> =>
+    (await http.call<IUzumStart>('Account', 'uzumStart', { id: orderId }, { kind, locale } as AnyObject)).data
+
+  const uzumCheck = async (orderId: string, number: string): Promise<IUzumCheck> =>
+    (await http.call<IUzumCheck>('Account', 'uzumCheck', { id: orderId, number })).data
+
   return {
+    uzumOffer, uzumStart, uzumCheck,
     uploadDocument, removeDocument,
     orders, order, updateProfile, changePassword, requests, esims,
     travellers, saveTraveller, removeTraveller, sendPhoneCode, verifyPhone, deleteAccount,

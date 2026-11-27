@@ -44,5 +44,15 @@ export const useFinanceRepository = () => {
     return response.data
   }
 
-  return { overview, record, reverse, setDeposit }
+  const refundUzum = async (paymentId: string, amountUzs: number): Promise<void> => {
+    await http.call<unknown>('Finance', 'refundUzum', { id: paymentId }, { amount_uzs: amountUzs } as AnyObject)
+  }
+
+  const uzumRefundable = async (paymentId: string): Promise<{ refunded_uzs: number, refundable_uzs: number }> =>
+    (await http.call<{ refunded_uzs: number, refundable_uzs: number }>('Finance', 'uzumRefundable', { id: paymentId })).data
+
+  const setBalanceDue = async (orderId: string, date: string | null): Promise<IFinanceRaw> =>
+    (await http.call<IFinanceRaw>('Finance', 'setBalanceDue', { id: orderId }, { date } as AnyObject)).data
+
+  return { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable }
 }

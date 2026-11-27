@@ -47,7 +47,7 @@
                 {{ t('cms.finance.missingRates', { n: finance.missing_rates }) }}
             </p>
 
-            <div class="tm-finance__deposit">
+            <div v-if="!finance.legacy_paid && !['paid', 'overpaid'].includes(finance.payment_status)" class="tm-finance__deposit">
                 <div class="tm-finance__deposit-row">
                     <span>
                         {{ t('cms.finance.deposit', { percent: finance.deposit_percent }) }}
@@ -68,6 +68,25 @@
                     <Button type="button" size="sm" variant="ghost" @click="editingDeposit = false">{{ t('common.cancel') }}</Button>
                 </div>
                 <button v-else type="button" class="tm-finance__link" @click="editDeposit">{{ t('cms.finance.depositEdit') }}</button>
+
+                <div class="tm-finance__due">
+                    <div class="tm-finance__deposit-row">
+                        <span>{{ t('cms.finance.dueTitle') }}</span>
+                        <span :class="finance.balance_due?.overdue ? 'tm-finance__due-late' : 'tm-finance__muted'">
+                            {{ finance.balance_due ? dueLabel : t('cms.finance.dueNone') }}
+                            <template v-if="finance.balance_due?.overdue"> · {{ t('cms.finance.dueOverdue') }}</template>
+                        </span>
+                    </div>
+                    <p v-if="finance.balance_due?.source === 'default'" class="tm-finance__muted">{{ t('cms.finance.dueDefault', { days: 14 }) }}</p>
+
+                    <div v-if="editingDue" class="tm-finance__deposit-edit">
+                        <Input v-model="dueDraft" type="date" :label="t('cms.finance.dueLabel')" />
+                        <Button type="button" size="sm" :disabled="busy || !dueDraft" @click="saveDue()">{{ t('cms.save') }}</Button>
+                        <Button v-if="finance.balance_due?.source === 'manager'" type="button" size="sm" variant="ghost" :disabled="busy" @click="saveDue(true)">{{ t('cms.finance.dueReset') }}</Button>
+                        <Button type="button" size="sm" variant="ghost" @click="editingDue = false">{{ t('common.cancel') }}</Button>
+                    </div>
+                    <button v-else type="button" class="tm-finance__link" @click="editDue">{{ finance.balance_due?.source === 'manager' ? t('cms.finance.dueEdit') : t('cms.finance.dueSet') }}</button>
+                </div>
             </div>
 
             <div class="tm-finance__payments">
@@ -81,6 +100,7 @@
                             <span class="tm-finance__payment-title">
                                 {{ row.title }}
                                 <span v-if="row.reversed" class="tm-finance__tag">{{ t('cms.finance.reversed') }}</span>
+                                <span v-if="row.refundTag" class="tm-finance__tag">{{ row.refundTag }}</span>
                             </span>
                             <span class="tm-finance__muted">{{ row.meta }}</span>
                             <span v-if="row.note" class="tm-finance__muted">{{ row.note }}</span>
@@ -89,6 +109,9 @@
                                 <button v-if="row.canReverse" type="button" class="tm-finance__link is-danger" :disabled="busy" @click="undo(row)">
                                     {{ t('cms.finance.reverse') }}
                                 </button>
+                                <button v-if="row.canRefund && refunding !== row.uuid" type="button" class="tm-finance__link is-danger" :disabled="busy" @click="openRefund(row)">
+                                    {{ t('cms.finance.uzumRefund') }}
+                                </button>
                             </span>
                         </div>
 
@@ -96,6 +119,19 @@
                             <span>{{ row.main }}</span>
                             <span v-if="row.sub" class="tm-finance__muted">{{ row.sub }}</span>
                         </div>
+
+                        <form v-if="refunding === row.uuid" class="tm-finance__refund" @submit.prevent="submitRefund(row)">
+                            <div class="tm-finance__refund-row">
+                                <PriceInput v-model="refundDraft" :label="t('cms.finance.uzumRefundAmount')" :currency="t('cms.finance.sum')" class="tm-finance__refund-amount" />
+                                <div class="tm-finance__refund-actions">
+                                    <Button type="submit" variant="danger" :loading="busy" :disabled="!refundDraft">{{ t('cms.finance.uzumRefundConfirm') }}</Button>
+                                    <Button type="button" variant="secondary" :disabled="busy" @click="closeRefund">{{ t('cms.finance.cancel') }}</Button>
+                                </div>
+                            </div>
+                            <p class="tm-finance__refund-meta">
+                                {{ refundLeft?.refunded ? t('cms.finance.uzumRefunded', { done: sum(refundLeft.refunded), left: sum(refundLeft.left) }) : t('cms.finance.uzumRefundHint') }}
+                            </p>
+                        </form>
                     </li>
                 </ul>
             </div>
@@ -173,7 +209,8 @@ const { t } = useI18n()
 
 const {
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
-    needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft,
+    refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
+    needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft, editingDue, dueDraft, dueLabel, editDue, saveDue,
     sum, openForm, pickReceipt, submit, undo, editDeposit, saveDeposit, reload,
 } = useOrderFinance(props, next => props.onChanged?.(next))
 

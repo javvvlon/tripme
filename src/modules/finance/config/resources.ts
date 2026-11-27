@@ -11,5 +11,8 @@ export const resource: IResource = {
     recordPayment: { url: 'cms/orders/:id/payments', method: 'POST' },
     reversePayment: { url: 'cms/payments/:id/reverse', method: 'POST' },
     setDeposit: { url: 'cms/orders/:id/deposit', method: 'PATCH' },
+    setBalanceDue: { url: 'cms/orders/:id/balance-due', method: 'PATCH' },
+    refundUzum: { url: 'cms/uzum/payments/:id/refund', method: 'POST' },
+    uzumRefundable: { url: 'cms/uzum/payments/:id', method: 'GET' },
   },
 }

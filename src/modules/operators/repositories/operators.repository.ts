@@ -27,6 +27,7 @@ export const useOperatorsRepository = () => {
       api_base_url: draft.apiBaseUrl.trim(),
       api_login: draft.apiLogin.trim(),
       note: draft.note.trim(),
+      tin: draft.tin.replace(/\s/g, ''),
     }
 
     if (draft.apiKey.trim()) body.api_key = draft.apiKey.trim()

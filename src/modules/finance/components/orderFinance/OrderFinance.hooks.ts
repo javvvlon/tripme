@@ -1,5 +1,5 @@
 import { useFinanceRepository } from '~/modules/finance/repositories'
-import { CUSTOMER_DIRECTIONS, MIN_DEPOSIT_PERCENT, PAYMENT_CURRENCIES, PAYMENT_DIRECTIONS, PAYMENT_METHODS } from '~/modules/finance/contracts/finance'
+import { CUSTOMER_DIRECTIONS, MIN_DEPOSIT_PERCENT, PAYMENT_CURRENCIES, PAYMENT_DIRECTIONS, PAYMENT_METHODS, UZUM_METHOD } from '~/modules/finance/contracts/finance'
 import { today } from '~/shared/helpers/dates'
 import type { IFinanceRaw, IPaymentDraft, IPaymentRaw } from '~/modules/finance/contracts/finance'
 import type { IOrderFinanceProps } from './OrderFinance.d'
@@ -12,7 +12,7 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
   const { failed, saved } = useToast()
   const { ask } = useConfirm()
   const { rates } = useUzsRates()
-  const { overview, record, reverse, setDeposit } = useFinanceRepository()
+  const { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable } = useFinanceRepository()
 
   const finance = ref<IFinanceRaw | null>(null)
   const loading = ref(true)
@@ -20,6 +20,11 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
   const paying = ref(false)
   const editingDeposit = ref(false)
   const depositDraft = ref('')
+  const editingDue = ref(false)
+  const dueDraft = ref('')
+  const refunding = ref<string | null>(null)
+  const refundDraft = ref<number | null>(null)
+  const refundLeft = ref<{ refunded: number, left: number } | null>(null)
 
   const blank = (): IPaymentDraft => ({
     direction: 'customer_in',
@@ -106,8 +111,65 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     main: payment.currency === 'UZS' ? sum(payment.amount_uzs) : `${plain(payment.amount)} ${payment.currency}`,
     sub: payment.currency === 'UZS' ? '' : t('cms.finance.paymentUzs', { amount: sum(payment.amount_uzs), rate: plain(payment.fx_rate) }),
     outgoing: payment.direction === 'supplier_out' || payment.direction === 'customer_refund',
-    canReverse: Boolean(finance.value?.can_reverse) && !payment.reverses && !payment.reversed,
+    canReverse: Boolean(finance.value?.can_reverse) && !payment.system && !payment.reverses && !payment.reversed,
+    canRefund: Boolean(finance.value?.can_reverse) && payment.method === UZUM_METHOD && payment.direction === 'customer_in' && !payment.reverses && !payment.reversed && (payment.refundable_uzs ?? 0) > 0,
+    refundTag: !payment.refunded_uzs
+      ? ''
+      : (payment.refundable_uzs ?? 0) <= 0
+          ? t('cms.finance.uzumRefundedFull')
+          : t('cms.finance.uzumRefundedPart', { done: sum(payment.refunded_uzs), total: sum(payment.amount_uzs) }),
   })))
+
+  async function openRefund(payment: IPaymentRaw) {
+    refunding.value = payment.uuid
+    refundDraft.value = null
+    refundLeft.value = null
+
+    try {
+      const state = await uzumRefundable(payment.uuid)
+
+      refundLeft.value = { refunded: state.refunded_uzs, left: state.refundable_uzs }
+      refundDraft.value = state.refundable_uzs || null
+    }
+    catch (e) {
+      failed(e)
+      closeRefund()
+    }
+  }
+
+  function closeRefund() {
+    refunding.value = null
+    refundDraft.value = null
+    refundLeft.value = null
+  }
+
+  async function submitRefund(payment: IPaymentRaw) {
+    const amount = refundDraft.value ?? 0
+
+    if (!(amount > 0)) return
+
+    if (!await ask({
+      title: t('cms.finance.uzumRefundTitle'),
+      description: t('cms.finance.uzumRefundText', { amount: sum(amount) }),
+      confirmLabel: t('cms.finance.uzumRefundConfirm'),
+      tone: 'danger',
+    })) return
+
+    busy.value = true
+
+    try {
+      await refundUzum(payment.uuid, Math.round(amount))
+      await adopt(await overview(props.orderId))
+      closeRefund()
+      saved(t('cms.finance.uzumRefundDone'))
+    }
+    catch (e) {
+      failed(e)
+    }
+    finally {
+      busy.value = false
+    }
+  }
 
   function openForm() {
     Object.assign(draft, blank())
@@ -186,8 +248,38 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     }
   }
 
+  const dueLabel = computed(() => {
+    const due = finance.value?.balance_due
+
+    return due ? new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${due.date}T00:00:00`)) : ''
+  })
+
+  function editDue() {
+    dueDraft.value = finance.value?.balance_due?.date ?? ''
+    editingDue.value = true
+  }
+
+  async function saveDue(useDefault = false) {
+    if (!useDefault && !dueDraft.value) return
+
+    busy.value = true
+
+    try {
+      await adopt(await setBalanceDue(props.orderId, useDefault ? null : dueDraft.value))
+      editingDue.value = false
+    }
+    catch (e) {
+      failed(e)
+    }
+    finally {
+      busy.value = false
+    }
+  }
+
   return {
+    editingDue, dueDraft, dueLabel, editDue, saveDue,
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
+    refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
     needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft,
     sum, openForm, pickReceipt, submit, undo, editDeposit, saveDeposit, reload: load,
   }

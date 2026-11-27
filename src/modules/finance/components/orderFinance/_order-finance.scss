@@ -121,6 +121,20 @@
         font-weight: 600;
     }
 
+    &__due {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+        padding-top: 12px;
+        border-top: 1px solid var(--tm-border-1);
+    }
+
+    &__due-late {
+        color: var(--tm-status-danger-ink);
+        font-weight: 700;
+    }
+
     &__deposit-edit {
         display: flex;
         flex-wrap: wrap;
@@ -215,6 +229,48 @@
         gap: 14px;
         font-size: size(13);
         font-weight: 600;
+    }
+
+    &__refund {
+        display: flex;
+        flex: 1 0 100%;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        padding: 12px;
+        border-radius: radius('md');
+        background: var(--tm-surface-3);
+    }
+
+    &__refund-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    &__refund-amount {
+        flex: 1 1 200px;
+        max-width: 280px;
+    }
+
+    &__refund-actions {
+        display: flex;
+        gap: 8px;
+
+        > .tm-button {
+            box-sizing: border-box;
+            height: 44px;
+            min-height: 0;
+            padding: 0 18px;
+        }
+    }
+
+    &__refund-meta {
+        margin: 0;
+        color: var(--tm-ink-3);
+        font-size: size(12);
+        line-height: 1.4;
     }
 
     &__tag {
@@ -386,4 +442,23 @@
 
 @media #{$until-md} {
     .tm-finance__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media #{$until-sm} {
+    .tm-finance {
+        &__refund-row,
+        &__refund-actions {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            min-width: 0;
+        }
+
+        &__refund-amount {
+            flex: none;
+            max-width: none;
+        }
+
+        &__refund-actions > .tm-button { width: 100%; }
+    }
 }

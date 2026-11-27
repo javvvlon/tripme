@@ -66,5 +66,5 @@ export const useCustomerOrder = () => {
     }
   }
 
-  return { order, status, missing, history, uploading, upload, removeOwn }
+  return { order, status, missing, history, uploading, upload, removeOwn, refresh }
 }

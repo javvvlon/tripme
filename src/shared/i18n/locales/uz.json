@@ -1395,13 +1395,15 @@
         "apiLogin": "Login",
         "apiKey": "API kalit",
         "apiSecret": "Secret",
-        "note": "Eslatma"
+        "note": "Eslatma",
+        "tin": "STIR (chekdagi komitent)"
       },
       "inSearch": "Qidiruvda qatnashadi",
       "offSearch": "Qidiruvda qatnashmaydi",
       "notePlaceholder": "Operator menejeri kontaktlari, shartlar, komissiya…",
       "tips": {
-        "siteUrl": "Ma’lumot uchun: operator sayti manzili. Qidiruvga ta’sir qilmaydi."
+        "siteUrl": "Ma’lumot uchun: operator sayti manzili. Qidiruvga ta’sir qilmaydi.",
+        "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn to‘lov yoqilmaydi."
       }
     },
     "points": {
@@ -1698,7 +1700,9 @@
         "uzcard": "Uzcard",
         "humo": "Humo",
         "card": "Visa / Mastercard",
-        "transfer": "Bank oʻtkazmasi"
+        "transfer": "Bank oʻtkazmasi",
+        "uzum": "Uzum, onlayn karta orqali",
+        "paynet": "Paynet"
       },
       "status": {
         "unpaid": "Toʻlanmagan",
@@ -1707,7 +1711,26 @@
         "overpaid": "Ortiqcha toʻlangan"
       },
       "legacyPaid": "Buyurtma toʻlovlar jurnaligacha toʻlangan va toʻliq toʻlangan hisoblanadi.",
-      "rateAtCbu": "MB kursi + 2% bo‘yicha, {date}"
+      "rateAtCbu": "MB kursi + 2% bo‘yicha, {date}",
+      "uzumRefund": "Uzum orqali qaytarish",
+      "uzumRefundAmount": "Qaytarish summasi",
+      "uzumRefundConfirm": "Pulni qaytarish",
+      "uzumRefundTitle": "Pulni mijoz kartasiga qaytarasizmi?",
+      "uzumRefundText": "Uzum {amount}ni mijoz to‘lagan kartaga qaytaradi va qaytarish chekini o‘zi beradi. Qaytarishni bekor qilib bo‘lmaydi.",
+      "uzumRefundDone": "Qaytarish Uzumga yuborildi",
+      "uzumRefundHint": "Summaning bir qismini qaytarish mumkin. Pul mijozga uning kartasi banki belgilagan muddatda tushadi.",
+      "cancel": "Bekor qilish",
+      "uzumRefunded": "Allaqachon {done} qaytarilgan, yana {left} qaytarish mumkin.",
+      "uzumRefundedFull": "To‘liq qaytarilgan",
+      "uzumRefundedPart": "{total}dan {done} qaytarilgan",
+      "dueTitle": "Qolganini to‘lash muddati",
+      "dueNone": "ko‘rsatilmagan",
+      "dueDefault": "Sukut bo‘yicha — uchishdan {days} kun oldin. Turoperator tasdig‘iga qarab aniqlang.",
+      "dueOverdue": "muddati o‘tgan",
+      "dueSet": "Muddatni belgilash",
+      "dueEdit": "Muddatni o‘zgartirish",
+      "dueLabel": "Sana",
+      "dueReset": "Sukut bo‘yicha"
     },
     "esim": {
       "title": "eSIM",
@@ -2677,7 +2700,49 @@
       "uploaded": "Hujjat yuklandi — menejer uni ko'radi",
       "removeFile": "Faylni o'chirish",
       "removeFileTitle": "Fayl o'chirilsinmi?",
-      "dueAtCbu": "MB kursi + 2% bo‘yicha, {date}"
+      "dueAtCbu": "MB kursi + 2% bo‘yicha, {date}",
+      "uzum": {
+        "title": "Onlayn karta orqali to‘lash",
+        "lead": "Uzcard, Humo, Visa yoki Mastercard — Uzum Bankning himoyalangan sahifasida. To‘lov darhol buyurtmada ko‘rinadi, chek avtomatik keladi.",
+        "howMuch": "Qancha to‘laysiz",
+        "deposit": "Oldindan to‘lov",
+        "depositHint": "Turni bron qilishimiz uchun kerak",
+        "balance": "Qolgan butun summa",
+        "pay": "{amount} to‘lash",
+        "note": "Karta ma’lumotlari faqat Uzum Bank tomonida kiritiladi",
+        "checking": "To‘lovni tekshiryapmiz…",
+        "paid": "To‘lov qabul qilindi: {amount}. Rahmat!",
+        "failed": "To‘lov o‘tmadi. Qaytadan urinib ko‘ring yoki boshqa kartani tanlang.",
+        "pending": "Bank to‘lovni hali tasdiqlamoqda. Bir necha daqiqadan keyin sahifani yangilang, u buyurtmada paydo bo‘ladi.",
+        "depositHintDue": "Turni bron qiladi. Qolgani — {date} gacha",
+        "dueNote": "Qolgan summani {date} gacha to‘lash kerak. Agar u tushmasa, turoperator bronni bekor qiladi: oldindan to‘lovdan uning shartlari bo‘yicha jarima ushlab qolinadi, qolganini kartaga qaytaramiz.",
+        "dueLate": "Qolgan summani to‘lash muddati o‘tdi: {date}. Hozir to‘lang yoki menejerga yozing: turoperator bronni bekor qilishi mumkin.",
+        "dueLater": "Qolgan summani to‘lash muddatini menejer turoperator bronni tasdiqlaganda aytadi.",
+        "terms": "Bekor qilish shartlari"
+      },
+      "payments": {
+        "title": "To‘lovlar",
+        "summary": "{total}dan {received} to‘langan",
+        "cancelled": "bekor qilingan",
+        "kinds": {
+          "payment": "To‘lov",
+          "refund": "Qaytarish",
+          "reversal": "To‘lov bekor qilindi"
+        },
+        "methods": {
+          "uzum": "Onlayn karta orqali",
+          "cash": "Ofisda naqd pul",
+          "uzcard": "Uzcard kartasi",
+          "humo": "Humo kartasi",
+          "card": "Visa / Mastercard kartasi",
+          "transfer": "Bank o‘tkazmasi",
+          "paynet": "Paynet orqali"
+        },
+        "refunded": "qaytarilgan",
+        "refundedPart": "{amount} qaytarilgan"
+      },
+      "dueBy": "{date} gacha to‘lash",
+      "dueLate": "muddat o‘tdi: {date}"
     },
     "profile": {
       "title": "Profil",

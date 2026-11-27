@@ -9,7 +9,9 @@ export const CUSTOMER_DIRECTIONS: PaymentDirection[] = ['customer_in', 'customer
 
 export const PAYMENT_METHODS = ['cash', 'uzcard', 'humo', 'card', 'transfer'] as const
 
-export type PaymentMethod = typeof PAYMENT_METHODS[number]
+export type PaymentMethod = typeof PAYMENT_METHODS[number] | 'uzum'
+
+export const UZUM_METHOD = 'uzum'
 
 export const PAYMENT_CURRENCIES = ['UZS', 'USD', 'EUR'] as const
 
@@ -34,8 +36,18 @@ export interface IPaymentRaw {
   receipt: { name: string, url: string } | null
   reverses: string | null
   reversed: boolean
+  system: boolean
+  reference?: string | null
+  refunded_uzs?: number | null
+  refundable_uzs?: number | null
   recorded_by: string
   created_at: string
+}
+
+export interface IBalanceDue {
+  date: string
+  source: 'manager' | 'default'
+  overdue: boolean
 }
 
 export interface IFinanceRaw {
@@ -54,6 +66,7 @@ export interface IFinanceRaw {
   deposit_met: boolean
   payment_status: PaymentStatus
   legacy_paid: boolean
+  balance_due?: IBalanceDue | null
   can_reverse: boolean
   payments: IPaymentRaw[]
 }

@@ -50,6 +50,28 @@ export interface ICustomerOrderDetail extends ICustomerOrder {
   rates_date: string | null
   rates_basis?: 'operator' | 'cbu' | null
   payment_status: 'unpaid' | 'partial' | 'paid' | 'overpaid'
+  payments?: ICustomerOperation[]
+  balance_due?: ICustomerBalanceDue | null
+}
+
+export interface ICustomerBalanceDue {
+  date: string
+  source: 'manager' | 'default'
+  overdue: boolean
+}
+
+export type CustomerOperationKind = 'payment' | 'refund' | 'reversal'
+
+export interface ICustomerOperation {
+  uuid: string
+  kind: CustomerOperationKind
+  method: string
+  amount_uzs: number
+  signed_uzs: number
+  paid_at: string
+  at: string
+  reference: string | null
+  cancelled: boolean
 }
 
 export interface ICustomerRequest {
@@ -97,4 +119,26 @@ export interface IPasswordDraft {
   current: string
   next: string
   confirm: string
+}
+
+export type UzumPayKind = 'deposit' | 'balance'
+
+export type UzumUnavailable = 'off' | 'closed' | 'settled' | 'rates' | 'receipts' | 'tin'
+
+export interface IUzumOffer {
+  available: boolean
+  reason: UzumUnavailable | null
+  offer: { deposit_due_uzs: number, balance_uzs: number } | null
+}
+
+export interface IUzumStart {
+  number: string
+  url: string
+}
+
+export interface IUzumCheck {
+  number: string
+  state: string
+  paid: boolean
+  amount_uzs: number
 }

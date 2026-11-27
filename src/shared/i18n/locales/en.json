@@ -1395,13 +1395,15 @@
         "apiLogin": "Login",
         "apiKey": "API key",
         "apiSecret": "Secret",
-        "note": "Note"
+        "note": "Note",
+        "tin": "TIN (committent on receipts)"
       },
       "inSearch": "Included in search",
       "offSearch": "Not included in search",
       "notePlaceholder": "Operator contact, terms, commission…",
       "tips": {
-        "siteUrl": "For reference: the operator’s website. It doesn’t affect search."
+        "siteUrl": "For reference: the operator’s website. It doesn’t affect search.",
+        "tin": "9-digit TIN or 14-digit PINFL. Without it, online payment for this operator’s orders stays off."
       }
     },
     "points": {
@@ -1698,7 +1700,9 @@
         "uzcard": "Uzcard",
         "humo": "Humo",
         "card": "Visa / Mastercard",
-        "transfer": "Bank transfer"
+        "transfer": "Bank transfer",
+        "uzum": "Uzum, card online",
+        "paynet": "Paynet"
       },
       "status": {
         "unpaid": "Unpaid",
@@ -1707,7 +1711,26 @@
         "overpaid": "Overpaid"
       },
       "legacyPaid": "This order was paid before the payment log and counts as fully paid.",
-      "rateAtCbu": "at the Central Bank rate + 2% of {date}"
+      "rateAtCbu": "at the Central Bank rate + 2% of {date}",
+      "uzumRefund": "Refund via Uzum",
+      "uzumRefundAmount": "Refund amount",
+      "uzumRefundConfirm": "Refund",
+      "uzumRefundTitle": "Refund to the client’s card?",
+      "uzumRefundText": "Uzum returns {amount} to the card the client paid with and issues the refund receipt. A refund cannot be undone.",
+      "uzumRefundDone": "Refund sent to Uzum",
+      "uzumRefundHint": "You can refund part of the amount. The client receives it within the time set by their card’s bank.",
+      "cancel": "Cancel",
+      "uzumRefunded": "Already refunded {done}; {left} can still be refunded.",
+      "uzumRefundedFull": "Fully refunded",
+      "uzumRefundedPart": "Refunded {done} of {total}",
+      "dueTitle": "Balance due by",
+      "dueNone": "not set",
+      "dueDefault": "Default: {days} days before departure. Check the tour operator’s confirmation.",
+      "dueOverdue": "overdue",
+      "dueSet": "Set due date",
+      "dueEdit": "Change due date",
+      "dueLabel": "Date",
+      "dueReset": "Use default"
     },
     "esim": {
       "title": "eSIM",
@@ -2677,7 +2700,49 @@
       "uploaded": "Uploaded — your manager will see it",
       "removeFile": "Delete file",
       "removeFileTitle": "Delete this file?",
-      "dueAtCbu": "at the Central Bank rate + 2% of {date}"
+      "dueAtCbu": "at the Central Bank rate + 2% of {date}",
+      "uzum": {
+        "title": "Pay online by card",
+        "lead": "Uzcard, Humo, Visa or Mastercard on Uzum Bank’s secure page. The payment shows in your order right away and the receipt arrives automatically.",
+        "howMuch": "How much to pay",
+        "deposit": "Deposit",
+        "depositHint": "Needed for us to book the tour",
+        "balance": "The full balance",
+        "pay": "Pay {amount}",
+        "note": "Card details are entered only on Uzum Bank’s side",
+        "checking": "Checking the payment…",
+        "paid": "Payment received: {amount}. Thank you!",
+        "failed": "The payment did not go through. Try again or use another card.",
+        "pending": "The bank is still confirming the payment. Refresh the page in a couple of minutes and it will appear in your order.",
+        "depositHintDue": "Books the tour. Balance due by {date}",
+        "dueNote": "Pay the balance by {date}. If it doesn’t arrive, the tour operator cancels the booking: their cancellation fee is kept from the deposit and the rest is refunded to your card.",
+        "dueLate": "The balance was due on {date}. Pay now or message your manager: the tour operator may cancel the booking.",
+        "dueLater": "Your manager will tell you when the balance is due once the tour operator confirms the booking.",
+        "terms": "Cancellation terms"
+      },
+      "payments": {
+        "title": "Payments",
+        "summary": "Paid {received} of {total}",
+        "cancelled": "cancelled",
+        "kinds": {
+          "payment": "Payment",
+          "refund": "Refund",
+          "reversal": "Payment cancelled"
+        },
+        "methods": {
+          "uzum": "Card online",
+          "cash": "Cash at the office",
+          "uzcard": "Uzcard",
+          "humo": "Humo",
+          "card": "Visa / Mastercard",
+          "transfer": "Bank transfer",
+          "paynet": "Via Paynet"
+        },
+        "refunded": "refunded",
+        "refundedPart": "{amount} refunded"
+      },
+      "dueBy": "pay by {date}",
+      "dueLate": "was due {date}"
     },
     "profile": {
       "title": "Profile",

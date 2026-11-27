@@ -4,7 +4,7 @@
             <Icon name="chevron-left" :size="16" />{{ t('account.order.back') }}
         </NuxtLink>
 
-        <div v-if="status === 'pending'" class="tm-my-order__state">
+        <div v-if="status === 'pending' && !order" class="tm-my-order__state">
             <Spinner />
         </div>
 
@@ -91,12 +91,15 @@
                     <div class="is-due">
                         <dt>
                             {{ t('account.order.due') }}
+                            <small v-if="order.balance_due" class="tm-my-order__rate" :class="{ 'is-late': order.balance_due.overdue }">{{ t(order.balance_due.overdue ? 'account.order.dueLate' : 'account.order.dueBy', { date: dueDate(order.balance_due.date) }) }}</small>
                             <small v-if="order.balance_uzs && order.rates_date" class="tm-my-order__rate">{{ t(order.rates_basis === 'cbu' ? 'account.order.dueAtCbu' : 'account.order.dueAt', { date: order.rates_date.split('-').reverse().join('.') }) }}</small>
                         </dt>
                         <dd>{{ sum(order.balance_uzs) }}</dd>
                     </div>
                 </dl>
             </section>
+
+            <UzumPay :order-id="order.uuid" :due="order.balance_due" class="tm-my-order__pay" @paid="onPaid" />
 
             <section class="tm-my-order__card">
                 <div class="tm-my-order__card-head">
@@ -141,6 +144,11 @@
             <section class="tm-my-order__card">
                 <h2 class="tm-my-order__card-title">{{ t('account.order.history') }}</h2>
 
+                <PaymentHistory
+                    v-if="order.payments?.length"
+                    :payments="order.payments" :total-uzs="order.total_uzs" :received-uzs="order.received_uzs"
+                />
+
                 <ol v-if="history.length" class="tm-my-order__events">
                     <li v-for="(event, i) in history" :key="i" class="tm-my-order__event" :class="{ 'is-current': i === 0 }">
                         <span class="tm-my-order__event-dot" aria-hidden="true" />
@@ -164,6 +172,8 @@ import Spinner from '~/shared/components/spinner/Spinner.vue'
 import OrderStatusPill from '~/modules/account/components/orderStatusPill/OrderStatusPill.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
 import EsimOffer from '~/modules/esim/components/esimOffer/EsimOffer.vue'
+import UzumPay from '~/modules/account/components/uzumPay/UzumPay.vue'
+import PaymentHistory from '~/modules/account/components/paymentHistory/PaymentHistory.vue'
 import { useOrderWords } from '~/modules/account/hooks/use-order-words'
 import { useCustomerOrder } from './Order.hooks'
 
@@ -172,7 +182,13 @@ const { t, locale } = useI18n()
 const sum = (value: number) => `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(value)} ${t('cms.finance.sum')}`
 const localePath = useLocalePath()
 
-const { order, status, history, uploading, upload, removeOwn } = useCustomerOrder()
+const { order, status, history, uploading, upload, removeOwn, refresh } = useCustomerOrder()
+
+const dueDate = (value: string) => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${value}T00:00:00`))
+
+async function onPaid() {
+    await refresh()
+}
 const { day, moment, span, travellers, price } = useOrderWords()
 
 const weight = (bytes: number): string =>

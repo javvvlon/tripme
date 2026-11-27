@@ -17,6 +17,7 @@ export interface IOperatorRaw {
   has_api_key: boolean
   has_api_secret: boolean
   note: string
+  tin: string
   position: number
   updated_at: string
 }
@@ -30,4 +31,5 @@ export interface IOperatorDraft {
   apiKey: string
   apiSecret: string
   note: string
+  tin: string
 }
