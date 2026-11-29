@@ -3,6 +3,12 @@
         <nav class="tm-issue__crumbs" :aria-label="t('common.breadcrumbs')">
             <NuxtLink :to="localePath('/app/tasks')">{{ t('cms.tasks.app') }}</NuxtLink>
             <span aria-hidden="true">/</span>
+            <template v-if="task?.parent">
+                <NuxtLink :to="localePath(`/app/tasks/${task.parent.uuid}`)" class="tm-issue__crumb-key">
+                    <span class="tm-issue__type" aria-hidden="true"><Icon name="check" :size="10" :stroke="3.2" /></span>{{ task.parent.key }}
+                </NuxtLink>
+                <span aria-hidden="true">/</span>
+            </template>
             <span class="tm-issue__crumb-key">
                 <span class="tm-issue__type" aria-hidden="true"><Icon name="check" :size="10" :stroke="3.2" /></span>{{ task?.key ?? '…' }}
             </span>
@@ -52,6 +58,55 @@
                         <RichText v-if="task.description" :body="task.description" />
                         <p v-else class="tm-issue__placeholder">{{ t('cms.tasks.addDescription') }}</p>
                     </div>
+                </section>
+
+                <section v-if="!task.parent" class="tm-issue__section">
+                    <div class="tm-issue__subtasks-head">
+                        <h2 class="tm-issue__heading">{{ t('cms.tasks.subtasks.title') }}</h2>
+                        <span v-if="task.subtasks.total" class="tm-issue__subtasks-count">{{ t('cms.tasks.subtasks.progress', { done: task.subtasks.done, total: task.subtasks.total }) }}</span>
+                        <button
+                            v-if="task.subtasks.done"
+                            type="button" class="tm-issue__subtasks-toggle" :aria-pressed="hideDone"
+                            @click="hideDone = !hideDone"
+                        >
+                            {{ hideDone ? t('cms.tasks.subtasks.showDone') : t('cms.tasks.subtasks.hideDone') }}
+                        </button>
+                    </div>
+
+                    <div
+                        v-if="task.subtasks.total" class="tm-issue__progress" role="progressbar"
+                        :aria-label="t('cms.tasks.subtasks.title')"
+                        :aria-valuenow="task.subtasks.done" aria-valuemin="0" :aria-valuemax="task.subtasks.total"
+                    >
+                        <span :style="{ width: `${progress}%` }" />
+                    </div>
+
+                    <ul v-if="shownChildren.length" class="tm-issue__subtasks">
+                        <li v-for="child in shownChildren" :key="child.uuid" class="tm-issue__subtask" :class="{ 'is-done': child.status === 'done' }">
+                            <NuxtLink :to="localePath(`/app/tasks/${child.uuid}`)" class="tm-issue__subtask-link">
+                                <span class="tm-issue__type" aria-hidden="true"><Icon name="check" :size="10" :stroke="3.2" /></span>
+                                <span class="tm-issue__subtask-key">{{ child.key }}</span>
+                                <span class="tm-issue__subtask-title">{{ child.title }}</span>
+                            </NuxtLink>
+                            <PriorityIcon :priority="child.priority" />
+                            <TaskAvatar :person="child.assignee" size="sm" />
+                            <StatusLozenge :status="child.status" class="tm-issue__subtask-status" />
+                        </li>
+                    </ul>
+                    <p v-else-if="task.subtasks.total" class="tm-issue__quiet">{{ t('cms.tasks.subtasks.allHidden') }}</p>
+
+                    <form v-if="adding" class="tm-issue__subtask-new" @submit.prevent="submitChild">
+                        <input
+                            ref="childInput" v-model="childTitle" maxlength="200"
+                            :placeholder="t('cms.tasks.subtasks.placeholder')" :aria-label="t('cms.tasks.subtasks.placeholder')"
+                            @keydown.esc="adding = false; childTitle = ''"
+                        >
+                        <Button size="sm" type="submit" :loading="creating" :disabled="!childTitle.trim()">{{ t('cms.tasks.subtasks.create') }}</Button>
+                        <Button size="sm" variant="ghost" type="button" @click="adding = false; childTitle = ''">{{ t('common.cancel') }}</Button>
+                    </form>
+                    <button v-else-if="!locked" type="button" class="tm-issue__subtask-add" @click="startAdding">
+                        <Icon name="plus" :size="16" :stroke="2.2" />{{ t('cms.tasks.subtasks.add') }}
+                    </button>
                 </section>
 
                 <section class="tm-issue__section">
@@ -184,6 +239,36 @@
                                 />
                             </dd>
                         </div>
+                        <div class="tm-issue__fact">
+                            <dt>{{ t('cms.tasks.fields.parent') }}</dt>
+                            <dd>
+                                <span v-if="task.parent" class="tm-issue__parent">
+                                    <NuxtLink :to="localePath(`/app/tasks/${task.parent.uuid}`)" class="tm-issue__parent-link">
+                                        <strong>{{ task.parent.key }}</strong> {{ task.parent.title }}
+                                    </NuxtLink>
+                                    <button
+                                        v-if="!locked" type="button" class="tm-issue__parent-clear"
+                                        :aria-label="t('cms.tasks.subtasks.detach')" :disabled="saving"
+                                        @click="save({ parent_id: null })"
+                                    >
+                                        <Icon name="close" :size="14" />
+                                    </button>
+                                </span>
+                                <Combobox
+                                    v-else-if="!task.subtasks.total && !locked"
+                                    model-value=""
+                                    variant="field"
+                                    :label="t('cms.tasks.fields.parent')"
+                                    :options="parentOptions"
+                                    :placeholder="t('cms.tasks.subtasks.noParent')"
+                                    :loading="candidatesStatus === 'pending'"
+                                    menu-align="end"
+                                    :disabled="saving"
+                                    @update:model-value="$event && save({ parent_id: String($event) })"
+                                />
+                                <span v-else class="tm-issue__muted">{{ t('cms.tasks.subtasks.noParent') }}</span>
+                            </dd>
+                        </div>
                     </dl>
                 </section>
 
@@ -199,6 +284,7 @@
 <script setup lang="ts">
 import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSkeleton.vue'
 import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
+import Combobox from '~/shared/components/combobox/Combobox.vue'
 import MoreMenu from '~/shared/components/moreMenu/MoreMenu.vue'
 import RichEditor from '~/shared/components/richEditor/RichEditor.vue'
 import RichText from '~/shared/components/richText/RichText.vue'
@@ -217,7 +303,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { user } = useAuthSession()
 
-const { task, status, saving, sending, save, send, toggleArchive, elevated, me, assignOptions, nameOf } = useTask()
+const { task, status, saving, sending, creating, save, send, addChild, toggleArchive, elevated, me, assignOptions, nameOf, parentOptions, candidatesStatus } = useTask()
 
 const title = ref('')
 const description = ref('')
@@ -226,6 +312,30 @@ const draft = ref('')
 const editing = ref(false)
 const writing = ref(false)
 const tab = ref<typeof TABS[number]>('comments')
+const hideDone = ref(false)
+const adding = ref(false)
+const childTitle = ref('')
+const childInput = ref<HTMLInputElement | null>(null)
+
+const shownChildren = computed(() => (task.value?.children ?? []).filter(child => !hideDone.value || child.status !== 'done'))
+
+const progress = computed(() => {
+    const total = task.value?.subtasks.total ?? 0
+
+    return total ? Math.round(((task.value?.subtasks.done ?? 0) / total) * 100) : 0
+})
+
+const startAdding = () => {
+    adding.value = true
+    void nextTick(() => childInput.value?.focus())
+}
+
+async function submitChild() {
+    if (!(await addChild(childTitle.value.trim()))) return
+
+    childTitle.value = ''
+    void nextTick(() => childInput.value?.focus())
+}
 
 const locked = computed(() => Boolean(task.value?.archived_at))
 
@@ -320,6 +430,10 @@ function describe(event: ITaskEvent): string {
             return t('cms.tasks.events.archived')
         case 'restored':
             return t('cms.tasks.events.restored')
+        case 'parent':
+            if (event.from && event.to) return t('cms.tasks.events.parentMoved', { from: event.from, to: event.to })
+
+            return event.to ? t('cms.tasks.events.parentSet', { to: event.to }) : t('cms.tasks.events.parentCleared', { from: event.from ?? '' })
         default:
             return ''
     }

@@ -1,5 +1,7 @@
 <template>
     <NuxtLink :to="localePath(`/app/tasks/${task.uuid}`)" class="tm-task-card" :class="{ 'is-done': task.status === 'done' }">
+        <span v-if="task.parent" class="tm-task-card__parent">{{ task.parent.key }} · {{ task.parent.title }}</span>
+
         <span class="tm-task-card__title">{{ task.title }}</span>
 
         <span v-if="task.labels.length" class="tm-task-card__labels">
@@ -14,6 +16,9 @@
             <span class="tm-task-card__type" aria-hidden="true"><Icon name="check" :size="10" :stroke="3.2" /></span>
             <span class="tm-task-card__key">{{ task.key }}</span>
             <span class="tm-task-card__spacer" />
+            <Tooltip v-if="task.subtasks.total" :text="t('cms.tasks.subtasks.title')" class="tm-task-card__subtasks" :class="{ 'is-complete': task.subtasks.done === task.subtasks.total }">
+                <Icon name="list" :size="13" />{{ task.subtasks.done }}/{{ task.subtasks.total }}
+            </Tooltip>
             <Tooltip v-if="task.comments" :text="t('cms.tasks.tabs.comments')" class="tm-task-card__comments">
                 <Icon name="mail" :size="13" />{{ task.comments }}
             </Tooltip>
@@ -59,6 +64,15 @@ const localePath = useLocalePath()
     &:focus-visible {
         outline: 2px solid #0A0A0A;
         outline-offset: 2px;
+    }
+
+    &__parent {
+        overflow: hidden;
+        color: #525252;
+        font-size: size(12);
+        font-weight: 600;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 
     &__title {
@@ -131,6 +145,25 @@ const localePath = useLocalePath()
     &.is-done &__key { text-decoration: line-through; }
 
     &__spacer { flex: 1; }
+
+    &__subtasks {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 0 5px;
+        border-radius: 4px;
+        background: #EEF0F3;
+        color: #404040;
+        font-size: size(12);
+        font-weight: 600;
+        line-height: 20px;
+        font-variant-numeric: tabular-nums;
+
+        &.is-complete {
+            background: #DCFCE7;
+            color: #166534;
+        }
+    }
 
     &__comments {
         display: inline-flex;

@@ -359,6 +359,29 @@
         &:hover { text-decoration: underline; }
     }
 
+    &__parent {
+        margin-right: 4px;
+        color: var(--tm-board-subtle);
+        font-size: size(13);
+        font-weight: 600;
+    }
+
+    &__subtasks {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        margin: 2px 6px 2px 0;
+        padding: 0 6px;
+        border-radius: 4px;
+        background: #EEF0F3;
+        color: var(--tm-board-subtle);
+        font-size: size(11);
+        font-weight: 600;
+        line-height: 18px;
+        vertical-align: middle;
+        font-variant-numeric: tabular-nums;
+    }
+
     &__label {
         display: inline-block;
         margin: 2px 4px 2px 0;

@@ -1,6 +1,6 @@
 import { useTasksRepository } from '~/modules/tasks/repositories'
 import { useManagers } from '~/modules/leads/hooks/use-managers'
-import type { ITaskDetail, ITaskPatch } from '~/modules/tasks/contracts/tasks'
+import type { ITask, ITaskDetail, ITaskPatch } from '~/modules/tasks/contracts/tasks'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -8,7 +8,7 @@ import type { ITaskDetail, ITaskPatch } from '~/modules/tasks/contracts/tasks'
 export const useTask = () => {
   const route = useRoute()
   const { failed } = useToast()
-  const { one, update, comment, archive, restore } = useTasksRepository()
+  const { one, list, create, update, comment, archive, restore } = useTasksRepository()
   const { elevated, me, people, assignOptions } = useManagers()
 
   const id = computed(() => String(route.params.id ?? ''))
@@ -21,6 +21,19 @@ export const useTask = () => {
 
   const saving = ref(false)
   const sending = ref(false)
+  const creating = ref(false)
+
+  const canTakeParent = computed(() => Boolean(task.value && !task.value.parent && !task.value.subtasks.total && !task.value.archived_at))
+
+  const { data: candidates, status: candidatesStatus } = useAsyncData(
+    () => `cms:task-parents:${id.value}`,
+    () => (canTakeParent.value ? list({ top: true }) : Promise.resolve([] as ITask[])),
+    { default: () => [] as ITask[], watch: [canTakeParent], server: false, lazy: true },
+  )
+
+  const parentOptions = computed(() => candidates.value
+    .filter(candidate => candidate.uuid !== task.value?.uuid && !candidate.parent)
+    .map(candidate => ({ value: candidate.uuid, label: `${candidate.key} ${candidate.title}` })))
 
   async function save(patch: ITaskPatch) {
     if (!task.value || saving.value) return
@@ -60,6 +73,36 @@ export const useTask = () => {
     }
   }
 
+  async function addChild(title: string): Promise<boolean> {
+    if (!task.value || !title.trim() || creating.value) return false
+
+    creating.value = true
+
+    try {
+      await create({
+        title,
+        description: '',
+        status: 'todo',
+        priority: 'medium',
+        assigneeId: elevated.value ? task.value.assignee?.uuid ?? me.value ?? null : me.value || null,
+        dueOn: '',
+        labels: '',
+        parentId: task.value.uuid,
+      })
+      await refresh()
+
+      return true
+    }
+    catch (e) {
+      failed(e)
+
+      return false
+    }
+    finally {
+      creating.value = false
+    }
+  }
+
   async function toggleArchive() {
     if (!task.value) return
 
@@ -78,5 +121,5 @@ export const useTask = () => {
     return (people.value ?? []).find(person => person.uuid === uuid)?.name ?? '—'
   }
 
-  return { task, status, saving, sending, save, send, toggleArchive, elevated, me, assignOptions, nameOf }
+  return { task, status, saving, sending, creating, save, send, addChild, toggleArchive, elevated, me, assignOptions, nameOf, parentOptions, candidatesStatus }
 }

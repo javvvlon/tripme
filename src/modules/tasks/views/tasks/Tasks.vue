@@ -103,7 +103,9 @@
                                 <span class="tm-board__key"><span class="tm-board__type" aria-hidden="true"><Icon name="check" :size="10" :stroke="3.2" /></span>{{ task.key }}</span>
                             </td>
                             <td class="is-task">
+                                <span v-if="task.parent" class="tm-board__parent">{{ task.parent.key }} ·</span>
                                 <NuxtLink :to="localePath(`/app/tasks/${task.uuid}`)" class="tm-board__link" @click.stop>{{ task.title }}</NuxtLink>
+                                <span v-if="task.subtasks.total" class="tm-board__subtasks"><Icon name="list" :size="12" />{{ task.subtasks.done }}/{{ task.subtasks.total }}</span>
                                 <span v-for="label in task.labels" :key="label" class="tm-board__label">{{ label }}</span>
                             </td>
                             <td class="is-status"><StatusLozenge :status="task.status" /></td>

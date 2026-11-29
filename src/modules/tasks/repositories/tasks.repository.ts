@@ -15,6 +15,7 @@ export const useTasksRepository = () => {
     if (query.mine) params.mine = '1'
     if (query.assignee) params.assignee = query.assignee
     if (query.archived) params.archived = '1'
+    if (query.top) params.top = '1'
 
     return (await http.call<ITask[]>('Tasks', 'list', params)).data ?? []
   }
@@ -32,6 +33,7 @@ export const useTasksRepository = () => {
       assignee_id: draft.assigneeId,
       due_on: draft.dueOn || null,
       labels: labelsOf(draft.labels),
+      ...(draft.parentId ? { parent_id: draft.parentId } : {}),
     } as AnyObject)).data
 
   const update = async (id: string, patch: ITaskPatch): Promise<ITask> =>

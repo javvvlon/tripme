@@ -49,7 +49,7 @@ export const useTasks = () => {
 
   const { data: tasks, status } = useAsyncData(
     'cms:tasks',
-    () => list({ q: search.value, mine: view.value === 'mine', archived: view.value === 'archive' }),
+    () => list({ q: search.value, mine: view.value === 'mine', archived: view.value === 'archive', top: !search.value }),
     { default: () => [] as ITask[], watch: [search, view] },
   )
 

@@ -2287,7 +2287,8 @@
         "labelsHint": "Vergul bilan: vizalar, sayt",
         "author": "Muallif",
         "created": "Yaratilgan",
-        "updated": "Yangilangan"
+        "updated": "Yangilangan",
+        "parent": "Asosiy vazifa"
       },
       "filters": {
         "unassigned": "Ijrochisiz",
@@ -2323,7 +2324,10 @@
         "due": "Muddat: {from} → {to}",
         "title": "Yangi nom: {to}",
         "archived": "Vazifa arxivda",
-        "restored": "Vazifa tiklandi"
+        "restored": "Vazifa tiklandi",
+        "parentSet": "{to} vazifasining kichik vazifasiga aylandi",
+        "parentCleared": "{from} vazifasidan ajratildi",
+        "parentMoved": "{from} dan {to} ga ko‘chirildi"
       },
       "app": "Vazifalar",
       "heading": {
@@ -2361,6 +2365,18 @@
       "noComments": "Hozircha bo'sh",
       "details": "Ma'lumotlar",
       "assignMe": "Menga biriktirish",
+      "subtasks": {
+        "title": "Kichik vazifalar",
+        "progress": "{total} tadan {done} tasi bajarildi",
+        "add": "Kichik vazifa qo‘shish",
+        "placeholder": "Ushbu vazifa doirasida nima qilish kerak",
+        "create": "Qo‘shish",
+        "hideDone": "Bajarilganlarni yashirish",
+        "showDone": "Bajarilganlarni ko‘rsatish",
+        "noParent": "Tanlanmagan",
+        "detach": "Asosiy vazifadan ajratish",
+        "allHidden": "Barcha kichik vazifalar bajarildi"
+      },
       "notes": {
         "nav": "Qaydlar",
         "eyebrow": "Jamoa reyestri",

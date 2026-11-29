@@ -2287,7 +2287,8 @@
         "labelsHint": "Comma-separated: visas, site",
         "author": "Author",
         "created": "Created",
-        "updated": "Updated"
+        "updated": "Updated",
+        "parent": "Parent task"
       },
       "filters": {
         "unassigned": "Unassigned",
@@ -2323,7 +2324,10 @@
         "due": "Due: {from} → {to}",
         "title": "Renamed to: {to}",
         "archived": "Task archived",
-        "restored": "Task restored"
+        "restored": "Task restored",
+        "parentSet": "Became a subtask of {to}",
+        "parentCleared": "Detached from {from}",
+        "parentMoved": "Moved from {from} to {to}"
       },
       "app": "Tasks",
       "heading": {
@@ -2361,6 +2365,18 @@
       "noComments": "Nothing here yet",
       "details": "Details",
       "assignMe": "Assign to me",
+      "subtasks": {
+        "title": "Subtasks",
+        "progress": "{done} of {total} done",
+        "add": "Add subtask",
+        "placeholder": "What needs to be done within this task",
+        "create": "Add",
+        "hideDone": "Hide done",
+        "showDone": "Show done",
+        "noParent": "None",
+        "detach": "Detach from parent task",
+        "allHidden": "All subtasks are done"
+      },
       "notes": {
         "nav": "Notes",
         "eyebrow": "Team register",
