@@ -12,7 +12,8 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
   const { failed, saved } = useToast()
   const { ask } = useConfirm()
   const { rates } = useUzsRates()
-  const { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable } = useFinanceRepository()
+  const { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl } = useFinanceRepository()
+  const { open: openReceipt, opening: openingReceipt } = useDocumentOpener(receiptUrl)
 
   const finance = ref<IFinanceRaw | null>(null)
   const loading = ref(true)
@@ -281,6 +282,6 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
     refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
     needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft,
-    sum, openForm, pickReceipt, submit, undo, editDeposit, saveDeposit, reload: load,
+    sum, openForm, pickReceipt, openReceipt, openingReceipt, submit, undo, editDeposit, saveDeposit, reload: load,
   }
 }

@@ -316,14 +316,23 @@
     &__doc-input { display: none; }
 
     &__doc-name {
+        display: block;
+        max-width: 100%;
         overflow: hidden;
+        padding: 0;
+        border: 0;
+        background: none;
         color: var(--tm-ink-1);
+        font: inherit;
         font-weight: 600;
+        text-align: left;
         text-decoration: none;
         text-overflow: ellipsis;
         white-space: nowrap;
+        cursor: pointer;
 
         &:hover { color: var(--tm-order-tint); text-decoration: underline; }
+        &[aria-busy='true'] { opacity: .6; cursor: progress; }
     }
 
     &__doc-drop {

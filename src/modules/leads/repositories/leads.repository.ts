@@ -4,6 +4,7 @@ import type {
   IStaffMember, LeadSort, LeadStatus, ManagerFilter, OrderStatus, SortDirection,
 } from '../contracts/leads'
 import type { AnyObject } from '~/shared/contracts/data'
+import type { ISignedUrl } from '~/shared/contracts/files'
 import type { ITraveller } from '~/modules/account/contracts/account'
 import type { IPageQuery, IPageRaw } from '~/shared/contracts/pagination'
 
@@ -291,6 +292,9 @@ export const useLeadsRepository = () => {
     await http.call<void>('Leads', 'removeDocument', { id })
   }
 
+  const documentUrl = async (id: string): Promise<ISignedUrl> =>
+    (await http.call<ISignedUrl>('Leads', 'documentUrl', { id })).data
+
   const order = async (id: string): Promise<IOrderRaw> => {
     const response = await http.call<IOrderRaw>('Leads', 'order', { id })
 
@@ -322,7 +326,7 @@ export const useLeadsRepository = () => {
   return {
     submit, all, page, one, history, take, newRequest, related, aiSearch, staff, create, patch, setStatus, archive, restore,
     orders, ordersPage, ordersFor, createOrder, order, orderHistory, patchOrder, archiveOrder, restoreOrder, orderTravellers,
-    orderDocuments, generateDocument, attachDocument, removeDocument, uploadContract, confirmItem,
+    orderDocuments, generateDocument, attachDocument, removeDocument, documentUrl, uploadContract, confirmItem,
     addItem, updateItem, removeItem, issueItem,
   }
 }

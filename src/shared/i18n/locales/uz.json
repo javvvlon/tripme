@@ -21,7 +21,8 @@
     "saving": "Saqlanmoqda…",
     "delete": "Oʻchirish",
     "deleteWarning": "Bu amalni bekor qilib boʻlmaydi.",
-    "currency": "Valyuta"
+    "currency": "Valyuta",
+    "openFailed": "Faylni ochib boʻlmadi. Yana urinib koʻring."
   },
   "nav": {
     "home": "TripMe — asosiy sahifaga",

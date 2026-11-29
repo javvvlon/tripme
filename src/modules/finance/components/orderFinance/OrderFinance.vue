@@ -105,7 +105,13 @@
                             <span class="tm-finance__muted">{{ row.meta }}</span>
                             <span v-if="row.note" class="tm-finance__muted">{{ row.note }}</span>
                             <span class="tm-finance__payment-links">
-                                <a v-if="row.receipt" :href="row.receipt.url" target="_blank" rel="noopener">{{ t('cms.finance.receiptLink') }}</a>
+                                <button
+                                    v-if="row.receipt" type="button" class="tm-finance__link"
+                                    :disabled="openingReceipt === row.receipt.id"
+                                    @click="openReceipt(row.receipt.id)"
+                                >
+                                    {{ t('cms.finance.receiptLink') }}
+                                </button>
                                 <button v-if="row.canReverse" type="button" class="tm-finance__link is-danger" :disabled="busy" @click="undo(row)">
                                     {{ t('cms.finance.reverse') }}
                                 </button>
@@ -211,7 +217,7 @@ const {
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
     refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
     needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft, editingDue, dueDraft, dueLabel, editDue, saveDue,
-    sum, openForm, pickReceipt, submit, undo, editDeposit, saveDeposit, reload,
+    sum, openForm, pickReceipt, openReceipt, openingReceipt, submit, undo, editDeposit, saveDeposit, reload,
 } = useOrderFinance(props, next => props.onChanged?.(next))
 
 defineExpose({ reload, openForm })

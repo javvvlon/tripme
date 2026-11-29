@@ -118,15 +118,15 @@
                         <span class="tm-my-order__doc-icon" aria-hidden="true"><Icon name="doc" :size="18" /></span>
 
                         <div class="tm-my-order__doc-text">
-                            <a :href="document.url" target="_blank" rel="noopener" class="tm-my-order__doc-name">
+                            <button type="button" class="tm-my-order__doc-name" :disabled="openingDocument === document.id" @click="openDocument(document.id)">
                                 {{ document.name }}
-                            </a>
+                            </button>
                             <span class="tm-my-order__doc-meta">
                                 {{ t(`account.documentKinds.${document.kind}`) }} · {{ weight(document.size) }} · {{ day(document.created_at) }}
                             </span>
                         </div>
 
-                        <Button size="sm" variant="ghost" :href="document.url" target="_blank" rel="noopener">
+                        <Button size="sm" variant="ghost" :loading="openingDocument === document.id" @click="openDocument(document.id)">
                             {{ t('account.order.download') }}
                         </Button>
                         <button
@@ -182,7 +182,7 @@ const { t, locale } = useI18n()
 const sum = (value: number) => `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(value)} ${t('cms.finance.sum')}`
 const localePath = useLocalePath()
 
-const { order, status, history, uploading, upload, removeOwn, refresh } = useCustomerOrder()
+const { order, status, history, uploading, upload, removeOwn, openDocument, openingDocument, refresh } = useCustomerOrder()
 
 const dueDate = (value: string) => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${value}T00:00:00`))
 

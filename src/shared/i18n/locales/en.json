@@ -21,7 +21,8 @@
     "saving": "Saving…",
     "delete": "Delete",
     "deleteWarning": "This cannot be undone.",
-    "currency": "Currency"
+    "currency": "Currency",
+    "openFailed": "Could not open the file. Please try again."
   },
   "nav": {
     "home": "TripMe — to homepage",

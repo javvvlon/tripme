@@ -6,6 +6,7 @@ import type {
   IUzumCheck, IUzumOffer, IUzumStart, UzumPayKind,
 } from '../contracts/account'
 import type { AnyObject } from '~/shared/contracts/data'
+import type { ISignedUrl } from '~/shared/contracts/files'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -82,6 +83,9 @@ export const useAccountRepository = () => {
     await http.call<void>('Account', 'removeDocument', { id })
   }
 
+  const documentUrl = async (id: string): Promise<ISignedUrl> =>
+    (await http.call<ISignedUrl>('Account', 'documentUrl', { id })).data
+
   const uzumOffer = async (orderId: string): Promise<IUzumOffer> =>
     (await http.call<IUzumOffer>('Account', 'uzumOffer', { id: orderId })).data
 
@@ -93,7 +97,7 @@ export const useAccountRepository = () => {
 
   return {
     uzumOffer, uzumStart, uzumCheck,
-    uploadDocument, removeDocument,
+    uploadDocument, removeDocument, documentUrl,
     orders, order, updateProfile, changePassword, requests, esims,
     travellers, saveTraveller, removeTraveller, sendPhoneCode, verifyPhone, deleteAccount,
   }

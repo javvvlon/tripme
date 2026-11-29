@@ -255,15 +255,24 @@
     }
 
     &__doc-name {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
         font-size: size(14);
         font-weight: 600;
         color: var(--tm-ink-1);
+        text-align: left;
         text-decoration: none;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        cursor: pointer;
 
         &:hover { color: var(--tm-brand-secondary); }
+        &:disabled { opacity: .6; cursor: progress; }
     }
 
     &__doc-meta {

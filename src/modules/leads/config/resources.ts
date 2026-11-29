@@ -37,6 +37,7 @@ export const resource: IResource = {
     removeItem: { url: 'cms/orders/:id/items/:itemId', method: 'DELETE' },
     issueItem: { url: 'cms/orders/:id/items/:itemId/issue', method: 'POST' },
     removeDocument: { url: 'cms/documents/:id', method: 'DELETE' },
+    documentUrl: { url: 'cms/documents/:id/url', method: 'GET' },
     patchOrder: { url: 'cms/orders/:id', method: 'PATCH' },
     archiveOrder: { url: 'cms/orders/:id/archive', method: 'POST' },
     orderTravellers: { url: 'cms/orders/:id/travellers', method: 'GET' },

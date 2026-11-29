@@ -336,7 +336,6 @@ export interface IOrderDocument {
   order_id: string
   kind: DocumentKind
   name: string
-  url: string
   size: number
   created_at: string
 }

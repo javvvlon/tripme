@@ -8,7 +8,8 @@ export const useCustomerOrder = () => {
   const { loadFailed, failed, saved } = useToast()
   const { ask } = useConfirm()
   const route = useRoute()
-  const { order: fetchOrder, uploadDocument, removeDocument } = useAccountRepository()
+  const { order: fetchOrder, uploadDocument, removeDocument, documentUrl } = useAccountRepository()
+  const { open: openDocument, opening: openingDocument } = useDocumentOpener(documentUrl)
 
   const id = computed(() => String(route.params.id ?? ''))
 
@@ -66,5 +67,5 @@ export const useCustomerOrder = () => {
     }
   }
 
-  return { order, status, missing, history, uploading, upload, removeOwn, refresh }
+  return { order, status, missing, history, uploading, upload, removeOwn, openDocument, openingDocument, refresh }
 }

@@ -285,7 +285,13 @@
                         <span class="tm-cms-order__glyph" :class="`is-${document.kind}`"><Icon name="doc" :size="15" /></span>
 
                         <span class="tm-cms-order__item-main">
-                            <a class="tm-cms-order__doc-name" :href="document.url" target="_blank" rel="noopener">{{ document.name }}</a>
+                            <button
+                                type="button" class="tm-cms-order__doc-name"
+                                :aria-busy="openingDocument === document.id ? 'true' : undefined"
+                                @click="openDocument(document.id)"
+                            >
+                                {{ document.name }}
+                            </button>
                             <span class="tm-cms-order__item-sub">
                                 {{ t(`cms.orders.documents.kinds.${document.kind}`) }} · {{ weight(document.size) }} · {{ fullDate(document.created_at) }}
                             </span>
@@ -377,7 +383,7 @@ const noteId = useId()
 const {
     order, draft, status, error, saving, saved, history,
     statusOptions, change, submit, archive, restore, assignManager,
-    documents, documentsLoading, working, loadDocuments, generate, attach, dropDocument,
+    documents, documentsLoading, working, loadDocuments, generate, attach, dropDocument, openDocument, openingDocument,
     cancelling, cancelReason, confirmCancel,
 } = useOrder()
 

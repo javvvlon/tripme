@@ -1,5 +1,6 @@
 import type { IFinanceRaw, IPaymentDraft } from '../contracts/finance'
 import type { AnyObject } from '~/shared/contracts/data'
+import type { ISignedUrl } from '~/shared/contracts/files'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -51,8 +52,11 @@ export const useFinanceRepository = () => {
   const uzumRefundable = async (paymentId: string): Promise<{ refunded_uzs: number, refundable_uzs: number }> =>
     (await http.call<{ refunded_uzs: number, refundable_uzs: number }>('Finance', 'uzumRefundable', { id: paymentId })).data
 
+  const receiptUrl = async (documentId: string): Promise<ISignedUrl> =>
+    (await http.call<ISignedUrl>('Finance', 'receiptUrl', { id: documentId })).data
+
   const setBalanceDue = async (orderId: string, date: string | null): Promise<IFinanceRaw> =>
     (await http.call<IFinanceRaw>('Finance', 'setBalanceDue', { id: orderId }, { date } as AnyObject)).data
 
-  return { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable }
+  return { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl }
 }

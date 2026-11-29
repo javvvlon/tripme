@@ -22,6 +22,7 @@ export const resource: IResource = {
     deleteAccount: { url: 'users/profile', method: 'DELETE' },
     uploadDocument: { url: 'account/orders/:id/documents', method: 'POST' },
     removeDocument: { url: 'account/documents/:id', method: 'DELETE' },
+    documentUrl: { url: 'account/documents/:id/url', method: 'GET' },
     uzumOffer: { url: 'account/orders/:id/uzum', method: 'GET' },
     uzumStart: { url: 'account/orders/:id/uzum', method: 'POST' },
     uzumCheck: { url: 'account/orders/:id/uzum/:number', method: 'GET' },

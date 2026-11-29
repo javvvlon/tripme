@@ -33,7 +33,7 @@ export interface IPaymentRaw {
   method: PaymentMethod
   paid_at: string
   note: string
-  receipt: { name: string, url: string } | null
+  receipt: { id: string, name: string } | null
   reverses: string | null
   reversed: boolean
   system: boolean

@@ -43,8 +43,10 @@ export const useOrder = () => {
 
   const {
     order: fetchOrder, orderHistory, patchOrder, archiveOrder, restoreOrder,
-    orderDocuments, generateDocument, attachDocument, removeDocument,
+    orderDocuments, generateDocument, attachDocument, removeDocument, documentUrl,
   } = useLeadsRepository()
+
+  const { open: openDocument, opening: openingDocument } = useDocumentOpener(documentUrl)
 
   const id = computed(() => String(route.params.id ?? ''))
 
@@ -303,7 +305,7 @@ export const useOrder = () => {
   return {
     order, draft, status, error, saving, saved, history,
     statusOptions, change, submit, archive, restore, refresh, assignManager,
-    documents, documentsLoading, working, loadDocuments, generate, attach, dropDocument,
+    documents, documentsLoading, working, loadDocuments, generate, attach, dropDocument, openDocument, openingDocument,
     cancelling, cancelReason, confirmCancel,
   }
 }
