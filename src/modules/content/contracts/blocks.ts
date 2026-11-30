@@ -440,6 +440,7 @@ export interface IMediaFolderRaw {
   id: string
   name: string
   count: number
+  parent_id?: string | null
 }
 
 export interface IListSummaryRaw {

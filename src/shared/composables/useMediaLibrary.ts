@@ -23,6 +23,7 @@ export const useMediaLibrary = () => {
       id: item.id,
       name: item.name,
       count: item.count ?? 0,
+      parentId: item.parent_id ?? null,
     }))
 
   return {
@@ -30,6 +31,7 @@ export const useMediaLibrary = () => {
     mediaFolders,
     createFolder: repository.createFolder,
     renameFolder: repository.renameFolder,
+    moveFolder: repository.moveFolder,
     deleteFolder: repository.deleteFolder,
     removeMedia: repository.removeUpload,
     describeMedia: repository.describeUpload,

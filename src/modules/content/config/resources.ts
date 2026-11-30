@@ -27,6 +27,7 @@ export const resource: IResource = {
     folders: { url: 'media/folders', method: 'GET' },
     createFolder: { url: 'media/folders', method: 'POST' },
     renameFolder: { url: 'media/folders/:id', method: 'PATCH' },
+    moveFolder: { url: 'media/folders/:id', method: 'PATCH' },
     deleteFolder: { url: 'media/folders/:id', method: 'DELETE' },
     removeUpload: { url: 'uploads', method: 'DELETE', params: ['url'] },
     renameUpload: { url: 'uploads', method: 'PATCH' },

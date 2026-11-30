@@ -2617,16 +2617,23 @@
       "all": "Barchasi",
       "unfiled": "Papkasiz",
       "add": "Yangi papka",
+      "addSub": "Yangi ichki papka",
       "field": "Papka",
       "none": "Papkasiz",
       "namePlaceholder": "Masalan: Misr",
       "rename": "Nomini oʻzgartirish",
       "remove": "Papkani oʻchirish",
+      "move": "Koʻchirish",
+      "moveTitle": "Papkani koʻchirish",
+      "moveField": "Qayerga",
+      "top": "Yuqori daraja",
+      "path": "Papka yoʻli",
+      "subfolders": "Ichki papkalar",
       "empty": "Bu papka hozircha boʻsh.",
       "failed": "Papkani oʻzgartirib boʻlmadi.",
       "confirmRemove": {
         "title": "Papka oʻchirilsinmi?",
-        "lead": "Rasmlar galereyada qoladi — ular shunchaki bu papkadan chiqadi."
+        "lead": "Rasmlar va ichki papkalar bir daraja yuqoriga oʻtadi. Fayllarning oʻzi oʻchirilmaydi."
       }
     }
   },

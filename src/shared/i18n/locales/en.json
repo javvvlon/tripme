@@ -2617,16 +2617,23 @@
       "all": "All",
       "unfiled": "Unfiled",
       "add": "New folder",
+      "addSub": "New subfolder",
       "field": "Folder",
       "none": "No folder",
       "namePlaceholder": "For example: Egypt",
       "rename": "Rename",
       "remove": "Delete folder",
+      "move": "Move",
+      "moveTitle": "Move folder",
+      "moveField": "Move to",
+      "top": "Top level",
+      "path": "Folder path",
+      "subfolders": "Subfolders",
       "empty": "This folder is empty.",
       "failed": "Could not change the folder.",
       "confirmRemove": {
         "title": "Delete this folder?",
-        "lead": "The images stay in the gallery — they simply stop being filed here."
+        "lead": "Images and subfolders move up one level. The files themselves are not deleted."
       }
     }
   },

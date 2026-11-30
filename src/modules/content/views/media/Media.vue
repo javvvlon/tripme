@@ -29,11 +29,11 @@
                 {{ t('media.folders.all') }}
             </button>
             <button
-                v-for="entry in folders" :key="entry.id"
-                type="button" class="tm-cms-media__folder" :class="{ 'is-on': folder === entry.id }"
+                v-for="entry in topFolders" :key="entry.id"
+                type="button" class="tm-cms-media__folder" :class="{ 'is-on': rootFolder === entry.id }"
                 @click="pickFolder(entry.id)"
             >
-                <Icon name="folder" :size="13" />{{ entry.name }}<span>{{ entry.count }}</span>
+                <Icon name="folder" :size="13" />{{ entry.name }}<span>{{ totalOf(entry.id) }}</span>
             </button>
             <button
                 v-if="folders.length"
@@ -45,18 +45,30 @@
             <button type="button" class="tm-cms-media__folder is-add" @click="startFolder()">
                 <Icon name="plus" :size="13" />{{ t('media.folders.add') }}
             </button>
+        </nav>
+
+        <div v-if="currentFolder" class="tm-cms-media__trail">
+            <nav class="tm-cms-media__crumbs" :aria-label="t('media.folders.path')">
+                <button type="button" @click="pickFolder('')">{{ t('media.folders.all') }}</button>
+                <template v-for="(entry, index) in trail" :key="entry.id">
+                    <Icon name="chevron-right" :size="12" />
+                    <strong v-if="index === trail.length - 1" aria-current="page">{{ entry.name }}</strong>
+                    <button v-else type="button" @click="pickFolder(entry.id)">{{ entry.name }}</button>
+                </template>
+            </nav>
+
+            <Button size="sm" variant="ghost" icon="plus" @click="startFolder(null, currentFolder.id)">{{ t('media.folders.addSub') }}</Button>
 
             <MoreMenu
-                v-if="currentFolder"
-                class="tm-cms-media__folder-menu"
                 :label="t('media.folders.field')"
                 :items="[
                     { key: 'rename', label: t('media.folders.rename'), icon: 'pencil' },
+                    { key: 'move', label: t('media.folders.move'), icon: 'arrow-right' },
                     { key: 'remove', label: t('media.folders.remove'), icon: 'trash', danger: true },
                 ]"
-                @select="key => key === 'rename' ? startFolder(currentFolder!.id) : (dropFolderOpen = true)"
+                @select="folderAction"
             />
-        </nav>
+        </div>
 
         <div v-if="selecting" class="tm-cms-media__bar" role="toolbar">
             <strong>{{ t('cms.media.selected', { n: selected.length }) }}</strong>
@@ -70,7 +82,7 @@
                 <select :disabled="working === 'move'" :aria-label="t('cms.media.moveTo')" @change="moveSelected(($event.target as HTMLSelectElement).value); ($event.target as HTMLSelectElement).selectedIndex = 0">
                     <option value="" disabled selected>{{ t('cms.media.moveTo') }}</option>
                     <option value="">{{ t('media.folders.none') }}</option>
-                    <option v-for="entry in folders" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+                    <option v-for="row in folderOptions" :key="row.folder.id" :value="row.folder.id">{{ folderOptionLabel(row) }}</option>
                 </select>
             </label>
 
@@ -79,16 +91,26 @@
 
         <div class="tm-cms-media__body" :class="{ 'has-panel': focused }">
             <section class="tm-cms-media__library">
+                <ul v-if="subfolders.length && !query" class="tm-cms-media__subfolders" :aria-label="t('media.folders.subfolders')">
+                    <li v-for="entry in subfolders" :key="entry.id">
+                        <button type="button" class="tm-cms-media__subfolder" @click="pickFolder(entry.id)">
+                            <Icon name="folder" :size="18" />
+                            <span>{{ entry.name }}</span>
+                            <small>{{ totalOf(entry.id) }}</small>
+                        </button>
+                    </li>
+                </ul>
+
                 <EditorSkeleton v-if="loading && !items.length" variant="rows" />
 
                 <p v-else-if="failed" class="tm-cms-media__state">{{ t('media.failed') }}</p>
 
-                <button v-else-if="!items.length" type="button" class="tm-cms-media__empty" @click="browse">
+                <button v-else-if="!items.length && !(subfolders.length && !query)" type="button" class="tm-cms-media__empty" @click="browse">
                     <Icon name="image" :size="28" />
                     {{ query ? t('media.noMatches') : folder ? t('media.folders.empty') : t('media.empty') }}
                 </button>
 
-                <ul v-else class="tm-cms-media__grid">
+                <ul v-else-if="items.length" class="tm-cms-media__grid">
                     <li
                         v-for="item in visible" :key="item.path"
                         class="tm-cms-media__tile"
@@ -140,7 +162,7 @@
                     <span>{{ t('media.folders.field') }}</span>
                     <select :value="focused.folderId ?? ''" :disabled="working === 'folder'" @change="moveFocused(($event.target as HTMLSelectElement).value)">
                         <option value="">{{ t('media.folders.none') }}</option>
-                        <option v-for="entry in folders" :key="entry.id" :value="entry.id">{{ entry.name }}</option>
+                        <option v-for="row in folderOptions" :key="row.folder.id" :value="row.folder.id">{{ folderOptionLabel(row) }}</option>
                     </select>
                 </label>
 
@@ -197,7 +219,7 @@
 
         <Modal
             v-model="folderOpen"
-            :title="folderEditing ? t('media.folders.rename') : t('media.folders.add')"
+            :title="folderEditing ? t('media.folders.rename') : folderParent ? t('media.folders.addSub') : t('media.folders.add')"
             :confirm-label="t('common.save')"
             :busy="folderBusy" :error="folderError"
             :disabled="!folderName.trim()"
@@ -216,6 +238,24 @@
             tone="danger" size="sm"
             @confirm="confirmDropFolder"
         />
+
+        <Modal
+            v-model="moveFolderOpen"
+            :title="t('media.folders.moveTitle')"
+            :confirm-label="t('media.folders.move')"
+            :busy="moveFolderBusy" :error="moveFolderError"
+            :disabled="moveFolderTarget === (currentFolder?.parentId ?? '')"
+            size="sm"
+            @confirm="confirmMoveFolder"
+        >
+            <label class="tm-cms-media__field">
+                <span>{{ t('media.folders.moveField') }}</span>
+                <select v-model="moveFolderTarget" :disabled="moveFolderBusy">
+                    <option value="">{{ t('media.folders.top') }}</option>
+                    <option v-for="row in moveFolderOptions" :key="row.folder.id" :value="row.folder.id">{{ folderOptionLabel(row) }}</option>
+                </select>
+            </label>
+        </Modal>
     </div>
 </template>
 
@@ -226,6 +266,7 @@ import MoreMenu from '~/shared/components/moreMenu/MoreMenu.vue'
 import Tooltip from '~/shared/components/tooltip/Tooltip.vue'
 import type { IMediaFile } from '~/shared/components/mediaLibrary/MediaLibrary.d'
 import type { IMediaUseRaw } from '~/modules/content/contracts/blocks'
+import { folderOptionLabel } from '~/shared/helpers/media-folders'
 import { useMediaPage } from './Media.hooks'
 import { MEDIA_ACCEPT, MEDIA_PAGE_SIZE, MEDIA_UNFILED } from './Media.config'
 
@@ -234,6 +275,8 @@ const localePath = useLocalePath()
 
 const {
     items, visible, folders, folder, query, limit, loading, failed,
+    topFolders, folderOptions, trail, subfolders, rootFolder, totalOf, folderParent, folderAction,
+    moveFolderOpen, moveFolderTarget, moveFolderBusy, moveFolderError, moveFolderOptions, confirmMoveFolder,
     focused, focus, selected, picked, selecting, toggle, selectAll, clearSelection,
     uses, size, measured, title, working, saveTitle, moveFocused, moveSelected, duplicate, copyLink,
     nameOf, pickFolder, upload, fileInput, dragging, browse, onPicked, dropped,

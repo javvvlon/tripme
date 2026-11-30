@@ -34,14 +34,14 @@
             </button>
 
             <button
-                v-for="entry in folders" :key="entry.id"
+                v-for="row in folderList" :key="row.folder.id"
                 type="button" class="tm-media__folder"
-                :class="{ 'is-active': folder === entry.id }"
-                @click="pickFolder(entry.id)"
+                :class="{ 'is-active': folder === row.folder.id }"
+                @click="pickFolder(row.folder.id)"
             >
                 <Icon name="folder" :size="13" />
-                {{ entry.name }}
-                <span class="tm-media__folder-count">{{ entry.count }}</span>
+                {{ pathOf(row.folder.id) }}
+                <span class="tm-media__folder-count">{{ row.folder.count }}</span>
             </button>
 
             <button
@@ -136,8 +136,8 @@
                                 @change="fileInto(($event.target as HTMLSelectElement).value)"
                             >
                                 <option value="">{{ t('media.folders.none') }}</option>
-                                <option v-for="entry in folders" :key="entry.id" :value="entry.id">
-                                    {{ entry.name }}
+                                <option v-for="row in folderList" :key="row.folder.id" :value="row.folder.id">
+                                    {{ folderOptionLabel(row) }}
                                 </option>
                             </select>
                         </label>
@@ -189,6 +189,7 @@ import Input from '~/shared/components/input/Input.vue'
 import Icon from '~/shared/components/icon/Icon.vue'
 import Tooltip from '~/shared/components/tooltip/Tooltip.vue'
 import { ModalSize } from '~/shared/components/modal/Modal.config'
+import { folderOptionLabel, folderRows, folderTrail } from '~/shared/helpers/media-folders'
 import type { IGalleryResult, IMediaFile, IMediaFolder, IMediaLibraryProps } from './MediaLibrary.d'
 
 const MAX_TITLE = 120
@@ -224,6 +225,8 @@ const name = ref('')
 const query = ref('')
 const folder = ref('')
 const folders = ref<IMediaFolder[]>([])
+const folderList = computed(() => folderRows(folders.value))
+const pathOf = (id: string) => folderTrail(folders.value, id).map(entry => entry.name).join(' / ')
 const foldering = ref(false)
 const folderName = ref('')
 const renamingFolder = ref<string | null>(null)
@@ -292,7 +295,7 @@ async function saveFolder() {
 
   try {
     if (renamingFolder.value) await renameFolder(renamingFolder.value, name)
-    else folder.value = (await createFolder(name)).id
+    else folder.value = (await createFolder(name, folder.value && folder.value !== 'none' ? folder.value : null)).id
 
     foldering.value = false
     await loadFolders()
@@ -324,7 +327,7 @@ async function dropFolder() {
 
   try {
     await deleteFolder(entry.id)
-    folder.value = ''
+    folder.value = entry.parentId ?? ''
     await loadFolders()
     await load()
   }

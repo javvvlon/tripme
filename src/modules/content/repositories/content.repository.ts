@@ -2,6 +2,7 @@ import { PageContent } from '~/modules/content/models/PageContent'
 import { PageMeta } from '~/modules/content/models/PageMeta'
 import { EditableSection } from '~/modules/content/models/EditableSection'
 import { SectionsIntention } from '~/modules/content/intentions/sections'
+import { MediaFolderIntention } from '~/modules/content/intentions/media-folders'
 import type { ContentLocale } from '~/modules/content/contracts/content'
 import type {
   IContentLayoutRaw,
@@ -25,6 +26,7 @@ import type { IPostRaw } from '~/modules/posts/contracts/posts'
  */
 export const useContentRepository = () => {
   const http = useHttp()
+  const folderIntention = new MediaFolderIntention()
 
   const pageContent = async (page: ContentPage, locale: ContentLocale): Promise<PageContent> => {
     const response = await http.call<IPageContentRaw>('Content', 'pageContent', { page })
@@ -116,14 +118,18 @@ export const useContentRepository = () => {
     return response.data
   }
 
-  const createFolder = async (name: string): Promise<IMediaFolderRaw> => {
-    const response = await http.call<IMediaFolderRaw>('Content', 'createFolder', {}, { name })
+  const createFolder = async (name: string, parentId: string | null = null): Promise<IMediaFolderRaw> => {
+    const response = await http.call<IMediaFolderRaw>('Content', 'createFolder', {}, folderIntention.toRequest({ name, parentId }))
 
     return response.data
   }
 
   const renameFolder = async (id: string, name: string): Promise<void> => {
     await http.call<void>('Content', 'renameFolder', { id }, { name })
+  }
+
+  const moveFolder = async (id: string, parentId: string | null): Promise<void> => {
+    await http.call<void>('Content', 'moveFolder', { id }, folderIntention.toRequest({ parentId }))
   }
 
   const deleteFolder = async (id: string): Promise<void> => {
@@ -175,6 +181,6 @@ export const useContentRepository = () => {
   return {
     pageContent, pageMeta, savePageMeta,
     layouts, createLayout, deleteLayout, lists, list, createList, updateList, deleteList, sections, saveSections, previewPage, upload, library, removeUpload, describeUpload,
-    folders, createFolder, renameFolder, deleteFolder, duplicateUpload, uploadUsage,
+    folders, createFolder, renameFolder, moveFolder, deleteFolder, duplicateUpload, uploadUsage,
   }
 }

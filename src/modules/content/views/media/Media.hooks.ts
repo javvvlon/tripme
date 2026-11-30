@@ -1,5 +1,6 @@
 import type { IMediaFile, IMediaFolder } from '~/shared/components/mediaLibrary/MediaLibrary.d'
 import type { IMediaUseRaw } from '~/modules/content/contracts/blocks'
+import { childFolders, folderBranch, folderRows, folderTotal, folderTrail } from '~/shared/helpers/media-folders'
 import { MEDIA_ACCEPT, MEDIA_MAX_BYTES, MEDIA_PAGE_SIZE, MEDIA_TITLE_MAX, MEDIA_UNFILED } from './Media.config'
 
 /**
@@ -9,7 +10,7 @@ export const useMediaPage = () => {
   const { t } = useI18n()
   const toast = useToast()
   const {
-    mediaLibrary, mediaFolders, createFolder, renameFolder, deleteFolder,
+    mediaLibrary, mediaFolders, createFolder, renameFolder, moveFolder, deleteFolder,
     removeMedia, describeMedia, uploadMedia, duplicateMedia, mediaUsage,
   } = useMediaLibrary()
 
@@ -340,14 +341,24 @@ export const useMediaPage = () => {
     }
   }
 
+  const topFolders = computed(() => childFolders(folders.value, null))
+  const folderOptions = computed(() => folderRows(folders.value))
+  const isFolder = computed(() => Boolean(folder.value) && folder.value !== MEDIA_UNFILED)
+  const trail = computed(() => (isFolder.value ? folderTrail(folders.value, folder.value) : []))
+  const subfolders = computed(() => (isFolder.value ? childFolders(folders.value, folder.value) : []))
+  const rootFolder = computed(() => trail.value[0]?.id ?? folder.value)
+  const totalOf = (id: string) => folderTotal(folders.value, id)
+
   const folderOpen = ref(false)
   const folderName = ref('')
   const folderEditing = ref<string | null>(null)
+  const folderParent = ref<string | null>(null)
   const folderBusy = ref(false)
   const folderError = ref('')
 
-  const startFolder = (id: string | null = null) => {
+  const startFolder = (id: string | null = null, parentId: string | null = null) => {
     folderEditing.value = id
+    folderParent.value = id ? null : parentId
     folderName.value = id ? folders.value.find(entry => entry.id === id)?.name ?? '' : ''
     folderError.value = ''
     folderOpen.value = true
@@ -363,7 +374,7 @@ export const useMediaPage = () => {
 
     try {
       if (folderEditing.value) await renameFolder(folderEditing.value, name)
-      else pickFolder((await createFolder(name)).id)
+      else pickFolder((await createFolder(name, folderParent.value)).id)
 
       folderOpen.value = false
       await loadFolders()
@@ -393,7 +404,7 @@ export const useMediaPage = () => {
     try {
       await deleteFolder(entry.id)
       dropFolderOpen.value = false
-      folder.value = ''
+      folder.value = entry.parentId ?? ''
       await loadFolders()
       await load()
     }
@@ -405,8 +416,59 @@ export const useMediaPage = () => {
     }
   }
 
+  const moveFolderOpen = ref(false)
+  const moveFolderTarget = ref('')
+  const moveFolderBusy = ref(false)
+  const moveFolderError = ref('')
+
+  const moveFolderOptions = computed(() => {
+    const entry = currentFolder.value
+
+    return entry ? folderRows(folders.value, folderBranch(folders.value, entry.id)) : []
+  })
+
+  const startMoveFolder = () => {
+    moveFolderTarget.value = currentFolder.value?.parentId ?? ''
+    moveFolderError.value = ''
+    moveFolderOpen.value = true
+  }
+
+  async function confirmMoveFolder() {
+    const entry = currentFolder.value
+
+    if (!entry) return
+
+    moveFolderBusy.value = true
+    moveFolderError.value = ''
+
+    try {
+      await moveFolder(entry.id, moveFolderTarget.value || null)
+      moveFolderOpen.value = false
+      await loadFolders()
+    }
+    catch {
+      moveFolderError.value = t('media.folders.failed')
+    }
+    finally {
+      moveFolderBusy.value = false
+    }
+  }
+
+  const folderAction = (key: string) => {
+    const entry = currentFolder.value
+
+    if (!entry) return
+
+    if (key === 'rename') startFolder(entry.id)
+    else if (key === 'sub') startFolder(null, entry.id)
+    else if (key === 'move') startMoveFolder()
+    else if (key === 'remove') dropFolderOpen.value = true
+  }
+
   return {
     items, visible, folders, folder, query, limit, loading, failed,
+    topFolders, folderOptions, isFolder, trail, subfolders, rootFolder, totalOf, folderParent, folderAction,
+    moveFolderOpen, moveFolderTarget, moveFolderBusy, moveFolderError, moveFolderOptions, confirmMoveFolder,
     focused, focus, selected, picked, selecting, toggle, selectAll, clearSelection,
     uses, size, measured, title, working, saveTitle, moveFocused, moveSelected, duplicate, copyLink,
     nameOf, pickFolder, upload, fileInput, dragging, browse, onPicked, dropped,
