@@ -3218,7 +3218,7 @@
     "quote": {
       "choose": "Which one works for you?",
       "answers": "Client's answer",
-      "variant": "Variant {n}",
+      "variant": "Option {n}",
       "accept": "Works for me",
       "decline": "Not for me",
       "accepted": "Works",
