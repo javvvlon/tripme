@@ -79,8 +79,8 @@
                 </div>
             </section>
 
-            <template #footer>
-                <div v-if="adminGroup" class="tm-cms__admin" role="group" :aria-label="t(adminGroup.labelKey)">
+            <div v-if="adminGroup" class="tm-cms__admin-slot">
+                <div class="tm-cms__admin" role="group" :aria-label="t(adminGroup.labelKey)">
                     <span v-if="!collapsed" class="tm-cms__admin-title">
                         <Icon :name="adminGroup.icon ?? 'shield'" :size="13" :stroke="2.2" />{{ t(adminGroup.labelKey) }}
                     </span>
@@ -93,7 +93,9 @@
                         :compact="collapsed"
                     />
                 </div>
+            </div>
 
+            <template #footer>
                 <Tooltip :text="t('cms.nav.openSite')" side="right" :disabled="!collapsed" class="tm-cms__site-tip">
                     <NuxtLink :to="localePath('/')" class="tm-cms__site" :aria-label="collapsed ? t('cms.nav.openSite') : undefined">
                         <span class="tm-cms__site-icon"><Icon name="globe" :size="18" /></span>

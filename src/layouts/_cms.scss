@@ -137,6 +137,11 @@
         transform: translateY(-50%);
     }
 
+    &__admin-slot {
+        margin-top: auto;
+        padding-top: 14px;
+    }
+
     &__admin {
         display: flex;
         flex-direction: column;
