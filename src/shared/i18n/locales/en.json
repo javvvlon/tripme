@@ -3231,6 +3231,18 @@
       "accepted": "Works",
       "declined": "Not for them",
       "waiting": "Waiting for an answer"
+    },
+    "push": {
+      "title": "Notifications for new messages",
+      "client": "We’ll show a browser notification when your manager replies, even if the TripMe tab is closed.",
+      "staff": "We’ll show a browser notification when a client writes, even if the TripMe tab is closed.",
+      "enable": "Turn on",
+      "later": "Not now",
+      "on": "Browser notifications are on",
+      "offState": "Browser notifications are off",
+      "off": "Turn off",
+      "blocked": "Your browser blocks notifications for TripMe. Allow them in the site settings.",
+      "failed": "Couldn’t turn on notifications. Please try again."
     }
   },
   "carousel": {

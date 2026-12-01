@@ -1,5 +1,5 @@
 import type { AnyObject } from '~/shared/contracts/data'
-import type { IInboxRow, IMessage, IQuoteVariantInput, IThread, VariantDecision } from '../contracts/messages'
+import type { IInboxRow, IMessage, IQuoteVariantInput, IThread, IWebPushSubscription, VariantDecision } from '../contracts/messages'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -34,5 +34,15 @@ export const useMessagesRepository = () => {
 
   const streamTicket = async (): Promise<string> => (await http.call<{ ticket: string }>('Messages', 'streamTicket')).data.ticket
 
-  return { mine, mineUnread, sendMine, inbox, inboxUnread, clientThread, sendToClient, sendQuote, answerVariant, clientUnread, streamTicket }
+  const webPushKey = async (): Promise<string | null> => (await http.call<{ public_key: string | null }>('Messages', 'webPushKey')).data.public_key
+
+  const subscribeWebPush = async (subscription: IWebPushSubscription): Promise<void> => {
+    await http.call<void>('Messages', 'webPushSubscribe', {}, subscription as unknown as AnyObject)
+  }
+
+  const unsubscribeWebPush = async (endpoint: string): Promise<void> => {
+    await http.call<void>('Messages', 'webPushUnsubscribe', {}, { endpoint } as AnyObject)
+  }
+
+  return { mine, mineUnread, sendMine, inbox, inboxUnread, clientThread, sendToClient, sendQuote, answerVariant, clientUnread, streamTicket, webPushKey, subscribeWebPush, unsubscribeWebPush }
 }

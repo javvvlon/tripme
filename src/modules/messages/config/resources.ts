@@ -18,5 +18,8 @@ export const resource: IResource = {
     sendQuote: { url: 'cms/clients/:id/messages/quote', method: 'POST' },
     answerVariant: { url: 'account/messages/:id/variants/:n', method: 'POST' },
     streamTicket: { url: 'messages/stream-ticket', method: 'POST' },
+    webPushKey: { url: 'push/web/key', method: 'GET' },
+    webPushSubscribe: { url: 'push/web/subscriptions', method: 'POST' },
+    webPushUnsubscribe: { url: 'push/web/subscriptions/remove', method: 'POST' },
   },
 }

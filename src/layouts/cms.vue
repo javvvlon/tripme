@@ -132,6 +132,7 @@
 <script setup lang="ts">
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
+import { useWebPush } from '~/modules/messages/hooks/use-web-push'
 import { BRAND_NAME } from '~/shared/config/brand'
 import { useLeadsRepository } from '~/modules/leads/repositories'
 import { AI_NODE, CMS_NAVIGATION, OPEN_GROUPS } from '~/modules/content/config/navigation'
@@ -229,6 +230,12 @@ const { onEvent: onMessageEvent } = useMessageStream()
 
 onMessageEvent(async () => { unreadMessages.value = await inboxUnread().catch(() => unreadMessages.value) })
 
+const webPush = useWebPush()
+
+onMounted(() => {
+  watch(() => user.value?.get('id') ?? '', (id) => { if (id) void webPush.start(id) }, { immediate: true })
+})
+
 const badgeOf = (node: INavNode): number | null =>
   node.key === 'leads' && newLeads.value ? newLeads.value : node.key === 'messages' && unreadMessages.value ? unreadMessages.value : null
 
@@ -297,6 +304,7 @@ const roleLabel = computed(() => {
 })
 
 async function signOut() {
+  await webPush.release()
   await logout()
   await navigateTo(localePath('/auth'))
 }

@@ -59,3 +59,13 @@ export interface IInboxRow {
 export type StreamEvent =
   | { type: 'message', clientId: string, message: IMessage }
   | { type: 'read', clientId: string, side: 'client' | 'staff' }
+
+export type WebPushState = 'unsupported' | 'off' | 'prompt' | 'on' | 'blocked'
+
+export type WebPushAudience = 'client' | 'staff'
+
+export interface IWebPushSubscription {
+  endpoint: string
+  keys: { p256dh: string, auth: string }
+  locale: string
+}

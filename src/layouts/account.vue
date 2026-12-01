@@ -57,6 +57,7 @@ import { ACCOUNT_NAVIGATION } from '~/modules/account/config/navigation'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
+import { useWebPush } from '~/modules/messages/hooks/use-web-push'
 import type { IAccountNavItem } from '~/modules/account/config/navigation'
 
 const { t } = useI18n()
@@ -81,6 +82,12 @@ const { onEvent: onMessageEvent } = useMessageStream()
 onMessageEvent(() => { void countUnread() })
 onMounted(() => void countUnread())
 
+const webPush = useWebPush()
+
+onMounted(() => {
+  watch(() => user.value?.get('id') ?? '', (id) => { if (id) void webPush.start(id) }, { immediate: true })
+})
+
 const initials = computed(() => {
   if (!user.value) return ''
 
@@ -96,6 +103,7 @@ const isActive = (item: IAccountNavItem) => {
 }
 
 async function signOut() {
+  await webPush.release()
   await logout()
   await navigateTo(localePath('/'))
 }

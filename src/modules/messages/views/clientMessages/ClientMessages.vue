@@ -5,6 +5,8 @@
             <p class="tm-client-messages__lead">{{ t('messages.lead') }}</p>
         </header>
 
+        <PushPrompt audience="client" />
+
         <ChatThread
             :messages="messages" me="client"
             :busy="busy" :loading="loading" :answering="answering"
@@ -17,6 +19,7 @@
 
 <script setup lang="ts">
 import ChatThread from '~/modules/messages/components/chatThread/ChatThread.vue'
+import PushPrompt from '~/modules/messages/components/pushPrompt/PushPrompt.vue'
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
 import type { IMessage, VariantDecision } from '~/modules/messages/contracts/messages'

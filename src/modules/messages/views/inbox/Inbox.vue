@@ -2,6 +2,8 @@
     <div class="tm-inbox">
         <SectionHead :level="1" :title="t('messages.inboxTitle')" :sub="rows.length ? t('messages.inboxLead', { n: totalUnread }) : ''" />
 
+        <PushPrompt audience="staff" />
+
         <div class="tm-inbox__panel" :class="{ 'is-open': selected }">
             <div v-if="!rows.length" class="tm-inbox__empty">
                 <template v-if="status === 'pending'">
@@ -60,6 +62,7 @@
 
 <script setup lang="ts">
 import ClientChat from '~/modules/messages/components/clientChat/ClientChat.vue'
+import PushPrompt from '~/modules/messages/components/pushPrompt/PushPrompt.vue'
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
 import type { IInboxRow } from '~/modules/messages/contracts/messages'
