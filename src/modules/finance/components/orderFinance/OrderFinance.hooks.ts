@@ -97,16 +97,18 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
 
   const rows = computed(() => (finance.value?.payments ?? []).map((payment: IPaymentRaw) => ({
     ...payment,
-    title: payment.reverses ? t('cms.finance.reversal') : t(`cms.finance.directions.${payment.direction}`),
+    title: payment.reverses
+      ? t(payment.system ? 'cms.finance.paynet.cancelled' : 'cms.finance.reversal')
+      : t(`cms.finance.directions.${payment.direction}`),
     meta: [
       payment.paid_at.split('-').reverse().join('.'),
       t(`cms.finance.methods.${payment.method}`),
-      payment.recorded_by ? t('cms.finance.byWhom', { name: payment.recorded_by }) : '',
+      payment.system ? t('cms.finance.automatic') : payment.recorded_by ? t('cms.finance.byWhom', { name: payment.recorded_by }) : '',
     ].filter(Boolean).join(' · '),
     main: payment.currency === 'UZS' ? sum(payment.amount_uzs) : `${plain(payment.amount)} ${payment.currency}`,
     sub: payment.currency === 'UZS' ? '' : t('cms.finance.paymentUzs', { amount: sum(payment.amount_uzs), rate: plain(payment.fx_rate) }),
     outgoing: payment.direction === 'supplier_out' || payment.direction === 'customer_refund',
-    canReverse: Boolean(finance.value?.can_reverse) && !payment.reverses && !payment.reversed,
+    canReverse: Boolean(finance.value?.can_reverse) && !payment.reverses && !payment.reversed && !payment.system,
   })))
 
   function openForm() {

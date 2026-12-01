@@ -9,7 +9,7 @@ export const CUSTOMER_DIRECTIONS: PaymentDirection[] = ['customer_in', 'customer
 
 export const PAYMENT_METHODS = ['cash', 'uzcard', 'humo', 'card', 'transfer'] as const
 
-export type PaymentMethod = typeof PAYMENT_METHODS[number]
+export type PaymentMethod = typeof PAYMENT_METHODS[number] | 'paynet'
 
 export const PAYMENT_CURRENCIES = ['UZS', 'USD', 'EUR'] as const
 
@@ -34,6 +34,7 @@ export interface IPaymentRaw {
   receipt: { name: string, url: string } | null
   reverses: string | null
   reversed: boolean
+  system?: boolean
   recorded_by: string
   created_at: string
 }
@@ -55,6 +56,7 @@ export interface IFinanceRaw {
   payment_status: PaymentStatus
   legacy_paid: boolean
   can_reverse: boolean
+  paynet?: { service: string, number: number } | null
   payments: IPaymentRaw[]
 }
 
@@ -67,4 +69,28 @@ export interface IPaymentDraft {
   paidAt: string
   note: string
   receipt: File | null
+}
+
+export interface IPaynetRow {
+  uuid: string
+  paynet_id: string
+  provider_trn_id: number
+  order: { uuid: string, ref: string }
+  amount_uzs: number
+  state: 'performed' | 'cancelled'
+  performed_at: string
+  cancelled_at: string | null
+}
+
+export interface IPaynetReport {
+  enabled: boolean
+  service: string
+  service_id: number
+  field: string
+  from: string
+  to: string
+  received_uzs: number
+  cancelled_uzs: number
+  count: number
+  rows: IPaynetRow[]
 }

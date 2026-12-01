@@ -4,7 +4,7 @@
             <Icon name="chevron-left" :size="16" />{{ t('account.order.back') }}
         </NuxtLink>
 
-        <div v-if="status === 'pending'" class="tm-my-order__state">
+        <div v-if="status === 'pending' && !order" class="tm-my-order__state">
             <Spinner />
         </div>
 
@@ -98,6 +98,18 @@
                 </dl>
             </section>
 
+            <PaynetPay
+                v-if="order.paynet"
+                :service="order.paynet.service"
+                :number="order.paynet.number"
+                :balance-uzs="order.balance_uzs"
+                :deposit-due-uzs="order.paynet.deposit_due_uzs"
+                :received-uzs="order.received_uzs"
+                class="tm-my-order__paynet"
+                @watch="watchPayments"
+                @arrived="paymentArrived"
+            />
+
             <section class="tm-my-order__card">
                 <div class="tm-my-order__card-head">
                     <h2 class="tm-my-order__card-title">{{ t('account.order.documents') }}</h2>
@@ -163,6 +175,7 @@ import Icon from '~/shared/components/icon/Icon.vue'
 import Spinner from '~/shared/components/spinner/Spinner.vue'
 import OrderStatusPill from '~/modules/account/components/orderStatusPill/OrderStatusPill.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
+import PaynetPay from '~/modules/account/components/paynetPay/PaynetPay.vue'
 import EsimOffer from '~/modules/esim/components/esimOffer/EsimOffer.vue'
 import { useOrderWords } from '~/modules/account/hooks/use-order-words'
 import { useCustomerOrder } from './Order.hooks'
@@ -172,7 +185,7 @@ const { t, locale } = useI18n()
 const sum = (value: number) => `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(value)} ${t('cms.finance.sum')}`
 const localePath = useLocalePath()
 
-const { order, status, history, uploading, upload, removeOwn } = useCustomerOrder()
+const { order, status, history, uploading, upload, removeOwn, watchPayments, paymentArrived } = useCustomerOrder()
 const { day, moment, span, travellers, price } = useOrderWords()
 
 const weight = (bytes: number): string =>

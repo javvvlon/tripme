@@ -1,4 +1,4 @@
-import type { IFinanceRaw, IPaymentDraft } from '../contracts/finance'
+import type { IFinanceRaw, IPaymentDraft, IPaynetReport } from '../contracts/finance'
 import type { AnyObject } from '~/shared/contracts/data'
 
 /**
@@ -44,5 +44,8 @@ export const useFinanceRepository = () => {
     return response.data
   }
 
-  return { overview, record, reverse, setDeposit }
+  const paynetReport = async (from: string, to: string): Promise<IPaynetReport> =>
+    (await http.call<IPaynetReport>('Finance', 'paynetReport', { from, to })).data
+
+  return { overview, record, reverse, setDeposit, paynetReport }
 }

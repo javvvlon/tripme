@@ -50,6 +50,9 @@ export interface ICustomerOrderDetail extends ICustomerOrder {
   rates_date: string | null
   rates_basis?: 'operator' | 'cbu' | null
   payment_status: 'unpaid' | 'partial' | 'paid' | 'overpaid'
+  deposit_uzs?: number
+  deposit_met?: boolean
+  paynet?: { service: string, number: number, deposit_due_uzs: number } | null
 }
 
 export interface ICustomerRequest {

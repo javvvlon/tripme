@@ -70,6 +70,14 @@
                 <button v-else type="button" class="tm-finance__link" @click="editDeposit">{{ t('cms.finance.depositEdit') }}</button>
             </div>
 
+            <PaynetPanel
+                v-if="finance.paynet"
+                :service="finance.paynet.service"
+                :number="finance.paynet.number"
+                :balance-uzs="finance.balance_uzs"
+                :deposit-due-uzs="finance.deposit_met ? 0 : Math.min(finance.balance_uzs, Math.max(0, Math.ceil(finance.deposit_uzs - finance.received_uzs)))"
+            />
+
             <div class="tm-finance__payments">
                 <h3 class="tm-finance__subtitle">{{ t('cms.finance.payments') }}</h3>
 
@@ -80,7 +88,7 @@
                         <div class="tm-finance__payment-main">
                             <span class="tm-finance__payment-title">
                                 {{ row.title }}
-                                <span v-if="row.reversed" class="tm-finance__tag">{{ t('cms.finance.reversed') }}</span>
+                                <span v-if="row.reversed" class="tm-finance__tag">{{ row.system ? t('cms.finance.paynet.cancelled') : t('cms.finance.reversed') }}</span>
                             </span>
                             <span class="tm-finance__muted">{{ row.meta }}</span>
                             <span v-if="row.note" class="tm-finance__muted">{{ row.note }}</span>
@@ -161,6 +169,7 @@
 import Button from '~/shared/components/button/Button.vue'
 import Modal from '~/shared/components/modal/Modal.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
+import PaynetPanel from '~/modules/finance/components/paynetPanel/PaynetPanel.vue'
 import PriceInput from '~/shared/components/priceInput/PriceInput.vue'
 import { useOrderFinance } from './OrderFinance.hooks'
 import type { IOrderFinanceProps } from './OrderFinance.d'

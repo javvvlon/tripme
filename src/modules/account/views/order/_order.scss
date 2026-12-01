@@ -127,7 +127,9 @@
     &__esim { margin-top: 16px; }
 
     &__grid ~ &__card,
-    &__card ~ &__card { margin-top: 16px; }
+    &__card ~ &__card,
+    &__paynet ~ &__card,
+    &__card ~ &__paynet { margin-top: 16px; }
 
     &__card {
         padding: 20px 22px;

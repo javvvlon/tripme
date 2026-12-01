@@ -387,7 +387,8 @@
         "site": "Site",
         "settings": "Settings",
         "admin": "Administration",
-        "marketing": "Marketing"
+        "marketing": "Marketing",
+        "payments": "Payments"
       },
       "collapse": "Collapse menu",
       "expand": "Expand menu",
@@ -398,7 +399,8 @@
       "team": "Team",
       "media": "Media",
       "selections": "Selections",
-      "tripmeAi": "TripMe AI"
+      "tripmeAi": "TripMe AI",
+      "paynet": "Paynet"
     },
     "roles": {
       "CLIENT": "Client",
@@ -1013,6 +1015,33 @@
         "title": "Reason for refusal",
         "confirm": "Mark as refused",
         "pick": "Choose a reason"
+      },
+      "ai": {
+        "read": "Find tours for this request with AI",
+        "reading": "Reading the request and looking up hotels…",
+        "understood": "How AI read the request",
+        "find": "Find tours",
+        "openSearch": "Open search",
+        "again": "Read again",
+        "hide": "Hide",
+        "anywhere": "destination unclear",
+        "noDestination": "We don't fly there, so pick a destination in search",
+        "datesAssumed": "No dates given, so we search the coming week",
+        "agesAssumed": "Children's ages not given, so we used 7. Check with the client",
+        "crowded": "That many guests rarely fit one room. Two rooms may be needed",
+        "noHotels": "Hotels not found in the catalogue",
+        "missingHotels": "Not in the catalogue: {names}",
+        "budget": {
+          "person": "{amount} per person",
+          "total": "{amount} in total"
+        },
+        "unavailable": "AI is unavailable right now",
+        "empty": "There is nothing in the request to read",
+        "failed": "AI didn't answer. Try again",
+        "room": "Room {n}",
+        "split": "That many guests don't fit one room. Search room by room below",
+        "choose": "The client is weighing several destinations. Search each one separately",
+        "resortMissing": "Operators don't list «{resort}», so we search the whole country"
       }
     },
     "orders": {
@@ -1569,7 +1598,8 @@
         "uzcard": "Uzcard",
         "humo": "Humo",
         "card": "Visa / Mastercard",
-        "transfer": "Bank transfer"
+        "transfer": "Bank transfer",
+        "paynet": "Paynet"
       },
       "status": {
         "unpaid": "Unpaid",
@@ -1578,7 +1608,21 @@
         "overpaid": "Overpaid"
       },
       "legacyPaid": "This order was paid before the payment log and counts as fully paid.",
-      "rateAtCbu": "at the Central Bank rate + 2% of {date}"
+      "rateAtCbu": "at the Central Bank rate + 2% of {date}",
+      "automatic": "automatic",
+      "paynet": {
+        "title": "Pay via Paynet",
+        "lead": "The client can pay on their own — in the Paynet app or at any Paynet point. The payment shows up here automatically.",
+        "number": "Order number",
+        "copyNumber": "Copy number",
+        "copyMessage": "Copy a message for the client",
+        "copied": "Copied",
+        "deposit": "Deposit",
+        "full": "Full balance",
+        "cancelled": "Cancelled in Paynet",
+        "message": "You can pay for order No. {number} through Paynet — in the app or at any Paynet point.\n\n1. Find «{service}».\n2. Enter the order number: {number}.\n3. Enter the amount and pay.\n\nAmount due: {amount}.{deposit}\nThe payment appears in your order on tripme.uz right away.",
+        "messageDeposit": " A deposit of {amount} is enough for us to book the tour."
+      }
     },
     "esim": {
       "title": "eSIM",
@@ -2295,6 +2339,40 @@
         },
         "saved": "{key} saved"
       }
+    },
+    "paynet": {
+      "title": "Paynet payments",
+      "lead": "Every payment clients made through Paynet. Reconcile with the Paynet report by transaction number.",
+      "off": "Paynet payments are switched off",
+      "offHint": "To switch them on, set PAYNET_ENABLED=1, PAYNET_LOGIN and PAYNET_PASSWORD in Railway. While off, Paynet cannot take a payment and clients do not see this option.",
+      "period": "Period",
+      "periods": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "week": "7 days",
+        "month": "30 days"
+      },
+      "from": "From",
+      "to": "To",
+      "received": "Received",
+      "cancelled": "Cancelled",
+      "count": "Transactions",
+      "empty": "No Paynet payments in this period",
+      "columns": {
+        "time": "Time",
+        "paynet": "Paynet No.",
+        "ours": "Our No.",
+        "order": "Order",
+        "amount": "Amount",
+        "state": "Status"
+      },
+      "states": {
+        "performed": "Paid",
+        "cancelled": "Cancelled"
+      },
+      "setup": "Settings for Paynet",
+      "service": "Service",
+      "field": "Field"
     }
   },
   "richEditor": {
@@ -2525,7 +2603,28 @@
       "uploaded": "Uploaded — your manager will see it",
       "removeFile": "Delete file",
       "removeFileTitle": "Delete this file?",
-      "dueAtCbu": "at the Central Bank rate + 2% of {date}"
+      "dueAtCbu": "at the Central Bank rate + 2% of {date}",
+      "paynet": {
+        "eyebrow": "Payment",
+        "title": "Pay via Paynet",
+        "lead": "In the Paynet app or at any Paynet point — no need to visit the office. The payment shows up here by itself.",
+        "number": "Order number",
+        "copyNumber": "Copy",
+        "copyAmount": "Copy amount",
+        "copied": "Copied",
+        "howMuch": "How much to pay",
+        "deposit": "Deposit to book",
+        "depositHint": "With it we send the request to the tour operator",
+        "full": "Full balance",
+        "steps": {
+          "open": "Open the Paynet app or go to a Paynet point",
+          "find": "Find «{service}» and enter number {number}",
+          "pay": "Check the name, enter the amount and pay"
+        },
+        "waiting": "Waiting for the payment from Paynet — it usually arrives within a minute. No need to refresh.",
+        "arrived": "Payment received: {amount}. Thank you!",
+        "arrivedToast": "Payment of {amount} sum received"
+      }
     },
     "profile": {
       "title": "Profile",

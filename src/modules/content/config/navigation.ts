@@ -28,6 +28,15 @@ export const CMS_NAVIGATION: INavNode[] = [
     ],
   },
   {
+    key: 'payments',
+    labelKey: 'cms.nav.groups.payments',
+    icon: 'wallet',
+    roles: ['MANAGER', 'ADMIN'],
+    children: [
+      { key: 'paynet', labelKey: 'cms.nav.paynet', to: '/app/payments/paynet' },
+    ],
+  },
+  {
     key: 'site',
     labelKey: 'cms.nav.groups.site',
     children: [

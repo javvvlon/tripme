@@ -11,5 +11,6 @@ export const resource: IResource = {
     recordPayment: { url: 'cms/orders/:id/payments', method: 'POST' },
     reversePayment: { url: 'cms/payments/:id/reverse', method: 'POST' },
     setDeposit: { url: 'cms/orders/:id/deposit', method: 'PATCH' },
+    paynetReport: { url: 'cms/paynet/transactions', method: 'GET' },
   },
 }
