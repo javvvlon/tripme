@@ -1702,8 +1702,7 @@
         "humo": "Humo",
         "card": "Visa / Mastercard",
         "transfer": "Банковский перевод",
-        "uzum": "Uzum, картой онлайн",
-        "paynet": "Paynet"
+        "uzum": "Uzum, картой онлайн"
       },
       "status": {
         "unpaid": "Не оплачен",
@@ -2759,8 +2758,7 @@
           "uzcard": "Картой Uzcard",
           "humo": "Картой Humo",
           "card": "Картой Visa / Mastercard",
-          "transfer": "Банковским переводом",
-          "paynet": "Через Paynet"
+          "transfer": "Банковским переводом"
         },
         "refunded": "возвращён",
         "refundedPart": "возвращено {amount}"

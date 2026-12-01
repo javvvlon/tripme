@@ -1702,8 +1702,7 @@
         "humo": "Humo",
         "card": "Visa / Mastercard",
         "transfer": "Bank transfer",
-        "uzum": "Uzum, card online",
-        "paynet": "Paynet"
+        "uzum": "Uzum, card online"
       },
       "status": {
         "unpaid": "Unpaid",
@@ -2759,8 +2758,7 @@
           "uzcard": "Uzcard",
           "humo": "Humo",
           "card": "Visa / Mastercard",
-          "transfer": "Bank transfer",
-          "paynet": "Via Paynet"
+          "transfer": "Bank transfer"
         },
         "refunded": "refunded",
         "refundedPart": "{amount} refunded"

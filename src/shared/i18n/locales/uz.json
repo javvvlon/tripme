@@ -1702,8 +1702,7 @@
         "humo": "Humo",
         "card": "Visa / Mastercard",
         "transfer": "Bank oʻtkazmasi",
-        "uzum": "Uzum, onlayn karta orqali",
-        "paynet": "Paynet"
+        "uzum": "Uzum, onlayn karta orqali"
       },
       "status": {
         "unpaid": "Toʻlanmagan",
@@ -2759,8 +2758,7 @@
           "uzcard": "Uzcard kartasi",
           "humo": "Humo kartasi",
           "card": "Visa / Mastercard kartasi",
-          "transfer": "Bank o‘tkazmasi",
-          "paynet": "Paynet orqali"
+          "transfer": "Bank o‘tkazmasi"
         },
         "refunded": "qaytarilgan",
         "refundedPart": "{amount} qaytarilgan"
