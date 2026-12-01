@@ -80,6 +80,20 @@
             </section>
 
             <template #footer>
+                <div v-if="adminGroup" class="tm-cms__admin" role="group" :aria-label="t(adminGroup.labelKey)">
+                    <span v-if="!collapsed" class="tm-cms__admin-title">
+                        <Icon :name="adminGroup.icon ?? 'shield'" :size="13" :stroke="2.2" />{{ t(adminGroup.labelKey) }}
+                    </span>
+                    <NavbarItem
+                        v-for="node in adminGroup.children ?? []" :key="node.key"
+                        :label="t(node.labelKey)"
+                        :icon="collapsed ? adminGroup.icon ?? 'shield' : undefined"
+                        :to="node.to"
+                        :active="isActive(node)"
+                        :compact="collapsed"
+                    />
+                </div>
+
                 <Tooltip :text="t('cms.nav.openSite')" side="right" :disabled="!collapsed" class="tm-cms__site-tip">
                     <NuxtLink :to="localePath('/')" class="tm-cms__site" :aria-label="collapsed ? t('cms.nav.openSite') : undefined">
                         <span class="tm-cms__site-icon"><Icon name="globe" :size="18" /></span>
@@ -144,7 +158,9 @@ const isChildActive = (child: INavNode) => route.path === localePath(child.to ??
 
 const subActive = (node: INavNode) => (node.children ?? []).some(isChildActive)
 
-const groups = computed(() => CMS_NAVIGATION.filter(entry => (!entry.admin || isAdmin.value) && (!entry.roles || entry.roles.includes(role.value))))
+const groups = computed(() => CMS_NAVIGATION.filter(entry => !entry.admin && (!entry.roles || entry.roles.includes(role.value))))
+
+const adminGroup = computed(() => (isAdmin.value ? CMS_NAVIGATION.find(entry => entry.admin) ?? null : null))
 
 const aiActive = computed(() => route.path === localePath(AI_NODE.to!))
 
