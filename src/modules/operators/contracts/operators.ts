@@ -5,6 +5,16 @@ export const OPERATOR_CONNECTIONS = ['mirror', 'api'] as const
 
 export type OperatorConnection = typeof OPERATOR_CONNECTIONS[number]
 
+export const RATE_CURRENCIES = ['USD', 'EUR'] as const
+
+export type RateCurrency = typeof RATE_CURRENCIES[number]
+
+export interface IOperatorSiteRates {
+  day: string
+  captured_at: string
+  rates: Partial<Record<RateCurrency, number>>
+}
+
 export interface IOperatorRaw {
   uuid: string
   slug: string
@@ -20,6 +30,8 @@ export interface IOperatorRaw {
   tin: string
   position: number
   updated_at: string
+  contract_rates?: Partial<Record<RateCurrency, number>>
+  site_rates?: IOperatorSiteRates | null
 }
 
 export interface IOperatorDraft {
@@ -32,4 +44,6 @@ export interface IOperatorDraft {
   apiSecret: string
   note: string
   tin: string
+  contractUsd: string
+  contractEur: string
 }

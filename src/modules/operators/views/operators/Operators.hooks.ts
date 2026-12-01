@@ -15,6 +15,8 @@ const blank = (): IOperatorDraft => ({
   apiSecret: '',
   note: '',
   tin: '',
+  contractUsd: '',
+  contractEur: '',
 })
 
 export const useOperators = () => {
@@ -55,6 +57,8 @@ export const useOperators = () => {
       apiSecret: '',
       note: operator.note,
       tin: operator.tin ?? '',
+      contractUsd: operator.contract_rates?.USD ? String(operator.contract_rates.USD) : '',
+      contractEur: operator.contract_rates?.EUR ? String(operator.contract_rates.EUR) : '',
     })
 
     error.value = ''

@@ -28,6 +28,10 @@ export const useOperatorsRepository = () => {
       api_login: draft.apiLogin.trim(),
       note: draft.note.trim(),
       tin: draft.tin.replace(/\s/g, ''),
+      contract_rates: {
+        USD: draft.contractUsd.replace(/\s/g, '') || null,
+        EUR: draft.contractEur.replace(/\s/g, '') || null,
+      },
     }
 
     if (draft.apiKey.trim()) body.api_key = draft.apiKey.trim()

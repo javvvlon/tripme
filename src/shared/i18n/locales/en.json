@@ -1405,6 +1405,17 @@
       "tips": {
         "siteUrl": "For reference: the operator’s website. It doesn’t affect search.",
         "tin": "9-digit TIN or 14-digit PINFL. Without it, online payment for this operator’s orders stays off."
+      },
+      "rates": {
+        "title": "Settlement rate",
+        "lead": "Balances on this operator's orders use the rate from its website, saved every hour. A contract rate is needed when the operator publishes no rate for a currency: it is used instead of the Central Bank rate + 2%.",
+        "site": "Rate on the operator's website: {rates}. Taken {at}.",
+        "siteMissing": "The operator's website publishes no rate, so the contract rate is used, and without it the Central Bank rate + 2%.",
+        "contract": "Contract rate, sum per 1 {currency}",
+        "siteShort": "Website rate: {rates}",
+        "contractShort": "Contract rate: {rates}",
+        "none": "No rate yet, Central Bank rate + 2% is used",
+        "sum": "{value} UZS"
       }
     },
     "points": {
@@ -1730,7 +1741,8 @@
       "dueSet": "Set due date",
       "dueEdit": "Change due date",
       "dueLabel": "Date",
-      "dueReset": "Use default"
+      "dueReset": "Use default",
+      "rateAtContract": "at the tour operator's contract rate of {date}"
     },
     "esim": {
       "title": "eSIM",

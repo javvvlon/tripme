@@ -1405,6 +1405,17 @@
       "tips": {
         "siteUrl": "Ma’lumot uchun: operator sayti manzili. Qidiruvga ta’sir qilmaydi.",
         "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn to‘lov yoqilmaydi."
+      },
+      "rates": {
+        "title": "Hisob-kitob kursi",
+        "lead": "Bu turoperator buyurtmalari bo‘yicha qoldiq uning saytidagi kurs bo‘yicha hisoblanadi, kurs har soatda saqlanadi. Operator valyuta kursini e’lon qilmasa, shartnoma kursi kerak: shunda hisob MB kursi + 2% emas, shu kurs bo‘yicha yuritiladi.",
+        "site": "Turoperator saytidagi kurs: {rates}. Olingan vaqti: {at}.",
+        "siteMissing": "Turoperator sayti kursni e’lon qilmaydi, hisob shartnoma kursi bo‘yicha, u bo‘lmasa MB kursi + 2% bo‘yicha yuritiladi.",
+        "contract": "Shartnoma kursi, 1 {currency} uchun so‘m",
+        "siteShort": "Saytdagi kurs: {rates}",
+        "contractShort": "Shartnoma kursi: {rates}",
+        "none": "Kurs olinmadi, hisob MB kursi + 2% bo‘yicha",
+        "sum": "{value} so‘m"
       }
     },
     "points": {
@@ -1730,7 +1741,8 @@
       "dueSet": "Muddatni belgilash",
       "dueEdit": "Muddatni o‘zgartirish",
       "dueLabel": "Sana",
-      "dueReset": "Sukut bo‘yicha"
+      "dueReset": "Sukut bo‘yicha",
+      "rateAtContract": "turoperatorning shartnoma kursi bo‘yicha, {date}"
     },
     "esim": {
       "title": "eSIM",

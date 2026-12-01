@@ -27,6 +27,7 @@
                 <div class="tm-cms-operators__identity">
                     <p class="tm-cms-operators__name">{{ operator.name }}</p>
                     <p class="tm-cms-operators__slug">{{ operator.slug }}</p>
+                    <p class="tm-cms-operators__rate">{{ rateLine(operator) }}</p>
                 </div>
 
                 <span class="tm-cms-operators__badge" :class="`is-${operator.connection}`">
@@ -113,6 +114,26 @@
                     />
                 </div>
 
+                <section class="tm-cms-operators__rates" :aria-label="t('cms.operators.rates.title')">
+                    <div class="tm-cms-operators__rates-head">
+                        <span class="tm-cms-operators__label">{{ t('cms.operators.rates.title') }}</span>
+                        <p class="tm-cms-operators__rates-lead">{{ t('cms.operators.rates.lead') }}</p>
+                    </div>
+                    <p class="tm-cms-operators__rates-site">{{ siteLine(current) }}</p>
+                    <div class="tm-cms-operators__grid">
+                        <Input
+                            v-model="draft.contractUsd" dense inputmode="decimal"
+                            :label="t('cms.operators.rates.contract', { currency: 'USD' })"
+                            :placeholder="placeholderOf(current, 'USD')"
+                        />
+                        <Input
+                            v-model="draft.contractEur" dense inputmode="decimal"
+                            :label="t('cms.operators.rates.contract', { currency: 'EUR' })"
+                            :placeholder="placeholderOf(current, 'EUR')"
+                        />
+                    </div>
+                </section>
+
                 <Input v-model="draft.note" dense :rows="2" :label="t('cms.operators.fields.note')" :placeholder="t('cms.operators.notePlaceholder')" />
             </div>
         </Modal>
@@ -125,8 +146,41 @@ import Modal from '~/shared/components/modal/Modal.vue'
 import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import { ModalSize } from '~/shared/components/modal/Modal.config'
 import { useOperators } from './Operators.hooks'
+import { RATE_CURRENCIES } from '~/modules/operators/contracts/operators'
+import type { IOperatorRaw, RateCurrency } from '~/modules/operators/contracts/operators'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+const sums = (value: number) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(value).replace(/\u00a0/g, ' ')
+
+const capturedAt = (iso: string) => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tashkent' }).format(new Date(iso))
+
+const ratesText = (rates: Partial<Record<RateCurrency, number>>) =>
+    RATE_CURRENCIES.filter(currency => rates[currency]).map(currency => `1 ${currency} = ${t('cms.operators.rates.sum', { value: sums(rates[currency]!) })}`).join(' · ')
+
+function rateLine(operator: IOperatorRaw): string {
+    const site = operator.site_rates
+    const contract = operator.contract_rates ?? {}
+
+    if (site && ratesText(site.rates)) return t('cms.operators.rates.siteShort', { rates: ratesText(site.rates) })
+    if (ratesText(contract)) return t('cms.operators.rates.contractShort', { rates: ratesText(contract) })
+
+    return t('cms.operators.rates.none')
+}
+
+function siteLine(operator: IOperatorRaw): string {
+    const site = operator.site_rates
+
+    return site && ratesText(site.rates)
+        ? t('cms.operators.rates.site', { rates: ratesText(site.rates), at: capturedAt(site.captured_at) })
+        : t('cms.operators.rates.siteMissing')
+}
+
+const placeholderOf = (operator: IOperatorRaw, currency: RateCurrency) => {
+    const rate = operator.site_rates?.rates?.[currency]
+
+    return rate ? sums(rate) : ''
+}
 
 const {
     operators, status, error, saving, saved,

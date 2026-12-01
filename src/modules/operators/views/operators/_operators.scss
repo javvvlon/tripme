@@ -81,6 +81,44 @@
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    &__rate {
+        margin: 2px 0 0;
+        color: var(--tm-ink-3);
+        font-size: size(12);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__rates {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 4px;
+    }
+
+    &__rates-head {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    &__rates-lead {
+        margin: 0;
+        max-width: 64ch;
+        color: var(--tm-ink-3);
+        font-size: size(13);
+        line-height: 1.45;
+    }
+
+    &__rates-site {
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: radius('md');
+        background: var(--tm-surface-2);
+        color: var(--tm-ink-2);
+        font-size: size(13);
+        font-variant-numeric: tabular-nums;
+    }
+
     &__badge {
         padding: 3px 10px;
         border: 1px solid var(--tm-border-1);
