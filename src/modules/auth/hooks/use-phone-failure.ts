@@ -9,6 +9,8 @@ export const usePhoneFailureText = () => {
   const { t } = useI18n()
 
   return (failure: PhoneLoginError, fallback: string, wait = 0, emailFallback = false): string => {
+    if (failure.isLocked()) return t('auth.phoneLogin.errors.locked', { time: formatCountdown(wait > 0 ? wait : failure.get('retryAfter') ?? 0) })
+
     switch (failure.get('failure')) {
       case PhoneLoginFailure.InvalidPhone: return t('auth.phoneLogin.errors.invalidPhone')
       case PhoneLoginFailure.PhoneNotUz: return t('auth.phoneLogin.errors.phoneNotUz')

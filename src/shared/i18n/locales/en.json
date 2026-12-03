@@ -471,6 +471,7 @@
         "consentRequired": "This is your first sign-in. Tick the consent box to create an account.",
         "codeExpired": "The code has expired. Request a new one.",
         "tooManyAttempts": "Too many attempts. Request a new code.",
+        "locked": "Too many wrong attempts. Try again in {time}.",
         "verifyFailed": "Could not check the code. Please try again.",
         "emailTaken": "This email is already linked to another account.",
         "saveFailed": "Could not save your details. Please try again.",

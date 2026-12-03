@@ -81,7 +81,7 @@ export const usePhoneSettings = () => {
 
     const wait = step.value === 'code' ? resendIn.value : retryIn.value
 
-    if (value.is(PhoneLoginFailure.TooManyRequests) && value.get('retryAfter') && wait === 0) return ''
+    if (value.waits() && wait === 0) return ''
 
     return describe(value, t('account.phone.errors.failed'), wait)
   })
@@ -112,7 +112,7 @@ export const usePhoneSettings = () => {
   function remember(value: PhoneLoginError, into: Ref<number>) {
     const wait = value.get('retryAfter')
 
-    if (value.is(PhoneLoginFailure.TooManyRequests) && wait) {
+    if (value.waits() && wait) {
       into.value = Date.now() + wait * SECOND
       now.value = Date.now()
     }

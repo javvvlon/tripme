@@ -85,7 +85,7 @@ export const usePhoneLogin = (emailFallback: () => boolean) => {
     const failure = phoneFailure.value
 
     if (!failure || failure.is(PhoneLoginFailure.InvalidPhone, PhoneLoginFailure.PhoneNotUz)) return ''
-    if (failure.is(PhoneLoginFailure.TooManyRequests) && failure.get('retryAfter') && retryIn.value === 0) return ''
+    if (failure.waits() && retryIn.value === 0) return ''
 
     return describe(failure, t('auth.phoneLogin.errors.sendFailed'), retryIn.value, emailFallback())
   })
@@ -94,7 +94,7 @@ export const usePhoneLogin = (emailFallback: () => boolean) => {
     const failure = codeFailure.value
 
     if (!failure) return ''
-    if (failure.is(PhoneLoginFailure.TooManyRequests) && failure.get('retryAfter') && resendIn.value === 0) return ''
+    if (failure.waits() && resendIn.value === 0) return ''
 
     return describe(failure, t('auth.phoneLogin.errors.verifyFailed'), resendIn.value, emailFallback())
   })
@@ -115,7 +115,7 @@ export const usePhoneLogin = (emailFallback: () => boolean) => {
   function rememberWait(failure: PhoneLoginError, into: Ref<number>) {
     const wait = failure.get('retryAfter')
 
-    if (failure.is(PhoneLoginFailure.TooManyRequests) && wait) {
+    if (failure.waits() && wait) {
       into.value = Date.now() + wait * SECOND
       now.value = Date.now()
     }

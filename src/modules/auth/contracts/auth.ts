@@ -76,6 +76,7 @@ export interface IPhoneLoginError {
   status: number
   attemptsLeft: number | null
   retryAfter: number | null
+  locked: boolean
 }
 
 export enum UserRole {

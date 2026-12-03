@@ -471,6 +471,7 @@
         "consentRequired": "Siz birinchi marta kiryapsiz. Akkaunt yaratish uchun roziligingizni belgilang.",
         "codeExpired": "Kodning amal qilish muddati tugadi. Yangi kod so‘rang.",
         "tooManyAttempts": "Urinishlar juda ko‘p. Yangi kod so‘rang.",
+        "locked": "Noto‘g‘ri urinishlar juda ko‘p. {time} dan keyin qayta urinib ko‘ring.",
         "verifyFailed": "Kodni tekshirib bo‘lmadi. Yana urinib ko‘ring.",
         "emailTaken": "Bu pochta boshqa akkauntga bog‘langan.",
         "saveFailed": "Ma’lumotlarni saqlab bo‘lmadi. Yana urinib ko‘ring.",

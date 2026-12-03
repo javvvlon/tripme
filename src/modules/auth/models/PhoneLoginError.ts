@@ -11,6 +11,7 @@ export interface IPhoneLoginErrorRaw {
     code?: string
     attempts_left?: number
     retry_after?: number
+    reason?: string
   }
 }
 
@@ -21,16 +22,27 @@ const count = (value: unknown): number | null => (typeof value === 'number' && N
 export class PhoneLoginError extends Model<IPhoneLoginError> {
   protected static override mapRaw(raw: IPhoneLoginErrorRaw | null | undefined): IPhoneLoginError {
     const code = raw?.data?.code ?? ''
+    const attemptsLeft = count(raw?.data?.attempts_left)
+    const retryAfter = count(raw?.data?.retry_after)
 
     return {
       failure: FAILURES.has(code) ? (code as PhoneLoginFailure) : PhoneLoginFailure.Unknown,
       status: raw?.status ?? 0,
-      attemptsLeft: count(raw?.data?.attempts_left),
-      retryAfter: count(raw?.data?.retry_after),
+      attemptsLeft,
+      retryAfter,
+      locked: Boolean(retryAfter) && (raw?.data?.reason === 'locked' || (code === PhoneLoginFailure.InvalidCode && attemptsLeft === 0)),
     }
   }
 
   public is(...failures: PhoneLoginFailure[]): boolean {
     return failures.includes(this.get('failure'))
+  }
+
+  public isLocked(): boolean {
+    return this.get('locked')
+  }
+
+  public waits(): boolean {
+    return this.isLocked() || (this.is(PhoneLoginFailure.TooManyRequests) && Boolean(this.get('retryAfter')))
   }
 }
