@@ -1,4 +1,4 @@
-import type { IMessage, MessageAuthor, VariantDecision } from '~/modules/messages/contracts/messages'
+import type { IMessage, IRejectedMessage, MessageAuthor, VariantDecision } from '~/modules/messages/contracts/messages'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -11,6 +11,7 @@ export interface IChatThreadProps {
   placeholder?: string
   emptyText?: string
   answering?: string
+  rejected?: IRejectedMessage | null
 }
 
 export interface IChatThreadEmits {

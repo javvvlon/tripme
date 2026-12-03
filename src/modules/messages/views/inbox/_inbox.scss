@@ -3,7 +3,7 @@
 .tm-inbox {
     &__panel {
         display: grid;
-        grid-template-columns: 340px minmax(0, 1fr);
+        grid-template-columns: 372px minmax(0, 1fr);
         height: clamp(520px, calc(100dvh - 250px), 900px);
         margin-top: 20px;
         overflow: hidden;
@@ -17,8 +17,6 @@
         display: flex;
         flex-direction: column;
         min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
         border-right: 1px solid var(--tm-border-1);
     }
 
@@ -155,6 +153,7 @@
 
     &__thread-who {
         display: flex;
+        flex: 1 1 140px;
         flex-direction: column;
         min-width: 0;
 
@@ -179,6 +178,210 @@
         &:hover { background: var(--tm-surface-2); }
     }
 
+    &__tools {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px 12px;
+        border-bottom: 1px solid var(--tm-border-1);
+    }
+
+    &__search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--tm-border-1);
+        border-radius: radius('md');
+        background: var(--tm-surface-field);
+        color: var(--tm-ink-4);
+
+        &:focus-within { border-color: var(--tm-control-focus); }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--tm-ink-1);
+            font: inherit;
+            font-size: size(14);
+        }
+    }
+
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    &__tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: radius('pill');
+        background: var(--tm-surface-2);
+        color: var(--tm-ink-2);
+        font: inherit;
+        font-size: size(12);
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover { background: var(--tm-surface-3); }
+
+        &.is-alert {
+            background: var(--tm-status-danger-soft);
+            color: var(--tm-status-danger-ink);
+        }
+
+        &.is-active {
+            background: var(--tm-ink-1);
+            color: var(--tm-common-white);
+        }
+    }
+
+    &__tab-count {
+        opacity: .7;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__manager {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 6px;
+        color: var(--tm-ink-3);
+        font-size: size(12);
+
+        select {
+            height: 28px;
+            padding: 0 8px;
+            border: 1px solid var(--tm-border-1);
+            border-radius: radius('sm');
+            background: var(--tm-surface-field);
+            color: var(--tm-ink-1);
+            font: inherit;
+            font-size: size(12);
+            font-weight: 600;
+        }
+    }
+
+    &__rows {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    &__nothing {
+        margin: 0;
+        padding: 24px 18px;
+        color: var(--tm-ink-3);
+        font-size: size(13);
+        text-align: center;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        overflow: hidden;
+        color: var(--tm-ink-3);
+        font-size: size(12);
+        white-space: nowrap;
+
+        strong { color: var(--tm-ink-2); font-weight: 700; }
+    }
+
+    &__status {
+        flex: none;
+        padding: 1px 8px;
+        border-radius: radius('pill');
+        background: var(--tm-surface-2);
+        color: var(--tm-ink-3);
+        font-size: size(11);
+        font-weight: 600;
+
+        &.is-new { background: var(--tm-brand-secondary-soft); color: var(--tm-brand-secondary-dark); }
+
+        &.is-confirmed,
+        &.is-issued { background: var(--tm-status-success-soft); color: var(--tm-status-success-ink); }
+    }
+
+    &__row-bottom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+
+        .tm-inbox__preview { flex: 1; min-width: 0; }
+    }
+
+    &__timer {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;
+        height: 20px;
+        padding: 0 7px;
+        border-radius: radius('pill');
+        background: var(--tm-surface-2);
+        color: var(--tm-ink-2);
+        font-size: size(12);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+
+        &.is-soon { background: var(--tm-brand-secondary-soft); color: var(--tm-brand-secondary-dark); }
+
+        &.is-late { background: var(--tm-status-danger-soft); color: var(--tm-status-danger-ink); }
+
+        &.is-large {
+            height: 30px;
+            padding: 0 10px;
+            border-radius: radius('sm');
+            font-size: size(13);
+        }
+    }
+
+    &__thread-side {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    &__ref {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid var(--tm-border-1);
+        border-radius: radius('sm');
+        color: var(--tm-ink-2);
+        font-size: size(13);
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover { background: var(--tm-surface-2); }
+    }
+
+    &__owner {
+        color: var(--tm-ink-3);
+        font-size: size(13);
+
+        strong { color: var(--tm-ink-2); }
+    }
+
     @media #{$until-md} {
         &__panel {
             grid-template-columns: minmax(0, 1fr);
@@ -191,5 +394,9 @@
         &__list { border-right: 0; }
 
         &__back { display: inline-grid; }
+
+        &__thread-head { flex-wrap: wrap; }
+
+        &__thread-side { justify-content: flex-start; width: 100%; margin-left: 0; }
     }
 }

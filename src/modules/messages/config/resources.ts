@@ -10,7 +10,7 @@ export const resource: IResource = {
     mine: { url: 'account/messages', method: 'GET' },
     mineUnread: { url: 'account/messages/unread', method: 'GET' },
     sendMine: { url: 'account/messages', method: 'POST' },
-    inbox: { url: 'cms/messages', method: 'GET' },
+    inbox: { url: 'cms/messages', method: 'GET', params: ['q'] },
     inboxUnread: { url: 'cms/messages/unread', method: 'GET' },
     clientThread: { url: 'cms/clients/:id/messages', method: 'GET' },
     clientUnread: { url: 'cms/clients/:id/messages/unread', method: 'GET' },

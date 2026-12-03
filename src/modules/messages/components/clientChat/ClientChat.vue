@@ -4,6 +4,7 @@
         :busy="busy" :loading="loading"
         :placeholder="t('messages.staffPlaceholder')"
         :empty-text="t('messages.staffEmpty')"
+        :rejected="rejected"
         @send="send"
     />
 </template>
@@ -12,11 +13,11 @@
 import ChatThread from '~/modules/messages/components/chatThread/ChatThread.vue'
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
-import type { IMessage } from '~/modules/messages/contracts/messages'
+import type { IMessage, IRejectedMessage } from '~/modules/messages/contracts/messages'
 import type { IClientChatProps } from './ClientChat.d'
 
 const props = defineProps<IClientChatProps>()
-const emit = defineEmits<{ read: [] }>()
+const emit = defineEmits<{ read: [], sent: [] }>()
 
 const { t } = useI18n()
 const { failed } = useToast()
@@ -27,6 +28,7 @@ const POLL_MS = 60000
 const messages = ref<IMessage[]>([])
 const loading = ref(true)
 const busy = ref(false)
+const rejected = ref<IRejectedMessage | null>(null)
 
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -59,9 +61,14 @@ async function send(body: string) {
 
     try {
         messages.value = [...messages.value, await sendToClient(props.clientId, body)]
+        rejected.value = null
+        emit('sent')
     }
     catch (e) {
-        failed(e)
+        const data = (e as { status?: number, data?: { code?: string, term?: string } })
+
+        if (data.status === 422 && data.data?.code === 'operator_named') rejected.value = { body, term: data.data.term ?? '' }
+        else failed(e)
     }
     finally {
         busy.value = false

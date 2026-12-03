@@ -1814,7 +1814,8 @@
         "unanswered_leads": "of my leads await a reply | of my leads awaits a reply | of my leads await a reply | of my leads await a reply",
         "unread_messages": "unread messages | unread message | unread messages | unread messages",
         "requested_orders": "orders await the operator | order awaits the operator | orders await the operator | orders await the operator",
-        "draft_orders": "draft orders | draft order | draft orders | draft orders"
+        "draft_orders": "draft orders | draft order | draft orders | draft orders",
+        "overdue_replies": "clients waiting over 5 minutes | client waiting over 5 minutes | clients waiting over 5 minutes | clients waiting over 5 minutes"
       }
     },
     "profile": {
@@ -3253,6 +3254,26 @@
       "off": "Turn off",
       "blocked": "Your browser blocks notifications for TripMe. Allow them in the site settings.",
       "failed": "Couldn’t turn on notifications. Please try again."
+    },
+    "inbox": {
+      "lead": "Unread: {unread} · awaiting reply: {waiting}",
+      "search": "Name, phone, ORD or LD",
+      "tabsLabel": "Which conversations to show",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread",
+        "waiting": "Awaiting reply",
+        "mine": "Mine"
+      },
+      "manager": "Owner",
+      "anyManager": "anyone",
+      "noManager": "no owner",
+      "nothing": "Nothing here",
+      "owner": "Owner",
+      "replyIn": "Reply within {time}",
+      "late": "Waiting {time}",
+      "operatorNamed": "Not sent: the text mentions «{term}». Write «tour operator» or the hotel name instead",
+      "days": "{n} d"
     }
   },
   "carousel": {

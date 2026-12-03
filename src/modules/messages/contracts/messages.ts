@@ -46,14 +46,32 @@ export interface IThread {
   unread: number
 }
 
+export const REPLY_WINDOW_MS = 5 * 60 * 1000
+
+export interface IInboxRef {
+  kind: 'order' | 'lead'
+  id: string
+  label: string
+  status: string
+}
+
 export interface IInboxRow {
   client_id: string
   name: string
   email: string
+  phone: string
   last_body: string
   last_author: MessageAuthor | ''
   last_message_at: string | null
   unread: number
+  awaiting_since: string | null
+  ref: IInboxRef | null
+  manager: { id: string, name: string } | null
+}
+
+export interface IRejectedMessage {
+  body: string
+  term: string
 }
 
 export type StreamEvent =

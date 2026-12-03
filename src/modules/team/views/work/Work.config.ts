@@ -12,6 +12,7 @@ export interface IWorkTile {
 }
 
 export const WORK_TILES: IWorkTile[] = [
+  { key: 'overdue_replies', icon: 'clock', to: '/app/messages', query: { tab: 'waiting' }, urgent: true },
   { key: 'free_leads', icon: 'users', to: '/app/leads', query: { manager: 'none' }, urgent: true },
   { key: 'unanswered_leads', icon: 'clock', to: '/app/leads', query: { manager: 'me' }, urgent: true },
   { key: 'unread_messages', icon: 'mail', to: '/app/messages', urgent: true },

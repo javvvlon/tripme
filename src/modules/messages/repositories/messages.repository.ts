@@ -14,7 +14,7 @@ export const useMessagesRepository = () => {
   const sendMine = async (body: string): Promise<IMessage> =>
     (await http.call<IMessage>('Messages', 'sendMine', {}, { body } as AnyObject)).data
 
-  const inbox = async (): Promise<IInboxRow[]> => (await http.call<IInboxRow[]>('Messages', 'inbox')).data
+  const inbox = async (q = ''): Promise<IInboxRow[]> => (await http.call<IInboxRow[]>('Messages', 'inbox', q ? { q } : {})).data
 
   const inboxUnread = async (): Promise<number> => (await http.call<{ unread: number }>('Messages', 'inboxUnread')).data.unread
 

@@ -275,4 +275,18 @@
 
         &:disabled { opacity: .45; cursor: default; }
     }
+
+    &__rejected {
+        display: flex;
+        gap: 6px;
+        margin: 0;
+        padding: 8px 12px 0;
+        color: var(--tm-status-danger-ink);
+        font-size: size(13);
+        line-height: 1.4;
+
+        .tm-icon { flex: none; margin-top: 2px; }
+    }
+
+    &__composer.is-rejected .tm-chat__input { border-color: var(--tm-status-danger); }
 }

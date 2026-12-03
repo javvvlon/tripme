@@ -1814,7 +1814,8 @@
         "unanswered_leads": "lidim javob kutmoqda | lidim javob kutmoqda | lidim javob kutmoqda | lidim javob kutmoqda",
         "unread_messages": "o‘qilmagan xabar | o‘qilmagan xabar | o‘qilmagan xabar | o‘qilmagan xabar",
         "requested_orders": "buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda",
-        "draft_orders": "buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi"
+        "draft_orders": "buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi",
+        "overdue_replies": "mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda"
       }
     },
     "profile": {
@@ -3253,6 +3254,26 @@
       "off": "O‘chirish",
       "blocked": "Brauzer TripMe uchun bildirishnomalarni taqiqlagan. Ularni sayt sozlamalarida yoqing.",
       "failed": "Bildirishnomalarni yoqib bo‘lmadi. Qayta urinib ko‘ring."
+    },
+    "inbox": {
+      "lead": "Oʻqilmagan: {unread} · javobsiz: {waiting}",
+      "search": "Ism, telefon, ORD yoki LD",
+      "tabsLabel": "Qaysi yozishmalarni koʻrsatish",
+      "tabs": {
+        "all": "Hammasi",
+        "unread": "Oʻqilmagan",
+        "waiting": "Javobsiz",
+        "mine": "Meniki"
+      },
+      "manager": "Masʼul",
+      "anyManager": "hammasi",
+      "noManager": "masʼulsiz",
+      "nothing": "Bu yer boʻsh",
+      "owner": "Masʼul",
+      "replyIn": "{time} ichida javob bering",
+      "late": "Javob kutmoqda {time}",
+      "operatorNamed": "Yuborilmadi: matnda «{term}» bor. Mijozga «turoperator» yoki mehmonxona nomini yozamiz",
+      "days": "{n} kun"
     }
   },
   "carousel": {

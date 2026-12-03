@@ -78,14 +78,19 @@
             </template>
         </div>
 
-        <form class="tm-chat__composer" @submit.prevent="send">
+        <p v-if="rejection" class="tm-chat__rejected" role="alert">
+            <Icon name="help" :size="15" />
+            <span>{{ t('messages.inbox.operatorNamed', { term: rejection.term }) }}</span>
+        </p>
+
+        <form class="tm-chat__composer" :class="{ 'is-rejected': rejection }" @submit.prevent="send">
             <textarea
                 v-model="draft" rows="1" class="tm-chat__input"
                 :placeholder="placeholder || t('messages.placeholder')"
                 :aria-label="placeholder || t('messages.placeholder')"
                 maxlength="2000"
                 @keydown.enter.exact.prevent="send"
-                @input="grow"
+                @input="edited"
             />
             <button type="submit" class="tm-chat__send" :disabled="busy || !draft.trim()" :aria-label="t('messages.send')">
                 <Icon name="arrow-up-right" :size="18" />
@@ -153,6 +158,21 @@ function grow(event: Event) {
 
   area.style.height = 'auto'
   area.style.height = `${Math.min(area.scrollHeight, 160)}px`
+}
+
+const rejection = ref<{ body: string, term: string } | null>(null)
+
+watch(() => props.rejected, (value) => {
+  if (!value) return
+
+  draft.value = value.body
+  rejection.value = value
+})
+
+function edited(event: Event) {
+  grow(event)
+
+  if (rejection.value && draft.value !== rejection.value.body) rejection.value = null
 }
 
 function send() {
