@@ -16,6 +16,14 @@ const cookieOptions = (maxAge: number) => ({
   secure: !import.meta.dev,
 })
 
+const readCookie = (name: string): string | null => {
+  if (!import.meta.client) return null
+
+  const entry = document.cookie.split('; ').find(part => part.startsWith(`${name}=`))
+
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) || null : null
+}
+
 const createAuthStorage = () => {
   const access = useCookie<string | null>(ACCESS_TOKEN_KEY, cookieOptions(ACCESS_MAX_AGE))
   const refresh = useCookie<string | null>(REFRESH_TOKEN_KEY, cookieOptions(REFRESH_MAX_AGE))
@@ -41,7 +49,16 @@ const createAuthStorage = () => {
 
   const hasSession = () => Boolean(access.value || refresh.value)
 
-  return { setTokens, getTokens, getAccessToken, getRefreshToken, clear, hasSession }
+  const syncFromCookies = () => {
+    const latest = readCookie(REFRESH_TOKEN_KEY)
+
+    if (!latest || latest === refresh.value) return
+
+    refresh.value = latest
+    access.value = readCookie(ACCESS_TOKEN_KEY)
+  }
+
+  return { setTokens, getTokens, getAccessToken, getRefreshToken, clear, hasSession, syncFromCookies }
 }
 
 type AuthStorage = ReturnType<typeof createAuthStorage>

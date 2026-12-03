@@ -3,6 +3,8 @@ import { useAuthRepository } from '~/modules/auth/repositories/auth.repository'
 import { useAuthStorage } from '~/modules/auth/storage/auth-storage'
 import { isExpired } from '~/shared/helpers/jwt'
 
+const REFRESH_LOCK = 'tripme:auth-refresh'
+
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
  */
@@ -81,16 +83,32 @@ export const useAuthSession = () => {
     if (had) expired.value = true
   }
 
+  const oneTabAtATime = <T>(task: () => Promise<T>): Promise<T> => {
+    const locks = import.meta.client ? navigator.locks : undefined
+
+    return locks ? locks.request(REFRESH_LOCK, task) : task()
+  }
+
   const refresh = async (): Promise<boolean> => {
-    if (!storage.getRefreshToken()) {
+    const held = storage.getRefreshToken()
+
+    if (!held) {
       expire()
 
       return false
     }
 
-    return inFlight('_authRefresh', async () => {
+    return inFlight('_authRefresh', () => oneTabAtATime(async () => {
+      storage.syncFromCookies()
+
+      const access = storage.getAccessToken()
+
+      if (storage.getRefreshToken() !== held && access && !isExpired(access)) return true
+
       try {
         storage.setTokens(await refreshRequest())
+        await nextTick()
+
         return true
       }
       catch {
@@ -98,7 +116,7 @@ export const useAuthSession = () => {
 
         return false
       }
-    })
+    }))
   }
 
   const ensure = async (): Promise<boolean> => {
@@ -133,6 +151,8 @@ export const useAuthSession = () => {
   }
 
   const logout = async (): Promise<void> => {
+    storage.syncFromCookies()
+
     try {
       await logoutRequest()
     }
