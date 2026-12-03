@@ -20,10 +20,11 @@
 
                     <span class="tm-team__who">
                         <span class="tm-team__name">
-                            {{ nameOf(member) }}
+                            <span class="tm-team__name-text">{{ nameOf(member) }}</span>
                             <span v-if="member.uuid === me" class="tm-team__you">{{ t('cms.ownership.you') }}</span>
+                            <span v-if="phoneState(member)" class="tm-team__phone-state">{{ phoneState(member) }}</span>
                         </span>
-                        <span class="tm-team__mail">{{ member.email }}<template v-if="member.phone"> · {{ member.phone }}</template></span>
+                        <span class="tm-team__mail">{{ contactOf(member) }}</span>
                     </span>
 
                     <span class="tm-team__role" :class="`is-${member.role.toLowerCase()}`">{{ t(`cms.ownership.roles.${member.role}`) }}</span>
@@ -54,12 +55,18 @@
             @confirm="create"
         >
             <div class="tm-team__form">
-                <Input v-model="draft.email" type="email" :label="t('auth.email')" autocomplete="off" required />
                 <div class="tm-team__pair">
                     <Input v-model="draft.firstName" :label="t('auth.firstName')" required />
                     <Input v-model="draft.lastName" :label="t('auth.lastName')" />
                 </div>
-                <PhoneInput v-model="draft.phone" :label="t('cms.team.create.phone')" />
+                <div class="tm-team__field">
+                    <PhoneInput v-model="draft.phone" fixed required :label="t('cms.team.create.loginPhone')" />
+                    <span class="tm-team__hint">{{ t('cms.team.create.phoneHint') }}</span>
+                </div>
+                <Input
+                    v-model="draft.email" type="email" :label="t('auth.email')" autocomplete="off"
+                    :required="emailLogin" :hint="emailLogin ? undefined : t('cms.team.create.emailOptional')"
+                />
                 <div class="tm-team__field">
                     <span class="tm-team__label">{{ t('cms.team.create.role') }}</span>
                     <Tabs
@@ -69,6 +76,18 @@
                     />
                 </div>
             </div>
+        </Modal>
+
+        <Modal
+            v-model="phoneOpen"
+            :title="t('cms.team.phone.title', { name: phoneFor ? nameOf(phoneFor) : '' })"
+            :description="t('cms.team.phone.text')"
+            :confirm-label="t('cms.team.phone.confirm')"
+            :busy="phoneBusy" :error="phoneError"
+            size="sm"
+            @confirm="savePhone"
+        >
+            <PhoneInput v-model="phoneDraft" fixed :label="t('cms.team.create.loginPhone')" />
         </Modal>
 
         <Modal
@@ -148,9 +167,10 @@ import { useTeam } from './Team.hooks'
 const { t } = useI18n()
 
 const {
-    allowed, members, status, tab, tabs, shown, roles, me,
-    canManage, nameOf, initials, lastSeen, menuFor, onMenu,
+    allowed, members, status, tab, tabs, shown, roles, me, emailLogin,
+    canManage, nameOf, contactOf, phoneState, initials, lastSeen, menuFor, onMenu,
     creating, createBusy, createError, draft, openCreate, create,
+    phoneFor, phoneOpen, phoneDraft, phoneBusy, phoneError, savePhone,
     reveal, revealOpen,
     resetting, resettingOpen, resetBusy, resetError, resetPassword,
     leaving, leavingOpen, handTo, heirs, archiveBusy, archiveError, archive,

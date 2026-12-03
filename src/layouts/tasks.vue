@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
 async function signOut() {
     menuOpen.value = false
     await logout()
-    await navigateTo(localePath('/auth'))
+    await navigateTo(localePath('/auth/staff'))
 }
 </script>
 

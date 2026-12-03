@@ -1,8 +1,13 @@
 import { User } from '~/modules/auth/models/User'
 import type { IUserRaw } from '~/modules/auth/models/User'
+import { PhoneLoginError } from '~/modules/auth/models/PhoneLoginError'
+import type { IPhoneLoginErrorRaw } from '~/modules/auth/models/PhoneLoginError'
+import type { IPhoneCodeSent } from '~/modules/auth/contracts/auth'
+import { toCodeSent } from '~/modules/auth/repositories/auth.repository'
+import type { IPhoneCodeSentRaw } from '~/modules/auth/repositories/auth.repository'
 import { toE164 } from '~/shared/helpers/phone'
 import type {
-  ICustomerEsim, ICustomerOrder, ICustomerOrderDetail, ICustomerRequest, IPasswordDraft, IProfileDraft, ITraveller, ITravellerDraft,
+  ICustomerEsim, ICustomerOrder, ICustomerOrderDetail, ICustomerRequest, IDeletionProof, IPasswordDraft, IProfileDraft, ITraveller, ITravellerDraft,
   IUzumCheck, IUzumOffer, IUzumStart, UzumPayKind,
 } from '../contracts/account'
 import type { IClientSigning, ISignCodeSent, ISignDraft } from '../contracts/signing'
@@ -31,7 +36,6 @@ export const useAccountRepository = () => {
     const response = await http.call<IUserRaw>('Account', 'updateProfile', {}, {
       first_name: draft.firstName.trim(),
       last_name: draft.lastName.trim(),
-      phone_number: toE164(draft.phone),
     } as AnyObject)
 
     return User.fromRaw(response.data)
@@ -62,15 +66,60 @@ export const useAccountRepository = () => {
     await http.call<void>('Account', 'removeTraveller', { id })
   }
 
-  const sendPhoneCode = async (locale: string): Promise<void> => {
-    await http.call<void>('Account', 'sendPhoneCode', {}, { locale } as AnyObject)
+  const phoneFailure = (error: unknown): PhoneLoginError => PhoneLoginError.fromRaw(error as IPhoneLoginErrorRaw)
+
+  const sendPhoneCode = async (phone: string | null, locale: string): Promise<IPhoneCodeSent> => {
+    try {
+      const body = phone ? { phone_number: toE164(phone), locale } : { locale }
+
+      return toCodeSent((await http.call<IPhoneCodeSentRaw>('Account', 'sendPhoneCode', {}, body as AnyObject)).data)
+    }
+    catch (error) {
+      throw phoneFailure(error)
+    }
   }
 
-  const verifyPhone = async (code: string): Promise<User> =>
-    User.fromRaw((await http.call<IUserRaw>('Account', 'verifyPhone', {}, { code: code.trim() } as AnyObject)).data)
+  const verifyPhone = async (code: string, phone: string | null): Promise<User> => {
+    try {
+      const body = phone ? { phone_number: toE164(phone), code: code.trim() } : { code: code.trim() }
 
-  const deleteAccount = async (password: string): Promise<void> => {
-    await http.call<void>('Account', 'deleteAccount', {}, { password } as AnyObject)
+      return User.fromRaw((await http.call<IUserRaw>('Account', 'verifyPhone', {}, body as AnyObject)).data)
+    }
+    catch (error) {
+      throw phoneFailure(error)
+    }
+  }
+
+  const updatePhone = async (phone: string): Promise<User> => {
+    try {
+      return User.fromRaw((await http.call<IUserRaw>('Account', 'updateProfile', {}, { phone_number: toE164(phone) } as AnyObject)).data)
+    }
+    catch (error) {
+      throw phoneFailure(error)
+    }
+  }
+
+  const addEmail = async (email: string): Promise<User> =>
+    User.fromRaw((await http.call<IUserRaw>('Account', 'updateProfile', {}, { email: email.trim() } as AnyObject)).data)
+
+  const sendDeletionCode = async (locale: string): Promise<IPhoneCodeSent> => {
+    try {
+      return toCodeSent((await http.call<IPhoneCodeSentRaw>('Account', 'sendDeletionCode', {}, { locale } as AnyObject)).data)
+    }
+    catch (error) {
+      throw phoneFailure(error)
+    }
+  }
+
+  const deleteAccount = async (proof: IDeletionProof): Promise<void> => {
+    try {
+      await http.call<void>('Account', 'deleteAccount', {}, (proof.code ? { code: proof.code.trim() } : { password: proof.password ?? '' }) as AnyObject)
+    }
+    catch (error) {
+      if (proof.code) throw phoneFailure(error)
+
+      throw error
+    }
   }
 
   const uploadDocument = async (orderId: string, file: File): Promise<void> => {
@@ -117,6 +166,6 @@ export const useAccountRepository = () => {
     uzumOffer, uzumStart, uzumCheck,
     uploadDocument, removeDocument, documentUrl,
     orders, order, updateProfile, changePassword, requests, esims,
-    travellers, saveTraveller, removeTraveller, sendPhoneCode, verifyPhone, deleteAccount,
+    travellers, saveTraveller, removeTraveller, sendPhoneCode, verifyPhone, updatePhone, addEmail, sendDeletionCode, deleteAccount,
   }
 }

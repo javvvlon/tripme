@@ -6,7 +6,11 @@
                     <Logo :width="140" class="tm-auth__logo" />
                 </NuxtLink>
 
-                <div class="tm-auth__content">
+                <div v-if="!open" class="tm-auth__content tm-auth__loading">
+                    <Spinner />
+                </div>
+
+                <div v-else class="tm-auth__content">
                     <h1 class="tm-auth__title">{{ t('auth.reset.title') }}</h1>
 
                     <form v-if="step === 'email'" class="tm-auth__form" novalidate @submit.prevent="send">
@@ -25,7 +29,7 @@
                         <button type="button" class="tm-auth__link" :disabled="pending" @click="send">{{ t('auth.reset.again') }}</button>
                     </form>
 
-                    <NuxtLink :to="localePath('/auth')" class="tm-auth__back">{{ t('auth.reset.back') }}</NuxtLink>
+                    <NuxtLink :to="backLink" class="tm-auth__back">{{ t('auth.reset.back') }}</NuxtLink>
                 </div>
             </div>
 
@@ -37,13 +41,16 @@
 </template>
 
 <script setup lang="ts">
+import { useEmailLoginGate } from '~/modules/auth/hooks/use-email-login-gate'
 import { AUTH_BANNER } from '../auth/Auth.config'
 import { useReset } from './Reset.hooks'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const { step, email, code, password, pending, error, emailValid, codeValid, send, reset } = useReset()
+const { open } = useEmailLoginGate()
+
+const { step, email, code, password, pending, error, emailValid, codeValid, send, reset, backLink } = useReset()
 
 useSeoMeta({ title: () => t('auth.reset.title'), robots: 'noindex, nofollow' })
 </script>

@@ -20,6 +20,7 @@ export const resource: IResource = {
     sendPhoneCode: { url: 'users/profile/phone/send-code', method: 'POST' },
     verifyPhone: { url: 'users/profile/phone/verify', method: 'POST' },
     deleteAccount: { url: 'users/profile', method: 'DELETE' },
+    sendDeletionCode: { url: 'users/profile/delete/send-code', method: 'POST' },
     uploadDocument: { url: 'account/orders/:id/documents', method: 'POST' },
     removeDocument: { url: 'account/documents/:id', method: 'DELETE' },
     documentUrl: { url: 'account/documents/:id/url', method: 'GET' },

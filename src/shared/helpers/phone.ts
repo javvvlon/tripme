@@ -104,3 +104,15 @@ export const toE164 = (value: string): string => {
 
   return `+${PHONE_COUNTRY_CODE}${digits}`
 }
+
+export const phoneLabel = (value: string): string => {
+  const digits = phoneDigits(value)
+
+  if (!digits) return ''
+
+  if (!digits.startsWith('+')) return `+${PHONE_COUNTRY_CODE} ${formatPhone(digits)}`
+
+  const { country, national } = splitPhone(digits)
+
+  return national ? `+${country.code} ${formatNational(national)}` : digits
+}

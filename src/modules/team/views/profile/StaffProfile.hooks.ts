@@ -1,7 +1,7 @@
 import { useAccountRepository } from '~/modules/account/repositories'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { useCapabilities } from '~/modules/auth/hooks/use-capabilities'
 import { MIN_PASSWORD_LENGTH } from '~/modules/auth/views/auth/Auth.config'
-import { isCompletePhone, phoneDigits } from '~/shared/helpers/phone'
 import type { IPasswordDraft, IProfileDraft } from '~/modules/account/contracts/account'
 
 /**
@@ -11,17 +11,16 @@ export const useStaffProfile = () => {
   const { t } = useI18n()
   const { failed, saved } = useToast()
   const { user } = useAuthSession()
+  const { emailLogin } = useCapabilities()
   const { updateProfile, changePassword } = useAccountRepository()
 
   const details = reactive<IProfileDraft>({
     firstName: user.value?.get('firstName') ?? '',
     lastName: user.value?.get('lastName') ?? '',
-    phone: phoneDigits(user.value?.get('phoneNumber') ?? ''),
   })
 
   const detailsForm = useValidation(details, {
     firstName: [required()],
-    phone: [custom<string, IProfileDraft>(value => !value || isCompletePhone(value), 'validation.phone')],
   })
 
   const savingDetails = ref(false)
@@ -80,8 +79,10 @@ export const useStaffProfile = () => {
 
   const initials = computed(() => fullName.value.split(/\s+/).map(part => part[0] ?? '').join('').slice(0, 2).toUpperCase())
 
+  const contact = computed(() => (user.value?.hasEmail() ? user.value.get('email').trim() : user.value?.phoneLabel() ?? ''))
+
   return {
-    user, fullName, initials,
+    user, fullName, initials, contact, emailLogin,
     details, detailsForm, savingDetails, saveDetails,
     password, passwordForm, savingPassword, savePassword,
   }

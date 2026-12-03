@@ -1,7 +1,7 @@
 import { useAccountRepository } from '~/modules/account/repositories'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { useCapabilities } from '~/modules/auth/hooks/use-capabilities'
 import { MIN_PASSWORD_LENGTH } from '~/modules/auth/views/auth/Auth.config'
-import { isCompletePhone, phoneDigits } from '~/shared/helpers/phone'
 import type { IPasswordDraft, IProfileDraft } from '~/modules/account/contracts/account'
 
 /**
@@ -10,19 +10,18 @@ import type { IPasswordDraft, IProfileDraft } from '~/modules/account/contracts/
 export const useProfile = () => {
   const { t } = useI18n()
   const { failed, saved } = useToast()
-  const { user } = useAuthSession()
+  const { user, restore } = useAuthSession()
+  const { emailLogin } = useCapabilities()
   const { updateProfile, changePassword } = useAccountRepository()
 
   const details = reactive<IProfileDraft>({
     firstName: user.value?.get('firstName') ?? '',
     lastName: user.value?.get('lastName') ?? '',
-    phone: phoneDigits(user.value?.get('phoneNumber') ?? ''),
   })
 
   const detailsForm = useValidation(details, {
     firstName: [required()],
     lastName: [required()],
-    phone: [required(), custom<string, IProfileDraft>(value => isCompletePhone(value), 'validation.phone')],
   })
 
   const savingDetails = ref(false)
@@ -46,11 +45,14 @@ export const useProfile = () => {
 
   const password = reactive<IPasswordDraft>({ current: '', next: '', confirm: '' })
 
-  const passwordForm = useValidation(password, {
-    current: [required()],
+  const hasEmail = computed(() => user.value?.hasEmail() ?? false)
+  const hasPassword = computed(() => user.value?.hasPassword() ?? true)
+
+  const passwordForm = useValidation(password, () => ({
+    current: hasPassword.value ? [required()] : [],
     next: [required(), minLength(MIN_PASSWORD_LENGTH)],
     confirm: [required(), sameAs<IPasswordDraft>('next')],
-  })
+  }))
 
   const savingPassword = ref(false)
 
@@ -60,6 +62,8 @@ export const useProfile = () => {
     savingPassword.value = true
 
     try {
+      const created = !hasPassword.value
+
       await changePassword(password)
 
       password.current = ''
@@ -67,7 +71,9 @@ export const useProfile = () => {
       password.confirm = ''
       passwordForm.reset()
 
-      saved(t('account.profile.passwordChanged'))
+      if (created) await restore(true)
+
+      saved(t(created ? 'account.profile.passwordSet' : 'account.profile.passwordChanged'))
     }
     catch (e) {
       failed(e, t('account.profile.passwordFailed'))
@@ -78,7 +84,7 @@ export const useProfile = () => {
   }
 
   return {
-    user,
+    user, hasEmail, hasPassword, emailLogin,
     details, detailsForm, savingDetails, saveDetails,
     password, passwordForm, savingPassword, savePassword,
   }

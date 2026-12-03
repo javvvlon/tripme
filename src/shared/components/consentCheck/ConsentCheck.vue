@@ -3,7 +3,10 @@
         <label class="tm-consent__row">
             <input v-model="model" type="checkbox" class="sr-only" :aria-invalid="Boolean(error)" :aria-describedby="error ? errorId : undefined">
             <span class="tm-consent__box"><Icon name="check" :size="13" :stroke="2.6" /></span>
-            <i18n-t keypath="consent.text" tag="span" class="tm-consent__text" scope="global">
+            <i18n-t :keypath="terms ? 'consent.withTerms' : 'consent.text'" tag="span" class="tm-consent__text" scope="global">
+                <template v-if="terms" #terms>
+                    <NuxtLink :to="localePath('/legal/terms')" target="_blank" rel="noopener" class="tm-consent__link">{{ t('consent.terms') }}</NuxtLink>
+                </template>
                 <template #policy>
                     <NuxtLink :to="localePath('/legal/privacy')" target="_blank" rel="noopener" class="tm-consent__link">{{ t('consent.policy') }}</NuxtLink>
                 </template>

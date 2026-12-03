@@ -1,6 +1,7 @@
 import { useTeamRepository } from '~/modules/team/repositories'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
-import { isCompletePhone } from '~/shared/helpers/phone'
+import { useCapabilities } from '~/modules/auth/hooks/use-capabilities'
+import { isCompletePhone, isInternationalPhone, phoneDigits, phoneLabel } from '~/shared/helpers/phone'
 import type { IMemberDraft, ITeamMember, TeamRole } from '~/modules/team/contracts/team'
 
 /**
@@ -10,8 +11,28 @@ export const useTeam = () => {
   const { t, locale } = useI18n()
   const { failed, saved } = useToast()
   const { user } = useAuthSession()
+  const { emailLogin } = useCapabilities()
   const repository = useTeamRepository()
   const { remove: removeForGood } = useArchiveRemoval()
+
+  const PHONE_ERRORS: Record<string, string> = {
+    phone_taken: 'cms.team.errors.phoneTaken',
+    invalid_phone: 'auth.phoneLogin.errors.invalidPhone',
+    phone_not_uz: 'auth.phoneLogin.errors.phoneNotUz',
+  }
+
+  const phoneFailure = (e: unknown): string => {
+    const key = PHONE_ERRORS[(e as { data?: { code?: string } }).data?.code ?? '']
+
+    return key ? t(key) : failed(e)
+  }
+
+  const phoneProblem = (value: string): string => {
+    if (isInternationalPhone(value)) return t('auth.phoneLogin.errors.phoneNotUz')
+    if (!isCompletePhone(value)) return t('validation.phone')
+
+    return ''
+  }
 
   const allowed = computed(() => user.value?.get('role') === 'ADMIN')
   const me = computed(() => user.value?.get('id') ?? '')
@@ -37,7 +58,15 @@ export const useTeam = () => {
 
   const canManage = (member: ITeamMember) => member.uuid !== me.value && roles.value.includes(member.role)
 
-  const nameOf = (member: ITeamMember) => [member.first_name, member.last_name].filter(Boolean).join(' ') || member.email
+  const nameOf = (member: ITeamMember) => [member.first_name, member.last_name].filter(Boolean).join(' ') || member.email || phoneLabel(member.phone)
+
+  const contactOf = (member: ITeamMember) => [member.email, phoneLabel(member.phone)].filter(Boolean).join(' · ')
+
+  const phoneState = (member: ITeamMember): string => {
+    if (!member.phone) return t('cms.team.phone.missing')
+
+    return member.phone_verified === false ? t('cms.team.phone.unverified') : ''
+  }
 
   const initials = (member: ITeamMember) => nameOf(member).split(/\s+/).map(part => part[0] ?? '').join('').slice(0, 2).toUpperCase()
 
@@ -75,13 +104,15 @@ export const useTeam = () => {
   async function create() {
     createError.value = ''
 
-    if (!draft.email.trim() || !draft.firstName.trim()) {
-      createError.value = t('cms.team.errors.required')
+    if (!draft.firstName.trim() || !draft.phone || (emailLogin.value && !draft.email.trim())) {
+      createError.value = t(emailLogin.value ? 'cms.team.errors.required' : 'cms.team.errors.requiredPhone')
       return
     }
 
-    if (draft.phone && !isCompletePhone(draft.phone)) {
-      createError.value = t('validation.phone')
+    const problem = phoneProblem(draft.phone)
+
+    if (problem) {
+      createError.value = problem
       return
     }
 
@@ -92,13 +123,62 @@ export const useTeam = () => {
 
       members.value = [...members.value, member]
       creating.value = false
-      reveal.value = { name: nameOf(member), email: member.email, password }
+
+      if (password) reveal.value = { name: nameOf(member), email: member.email, password }
+      else saved(t('cms.team.create.done', { name: nameOf(member), phone: phoneLabel(member.phone) }))
     }
     catch (e) {
-      createError.value = failed(e)
+      createError.value = phoneFailure(e)
     }
     finally {
       createBusy.value = false
+    }
+  }
+
+  const phoneFor = ref<ITeamMember | null>(null)
+  const phoneDraft = ref('')
+  const phoneBusy = ref(false)
+  const phoneError = ref('')
+
+  const phoneOpen = computed({
+    get: () => phoneFor.value !== null,
+    set: (open: boolean) => { if (!open && !phoneBusy.value) phoneFor.value = null },
+  })
+
+  const openPhone = (member: ITeamMember) => {
+    phoneFor.value = member
+    phoneDraft.value = phoneDigits(member.phone)
+    phoneError.value = ''
+  }
+
+  watch(phoneDraft, () => { phoneError.value = '' })
+
+  async function savePhone() {
+    const member = phoneFor.value
+
+    if (!member) return
+
+    const problem = phoneProblem(phoneDraft.value)
+
+    if (problem) {
+      phoneError.value = problem
+      return
+    }
+
+    phoneBusy.value = true
+    phoneError.value = ''
+
+    try {
+      const updated = await repository.setPhone(member.uuid, phoneDraft.value)
+
+      members.value = members.value.map(entry => (entry.uuid === updated.uuid ? updated : entry))
+      phoneBusy.value = false
+      phoneFor.value = null
+      saved(t('cms.team.phone.done'))
+    }
+    catch (e) {
+      phoneError.value = phoneFailure(e)
+      phoneBusy.value = false
     }
   }
 
@@ -200,21 +280,24 @@ export const useTeam = () => {
         { key: 'delete', label: t('cms.archive.delete.action'), icon: 'trash', danger: true },
       ]
     : [
-        { key: 'reset', label: t('cms.team.actions.reset'), icon: 'shield' },
+        { key: 'phone', label: t('cms.team.actions.phone'), icon: 'phone' },
+        ...(emailLogin.value ? [{ key: 'reset', label: t('cms.team.actions.reset'), icon: 'shield' }] : []),
         { key: 'archive', label: t('cms.team.actions.archive'), icon: 'folder', danger: true },
       ])
 
   const onMenu = (member: ITeamMember, key: string) => {
-    if (key === 'reset') openReset(member)
+    if (key === 'phone') openPhone(member)
+    else if (key === 'reset') openReset(member)
     else if (key === 'archive') openArchive(member)
     else if (key === 'restore') void restore(member)
     else if (key === 'delete') void removeMember(member)
   }
 
   return {
-    allowed, members, status, tab, tabs, shown, roles, me,
-    canManage, nameOf, initials, lastSeen, menuFor, onMenu,
+    allowed, members, status, tab, tabs, shown, roles, me, emailLogin,
+    canManage, nameOf, contactOf, phoneState, initials, lastSeen, menuFor, onMenu,
     creating, createBusy, createError, draft, openCreate, create,
+    phoneFor, phoneOpen, phoneDraft, phoneBusy, phoneError, savePhone,
     reveal, revealOpen,
     resetting, resettingOpen, resetBusy, resetError, resetPassword,
     leaving, leavingOpen, handTo, heirs, archiveBusy, archiveError, archive,

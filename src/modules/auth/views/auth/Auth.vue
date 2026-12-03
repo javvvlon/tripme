@@ -7,43 +7,33 @@
                 </NuxtLink>
 
                 <div class="tm-auth__content">
-                    <h1 class="tm-auth__title">{{ t('auth.welcome') }}</h1>
-                    <p class="tm-auth__lead">{{ t('auth.lead') }}</p>
+                    <div v-if="!ready" class="tm-auth__loading">
+                        <Spinner />
+                    </div>
 
-                <form class="tm-auth__form" novalidate @submit.prevent="submit">
-                    <Input
-                        v-model="values.email"
-                        :label="t('auth.email')"
-                        :placeholder="t('auth.emailPlaceholder')"
-                        type="email" autocomplete="username" required
-                        :error="touched.email ? errors.email : undefined"
-                        @blur="form.touch('email')"
-                    />
+                    <PhoneLogin v-else-if="byPhone" :email-fallback="emailLogin" @email="showEmail" />
 
-                    <Input
-                        v-model="values.password"
-                        :label="t('auth.password')"
-                        :placeholder="t('auth.passwordPlaceholder')"
-                        type="password" autocomplete="current-password" required revealable
-                        :error="touched.password ? errors.password : undefined"
-                        @blur="form.touch('password')"
-                    />
+                    <div v-else-if="closed" role="status">
+                        <h1 class="tm-auth__title">{{ t('auth.welcome') }}</h1>
+                        <p class="tm-auth__lead">{{ t('auth.phoneLogin.unavailable') }}</p>
+                    </div>
 
-                    <NuxtLink v-if="canReset" :to="localePath('/auth/reset')" class="tm-auth__forgot">{{ t('auth.reset.link') }}</NuxtLink>
+                    <template v-else>
+                        <h1 class="tm-auth__title">{{ t('auth.welcome') }}</h1>
+                        <p class="tm-auth__lead">{{ t('auth.lead') }}</p>
+                        <p class="tm-auth__note">{{ phoneLogin ? t('auth.phoneLogin.emailNote') : t('auth.phoneLogin.closedNote') }}</p>
 
-                    <p v-if="error" class="tm-auth__error" role="alert">{{ error }}</p>
+                        <EmailLogin />
 
-                    <Button type="submit" size="lg" block :loading="pending">
-                        {{ pending ? t('auth.sending') : t('auth.login') }}
-                    </Button>
-                </form>
+                        <button v-if="phoneLogin" type="button" class="tm-auth__link tm-auth__mode" @click="showPhone">
+                            {{ t('auth.phoneLogin.byPhone') }}
+                        </button>
+                    </template>
 
-                    <p class="tm-auth__switch">
-                        {{ t('auth.noAccount') }}
-                        <NuxtLink :to="localePath('/register')">{{ t('auth.signup') }}</NuxtLink>
-                    </p>
-
-                    <NuxtLink :to="localePath('/')" class="tm-auth__back">{{ t('auth.backHome') }}</NuxtLink>
+                    <nav class="tm-auth__links">
+                        <NuxtLink :to="localePath('/')" class="tm-auth__back">{{ t('auth.backHome') }}</NuxtLink>
+                        <NuxtLink v-if="!signedIn && emailLogin" :to="staffLink" class="tm-auth__staff">{{ t('auth.staff.link') }}</NuxtLink>
+                    </nav>
                 </div>
             </div>
 
@@ -60,18 +50,15 @@
 </template>
 
 <script setup lang="ts">
+import PhoneLogin from '~/modules/auth/components/phoneLogin/PhoneLogin.vue'
+import EmailLogin from '~/modules/auth/components/emailLogin/EmailLogin.vue'
 import { AUTH_BANNER } from './Auth.config'
 import { useAuth } from './Auth.hooks'
-import { useCapabilities } from '~/modules/auth/hooks/use-capabilities'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const { form, pending, error, submit } = useAuth()
-
-const { email: canReset } = useCapabilities()
-
-const { values, errors, touched } = form
+const { phoneLogin, emailLogin, ready, byPhone, closed, staffLink, signedIn, showEmail, showPhone } = useAuth()
 
 useSeoMeta({
   title: () => t('auth.seoTitle'),

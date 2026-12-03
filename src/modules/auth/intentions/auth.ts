@@ -1,5 +1,11 @@
 import { Intention } from '~/shared/helpers/intentions'
-import type { IAuthLoginData, IAuthSignupData, IVerificationData } from '~/modules/auth/contracts/auth'
+import type {
+  IAuthLoginData,
+  IAuthProfileData,
+  IPhoneCodeRequest,
+  IPhoneVerifyData,
+  IVerificationData,
+} from '~/modules/auth/contracts/auth'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -11,20 +17,32 @@ export class AuthLoginIntention extends Intention<IAuthLoginData> {
   } as const
 }
 
-export class AuthSignupIntention extends Intention<IAuthSignupData> {
+export class AuthVerifyIntention extends Intention<IVerificationData> {
   protected map = {
-    firstName: 'first_name',
-    lastName: 'last_name',
+    code: 'code',
     email: 'email',
+  } as const
+}
+
+export class PhoneCodeIntention extends Intention<IPhoneCodeRequest> {
+  protected map = {
     phoneNumber: 'phone_number',
-    password: 'password',
+    locale: 'locale',
+  } as const
+}
+
+export class PhoneVerifyIntention extends Intention<IPhoneVerifyData> {
+  protected map = {
+    phoneNumber: 'phone_number',
+    code: 'code',
     consent: 'consent',
   } as const
 }
 
-export class AuthVerifyIntention extends Intention<IVerificationData> {
+export class AuthProfileIntention extends Intention<IAuthProfileData> {
   protected map = {
-    code: 'code',
+    firstName: 'first_name',
+    lastName: 'last_name',
     email: 'email',
   } as const
 }

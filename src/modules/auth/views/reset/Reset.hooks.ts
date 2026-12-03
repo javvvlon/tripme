@@ -1,5 +1,6 @@
 import { useAuthRepository } from '~/modules/auth/repositories'
 import { useAuthorize } from '~/modules/auth/hooks/use-authorize'
+import { useAuthLink } from '~/modules/auth/hooks/use-auth-link'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -11,6 +12,9 @@ export const useReset = () => {
   const { failed } = useToast()
   const { forgotPassword, resetPassword } = useAuthRepository()
   const authorize = useAuthorize()
+  const route = useRoute()
+
+  const backLink = useAuthLink(route.query.from === 'staff' ? '/auth/staff' : '/auth')
 
   const step = ref<'email' | 'code'>('email')
   const email = ref('')
@@ -57,5 +61,5 @@ export const useReset = () => {
     }
   }
 
-  return { step, email, code, password, pending, error, emailValid, codeValid, send, reset }
+  return { step, email, code, password, pending, error, emailValid, codeValid, send, reset, backLink }
 }

@@ -392,7 +392,6 @@
   "auth": {
     "mode": "Kirish yoki ro‘yxatdan o‘tish",
     "login": "Kirish",
-    "signup": "Ro‘yxatdan o‘tish",
     "firstName": "Ism",
     "lastName": "Familiya",
     "phone": "Telefon",
@@ -410,20 +409,12 @@
     "errors": {
       "invalidCredentials": "Pochta yoki parol noto‘g‘ri",
       "failed": "Kirib bo‘lmadi. Yana urinib ko‘ring.",
-      "taken": "Bu pochta allaqachon ro‘yxatdan o‘tgan — kirib ko‘ring.",
-      "registerFailed": "Hisob yaratib bo‘lmadi. Yana urinib ko‘ring.",
       "deactivated": "Akkauntingiz o‘chirilgan. Batafsil ma’lumot uchun administratsiyaga murojaat qiling.",
       "locked": "Kirish urinishlari juda ko‘p. {n} daqiqadan keyin qayta urinib ko‘ring."
     },
     "expired": "Sessiya tugadi — qaytadan kiring.",
-    "registerTitle": "Hisob yaratish",
-    "registerLead": "Buyurtmalar, hujjatlar va sayohat holati — bir joyda.",
-    "registerSeoTitle": "Ro‘yxatdan o‘tish — TripMe",
     "confirmPassword": "Parolni takrorlang",
     "passwordHint": "Kamida {min} ta belgi",
-    "registering": "Hisob yaratilmoqda…",
-    "haveAccount": "Hisobingiz bormi?",
-    "noAccount": "Hali hisobingiz yo‘qmi?",
     "reset": {
       "link": "Parolni unutdingizmi?",
       "title": "Yangi parol",
@@ -437,6 +428,66 @@
       "again": "Kodni qayta yuborish",
       "back": "Kirishga qaytish",
       "failed": "Parolni almashtirib bo'lmadi."
+    },
+    "phoneLogin": {
+      "steps": {
+        "phone": "Raqam",
+        "code": "Kod",
+        "about": "Siz haqingizda"
+      },
+      "stepOf": "{current}-qadam, jami {total}",
+      "phoneTitle": "Kirish yoki ro‘yxatdan o‘tish",
+      "phoneLead": "Kirish kodini SMS orqali yuboramiz.",
+      "phoneLabel": "Telefon raqami",
+      "getCode": "Kod olish",
+      "foreign": "Raqamingiz O‘zbekistonniki emasmi?",
+      "byEmail": "Pochta orqali kirish",
+      "byPhone": "Telefon raqami orqali kirish",
+      "codeTitle": "SMS-kod",
+      "codeSent": "Kodni {phone} raqamiga yubordik.",
+      "changePhone": "Raqamni o‘zgartirish",
+      "codeLabel": "SMS-kod",
+      "resendIn": "Kodni qayta yuborish: {time}",
+      "resend": "Kodni qayta yuborish",
+      "confirm": "Tasdiqlash",
+      "codeNote": "Kodni hech kimga, hatto menejerga ham aytmang.",
+      "aboutTitle": "Sizga qanday murojaat qilaylik?",
+      "aboutLead": "Ismingizni menejeringiz ko‘radi. Pochta cheklar va sayohat hujjatlari uchun kerak bo‘ladi.",
+      "aboutLeadShort": "Ismingizni menejeringiz ko‘radi.",
+      "emailOptional": "Majburiy emas",
+      "continue": "Davom etish",
+      "closedNote": "SMS orqali kirish hozircha ishlamaydi. Akkauntingiz bo‘lsa, pochta va parol bilan kiring.",
+      "emailNote": "Akkauntingiz pochtasi va paroli bilan kiring.",
+      "errors": {
+        "phone": "Raqamni to‘liq kiriting.",
+        "invalidPhone": "Telefon raqamini tekshiring.",
+        "tooManyRequests": "So‘rovlar juda ko‘p. {time} dan keyin qayta urinib ko‘ring.",
+        "tooManyRequestsLater": "So‘rovlar juda ko‘p. Keyinroq urinib ko‘ring.",
+        "smsUnavailable": "SMS yuborib bo‘lmadi. Bir necha daqiqadan keyin urinib ko‘ring.",
+        "sendFailed": "Kodni yuborib bo‘lmadi. Yana urinib ko‘ring.",
+        "invalidCode": "Kod noto‘g‘ri. Qolgan urinishlar: {n}.",
+        "invalidCodeLast": "Kod noto‘g‘ri. Yangi kod so‘rang.",
+        "invalidCodeGeneric": "Kod noto‘g‘ri. SMSni tekshirib, qayta kiriting.",
+        "consentRequired": "Siz birinchi marta kiryapsiz. Akkaunt yaratish uchun roziligingizni belgilang.",
+        "codeExpired": "Kodning amal qilish muddati tugadi. Yangi kod so‘rang.",
+        "tooManyAttempts": "Urinishlar juda ko‘p. Yangi kod so‘rang.",
+        "verifyFailed": "Kodni tekshirib bo‘lmadi. Yana urinib ko‘ring.",
+        "emailTaken": "Bu pochta boshqa akkauntga bog‘langan.",
+        "saveFailed": "Ma’lumotlarni saqlab bo‘lmadi. Yana urinib ko‘ring.",
+        "phoneNotUz": "Faqat O‘zbekiston raqamlari (+998) orqali kirish mumkin.",
+        "phoneAmbiguous": "Bu raqam bir nechta akkauntda ko‘rsatilgan. TripMe ga murojaat qiling, kirishga yordam beramiz.",
+        "testNumber": "Bu raqam bilan kirib bo‘lmaydi.",
+        "emailLoginDisabled": "Pochta va parol orqali kirish o‘chirilgan. Telefon raqami orqali kiring.",
+        "smsUnavailableEmail": "SMS yuborib bo‘lmadi. Keyinroq urinib ko‘ring yoki pochta orqali kiring."
+      },
+      "unavailable": "Kirish vaqtincha ishlamayapti. Birozdan keyin urinib ko‘ring."
+    },
+    "staff": {
+      "link": "Xodimlar uchun kirish",
+      "title": "Xodimlar uchun kirish",
+      "lead": "TripMe ish akkauntingiz pochtasi va paroli.",
+      "seoTitle": "Xodimlar uchun kirish — TripMe",
+      "clients": "Mijozlar uchun kirish"
     }
   },
   "dashboard": {
@@ -1947,16 +1998,22 @@
       "actions": {
         "reset": "Parolni tiklash",
         "archive": "O‘chirish",
-        "restore": "Tiklash"
+        "restore": "Tiklash",
+        "phone": "Raqamni o‘zgartirish"
       },
       "errors": {
-        "required": "Email va ismni kiriting"
+        "required": "Email va ismni kiriting",
+        "requiredPhone": "Ism va telefon raqamini kiriting",
+        "phoneTaken": "Bu raqam boshqa akkauntda ko‘rsatilgan."
       },
       "create": {
         "title": "Yangi xodim",
         "confirm": "Yaratish",
-        "phone": "Telefon (ixtiyoriy)",
-        "role": "Rol"
+        "role": "Rol",
+        "loginPhone": "Kirish uchun telefon",
+        "phoneHint": "Xodim shu raqamga keladigan SMS kodi orqali kiradi.",
+        "emailOptional": "Ixtiyoriy",
+        "done": "{name} jamoaga qo‘shildi. {phone} raqamiga SMS kodi orqali kiradi."
       },
       "reveal": {
         "title": "{name} uchun parol",
@@ -1978,6 +2035,14 @@
         "done": "{name} o‘chirildi",
         "leads": "0 ta lid | {n} ta lid | {n} ta lid | {n} ta lid",
         "orders": "0 ta buyurtma | {n} ta buyurtma | {n} ta buyurtma | {n} ta buyurtma"
+      },
+      "phone": {
+        "title": "Kirish raqami: {name}",
+        "text": "Xodim shu raqamga keladigan SMS kodi orqali kiradi. Raqam o‘zgarsa, joriy seanslar yakunlanadi.",
+        "confirm": "Saqlash",
+        "done": "Raqam saqlandi",
+        "unverified": "tasdiqlanmagan",
+        "missing": "raqam yo‘q"
       }
     },
     "media": {
@@ -3345,9 +3410,10 @@
     "profile": {
       "title": "Profil",
       "lead": "Ma’lumotlaringiz va parol.",
+      "leadShort": "Shaxsiy ma’lumotlaringiz.",
       "seoTitle": "Profil — TripMe",
       "details": "Shaxsiy ma’lumotlar",
-      "emailLocked": "Pochta kirish uchun ishlatiladi, uni o‘zgartirib bo‘lmaydi.",
+      "emailLocked": "Pochta akkauntga bog‘langan, uni o‘zgartirib bo‘lmaydi.",
       "saved": "Ma’lumotlar saqlandi",
       "saveFailed": "Ma’lumotlarni saqlab bo‘lmadi.",
       "password": "Parolni o‘zgartirish",
@@ -3356,7 +3422,11 @@
       "changePassword": "Parolni o‘zgartirish",
       "passwordChanged": "Parol o‘zgartirildi",
       "passwordFailed": "Parolni o‘zgartirib bo‘lmadi.",
-      "wrongPassword": "Joriy parol noto‘g‘ri."
+      "wrongPassword": "Joriy parol noto‘g‘ri.",
+      "setPassword": "Pochta orqali kirish uchun parol",
+      "setPasswordLead": "SMS orqali kirish ishlamay qolsa, kerak bo‘ladi.",
+      "setPasswordAction": "Parol o‘rnatish",
+      "passwordSet": "Parol o‘rnatildi"
     },
     "points": {
       "title": "TripMe points",
@@ -3417,14 +3487,29 @@
       "buy": "eSIM tanlash"
     },
     "phone": {
-      "verified": "Raqam tasdiqlangan",
-      "unverified": "Raqam tasdiqlanmagan",
+      "verified": "Tasdiqlangan",
+      "unverified": "Tasdiqlanmagan",
       "verify": "Tasdiqlash",
       "title": "Raqamni tasdiqlash",
-      "sent": "{phone} raqamiga kod yubordik.",
-      "code": "SMS-kod",
+      "sent": "Kod {phone} raqamiga yuborildi.",
+      "code": "SMS dagi kod",
       "confirm": "Tasdiqlash",
-      "done": "Raqam tasdiqlandi — arizalaringiz akkauntga bog'landi"
+      "done": "Raqam tasdiqlandi",
+      "label": "Telefon",
+      "none": "Raqam ko‘rsatilmagan",
+      "change": "Raqamni o‘zgartirish",
+      "add": "Raqam qo‘shish",
+      "changeTitle": "Yangi raqam",
+      "changeLead": "Yangi raqamga SMS orqali kod yuboramiz. Tasdiqlangandan keyin shu raqam orqali kirasiz.",
+      "sendCode": "Kod olish",
+      "changed": "Raqam o‘zgartirildi",
+      "staffHint": "Ish kabinetiga shu raqam orqali kirasiz.",
+      "errors": {
+        "taken": "Bu raqam boshqa akkauntga bog‘langan.",
+        "unchanged": "Bu raqam akkauntingizda allaqachon tasdiqlangan.",
+        "failed": "Raqamni o‘zgartirib bo‘lmadi. Qaytadan urinib ko‘ring."
+      },
+      "confirmLead": "Kodni SMS orqali {phone} raqamiga yuboramiz."
     },
     "delete": {
       "title": "Akkauntni o'chirish",
@@ -3432,7 +3517,12 @@
       "action": "Akkauntni o'chirish",
       "confirmTitle": "Akkaunt butunlay o'chirilsinmi?",
       "confirmText": "Uni tiklab bo'lmaydi. Tasdiqlash uchun parolni kiriting.",
-      "confirm": "O'chirish"
+      "confirm": "O'chirish",
+      "codeIntro": "Uni tiklab bo‘lmaydi. Tasdiqlash uchun {phone} raqamiga SMS-kod yuboramiz.",
+      "codeSent": "Uni tiklab bo‘lmaydi. {phone} raqamiga yuborilgan SMS-kodni kiriting.",
+      "sendCode": "Kod olish",
+      "code": "SMS-kod",
+      "needPhone": "Akkauntni o‘chirish uchun avval yuqorida telefon raqamini tasdiqlang."
     },
     "errors": {
       "badCode": "Kod noto'g'ri yoki eskirgan.",
@@ -3556,6 +3646,16 @@
           "action": "Ochish"
         }
       }
+    },
+    "email": {
+      "empty": "Pochta ko‘rsatilmagan",
+      "add": "Pochta qo‘shish",
+      "title": "Pochta qo‘shish",
+      "text": "Cheklar va sayohat hujjatlari shu pochtaga keladi. Keyin uni o‘zgartirib bo‘lmaydi.",
+      "confirm": "Qo‘shish",
+      "saved": "Pochta qo‘shildi",
+      "taken": "Bu pochta boshqa akkauntga bog‘langan.",
+      "failed": "Pochtani qo‘shib bo‘lmadi. Yana urinib ko‘ring."
     }
   },
   "price": {
@@ -3642,7 +3742,9 @@
   },
   "consent": {
     "text": "Shaxsiy ma’lumotlarimni {policy} asosida qayta ishlashga roziman",
-    "policy": "maxfiylik siyosati"
+    "policy": "maxfiylik siyosati",
+    "withTerms": "{terms} qabul qilaman va shaxsiy ma’lumotlarimni {policy} asosida qayta ishlashga roziman",
+    "terms": "Foydalanish shartlarini"
   },
   "quote": {
     "title": "Tijorat taklifi",

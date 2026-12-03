@@ -30,9 +30,12 @@
                     </div>
 
                     <NuxtLink v-if="user" :to="localePath(user.homePath())" class="tm-site-header__menu-account">
-                        <span class="tm-site-header__menu-avatar">{{ initials }}</span>
+                        <span class="tm-site-header__menu-avatar">
+                            <template v-if="initials">{{ initials }}</template>
+                            <Icon v-else name="user" :size="18" />
+                        </span>
                         <span class="tm-site-header__menu-who">
-                            <strong>{{ user.fullName() }}</strong>
+                            <strong>{{ user.displayName() }}</strong>
                             <small>{{ user.isClient() ? t('common.account') : t('common.workspace') }}</small>
                         </span>
                         <Icon name="chevron-right" :size="16" />
@@ -48,13 +51,14 @@
             <div class="tm-site-header__tools">
                 <LangSwitcher tone="onLight" class="tm-site-header__wide-only" />
                 <ThemeToggle />
-                <Tooltip v-if="user" v-slot="{ tipId }" :text="user.fullName()" side="bottom" align="end" class="tm-site-header__wide-only">
+                <Tooltip v-if="user" v-slot="{ tipId }" :text="user.displayName()" side="bottom" align="end" class="tm-site-header__wide-only">
                     <NuxtLink
                         :to="localePath(user.homePath())" class="tm-site-header__account tm-site-header__account--user"
                         :aria-label="user.isClient() ? t('common.account') : t('common.workspace')"
                         :aria-describedby="tipId"
                     >
-                        {{ initials }}
+                        <template v-if="initials">{{ initials }}</template>
+                        <Icon v-else name="user" :size="18" />
                     </NuxtLink>
                 </Tooltip>
                 <NuxtLink
@@ -133,15 +137,7 @@ onMounted(() => {
   if (props.variant === 'over' && !document.querySelector('.tm-hero')) heroUnderHeader.value = false
 })
 
-const initials = computed(() => {
-  if (!user.value) return ''
-
-  return [user.value.get('firstName'), user.value.get('lastName')]
-    .filter(Boolean)
-    .map(part => part[0]?.toUpperCase() ?? '')
-    .join('')
-    .slice(0, 2)
-})
+const initials = computed(() => user.value?.initials() ?? '')
 
 const beta = computed(() => useRuntimeConfig().public.testMode && route.meta.payment !== true)
 const feedback = ref(false)

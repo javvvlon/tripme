@@ -392,7 +392,6 @@
   "auth": {
     "mode": "Sign in or sign up",
     "login": "Sign In",
-    "signup": "Sign up",
     "firstName": "First name",
     "lastName": "Last name",
     "phone": "Phone",
@@ -410,20 +409,12 @@
     "errors": {
       "invalidCredentials": "Wrong email or password",
       "failed": "Could not sign in. Please try again.",
-      "taken": "That email is already registered — try signing in.",
-      "registerFailed": "Could not create the account. Please try again.",
       "deactivated": "Your account is deactivated. Contact the administration for details.",
       "locked": "Too many sign-in attempts. Try again in {n} min."
     },
     "expired": "Your session has expired — please sign in again.",
-    "registerTitle": "Create an account",
-    "registerLead": "Orders, documents and trip status — all in one place.",
-    "registerSeoTitle": "Sign up — TripMe",
     "confirmPassword": "Repeat password",
     "passwordHint": "At least {min} characters",
-    "registering": "Creating your account…",
-    "haveAccount": "Already have an account?",
-    "noAccount": "No account yet?",
     "reset": {
       "link": "Forgot password?",
       "title": "New password",
@@ -437,6 +428,66 @@
       "again": "Send the code again",
       "back": "Back to sign in",
       "failed": "Could not change the password."
+    },
+    "phoneLogin": {
+      "steps": {
+        "phone": "Phone",
+        "code": "Code",
+        "about": "About you"
+      },
+      "stepOf": "Step {current} of {total}",
+      "phoneTitle": "Sign in or sign up",
+      "phoneLead": "We will text you a sign-in code.",
+      "phoneLabel": "Phone number",
+      "getCode": "Get a code",
+      "foreign": "Number outside Uzbekistan?",
+      "byEmail": "Sign in with email",
+      "byPhone": "Sign in with phone",
+      "codeTitle": "SMS code",
+      "codeSent": "We sent a code to {phone}.",
+      "changePhone": "Change number",
+      "codeLabel": "SMS code",
+      "resendIn": "Send the code again in {time}",
+      "resend": "Send the code again",
+      "confirm": "Confirm",
+      "codeNote": "Do not share the code with anyone, not even your manager.",
+      "aboutTitle": "What should we call you?",
+      "aboutLead": "Your manager will see your name. An email helps with receipts and trip documents.",
+      "aboutLeadShort": "Your manager will see your name.",
+      "emailOptional": "Optional",
+      "continue": "Continue",
+      "closedNote": "SMS sign-in is not available yet. If you have an account, sign in with your email and password.",
+      "emailNote": "Sign in with your account email and password.",
+      "errors": {
+        "phone": "Enter the full number.",
+        "invalidPhone": "Check the phone number.",
+        "tooManyRequests": "Too many requests. Try again in {time}.",
+        "tooManyRequestsLater": "Too many requests. Try again later.",
+        "smsUnavailable": "We could not send the SMS. Try again in a few minutes.",
+        "sendFailed": "Could not send the code. Please try again.",
+        "invalidCode": "Wrong code. Attempts left: {n}.",
+        "invalidCodeLast": "Wrong code. Request a new one.",
+        "invalidCodeGeneric": "Wrong code. Check the SMS and enter it again.",
+        "consentRequired": "This is your first sign-in. Tick the consent box to create an account.",
+        "codeExpired": "The code has expired. Request a new one.",
+        "tooManyAttempts": "Too many attempts. Request a new code.",
+        "verifyFailed": "Could not check the code. Please try again.",
+        "emailTaken": "This email is already linked to another account.",
+        "saveFailed": "Could not save your details. Please try again.",
+        "phoneNotUz": "Sign-in works only with Uzbekistan numbers (+998).",
+        "phoneAmbiguous": "This number is listed on several accounts. Contact TripMe and we will help you sign in.",
+        "testNumber": "This number cannot be used to sign in.",
+        "emailLoginDisabled": "Email and password sign-in is turned off. Sign in with your phone number.",
+        "smsUnavailableEmail": "We could not send the SMS. Try again later or sign in with email."
+      },
+      "unavailable": "Sign-in is temporarily unavailable. Please try again shortly."
+    },
+    "staff": {
+      "link": "Staff sign-in",
+      "title": "Staff sign-in",
+      "lead": "Use the email and password of your TripMe work account.",
+      "seoTitle": "Staff sign-in — TripMe",
+      "clients": "Client sign-in"
     }
   },
   "dashboard": {
@@ -1947,16 +1998,22 @@
       "actions": {
         "reset": "Reset password",
         "archive": "Deactivate",
-        "restore": "Restore"
+        "restore": "Restore",
+        "phone": "Change number"
       },
       "errors": {
-        "required": "Enter an email and a first name"
+        "required": "Enter an email and a first name",
+        "requiredPhone": "Enter a name and a phone number",
+        "phoneTaken": "This number is already on another account."
       },
       "create": {
         "title": "New team member",
         "confirm": "Create",
-        "phone": "Phone (optional)",
-        "role": "Role"
+        "role": "Role",
+        "loginPhone": "Phone for sign-in",
+        "phoneHint": "The colleague signs in with an SMS code sent to this number.",
+        "emailOptional": "Optional",
+        "done": "{name} joined the team and signs in with an SMS code sent to {phone}."
       },
       "reveal": {
         "title": "Password for {name}",
@@ -1978,6 +2035,14 @@
         "done": "{name} is deactivated",
         "leads": "0 leads | {n} lead | {n} leads | {n} leads",
         "orders": "0 orders | {n} order | {n} orders | {n} orders"
+      },
+      "phone": {
+        "title": "Sign-in number: {name}",
+        "text": "The colleague signs in with an SMS code sent to this number. Changing it ends their current sessions.",
+        "confirm": "Save",
+        "done": "Number saved",
+        "unverified": "not confirmed",
+        "missing": "no number"
       }
     },
     "media": {
@@ -3345,9 +3410,10 @@
     "profile": {
       "title": "Profile",
       "lead": "Your details and password.",
+      "leadShort": "Your personal details.",
       "seoTitle": "Profile — TripMe",
       "details": "Personal details",
-      "emailLocked": "The email is your sign-in and cannot be changed.",
+      "emailLocked": "The email is linked to your account and cannot be changed.",
       "saved": "Details saved",
       "saveFailed": "Could not save your details.",
       "password": "Change password",
@@ -3356,7 +3422,11 @@
       "changePassword": "Change password",
       "passwordChanged": "Password changed",
       "passwordFailed": "Could not change the password.",
-      "wrongPassword": "The current password is wrong."
+      "wrongPassword": "The current password is wrong.",
+      "setPassword": "Password for email sign-in",
+      "setPasswordLead": "Useful if SMS sign-in is unavailable.",
+      "setPasswordAction": "Set password",
+      "passwordSet": "Password set"
     },
     "points": {
       "title": "TripMe points",
@@ -3417,14 +3487,29 @@
       "buy": "Choose an eSIM"
     },
     "phone": {
-      "verified": "Phone confirmed",
-      "unverified": "Phone not confirmed",
+      "verified": "Confirmed",
+      "unverified": "Not confirmed",
       "verify": "Confirm",
-      "title": "Confirm your phone",
+      "title": "Confirm your number",
       "sent": "We sent a code to {phone}.",
-      "code": "SMS code",
+      "code": "Code from SMS",
       "confirm": "Confirm",
-      "done": "Phone confirmed — your requests are now in your account"
+      "done": "Number confirmed",
+      "label": "Phone",
+      "none": "No number yet",
+      "change": "Change number",
+      "add": "Add number",
+      "changeTitle": "New number",
+      "changeLead": "We will text a code to the new number. Once confirmed, you sign in with it.",
+      "sendCode": "Get code",
+      "changed": "Number changed",
+      "staffHint": "You sign in to the workspace with this number.",
+      "errors": {
+        "taken": "This number is already linked to another account.",
+        "unchanged": "This number is already confirmed in your account.",
+        "failed": "We could not change the number. Please try again."
+      },
+      "confirmLead": "We will text a code to {phone}."
     },
     "delete": {
       "title": "Delete account",
@@ -3432,7 +3517,12 @@
       "action": "Delete account",
       "confirmTitle": "Delete your account for good?",
       "confirmText": "This cannot be undone. Enter your password to confirm.",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "codeIntro": "This cannot be undone. To confirm, we will text a code to {phone}.",
+      "codeSent": "This cannot be undone. Enter the code we texted to {phone}.",
+      "sendCode": "Get a code",
+      "code": "SMS code",
+      "needPhone": "To delete the account, first confirm your phone number above."
     },
     "errors": {
       "badCode": "The code is wrong or expired.",
@@ -3556,6 +3646,16 @@
           "action": "Open"
         }
       }
+    },
+    "email": {
+      "empty": "No email yet",
+      "add": "Add email",
+      "title": "Add email",
+      "text": "Receipts and trip documents will go to this address. You cannot change it later.",
+      "confirm": "Add",
+      "saved": "Email added",
+      "taken": "This email is already linked to another account.",
+      "failed": "Could not add the email. Please try again."
     }
   },
   "price": {
@@ -3642,7 +3742,9 @@
   },
   "consent": {
     "text": "I agree to the processing of my personal data under the {policy}",
-    "policy": "privacy policy"
+    "policy": "privacy policy",
+    "withTerms": "I accept the {terms} and agree to the processing of my personal data under the {policy}",
+    "terms": "terms of use"
   },
   "quote": {
     "title": "Travel proposal",

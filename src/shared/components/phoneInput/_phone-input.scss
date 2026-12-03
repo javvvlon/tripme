@@ -53,6 +53,8 @@
         }
 
         &:disabled { cursor: default; }
+
+        &.is-fixed { cursor: default; }
     }
 
     &__flag {

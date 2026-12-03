@@ -6,10 +6,13 @@
             <div class="container tm-account">
                 <aside class="tm-account__side">
                     <div class="tm-account__who">
-                        <span class="tm-account__avatar" aria-hidden="true">{{ initials }}</span>
+                        <span class="tm-account__avatar" aria-hidden="true">
+                            <template v-if="initials">{{ initials }}</template>
+                            <Icon v-else name="user" :size="18" />
+                        </span>
                         <div class="tm-account__who-text">
-                            <strong class="tm-account__name">{{ user?.fullName() }}</strong>
-                            <span class="tm-account__email">{{ user?.get('email') }}</span>
+                            <strong class="tm-account__name">{{ user?.displayName() }}</strong>
+                            <span v-if="contact" class="tm-account__email">{{ contact }}</span>
                         </div>
                     </div>
 
@@ -88,13 +91,9 @@ onMounted(() => {
   watch(() => user.value?.get('id') ?? '', (id) => { if (id) void webPush.start(id) }, { immediate: true })
 })
 
-const initials = computed(() => {
-  if (!user.value) return ''
+const initials = computed(() => user.value?.initials() ?? '')
 
-  return [user.value.get('firstName'), user.value.get('lastName')]
-    .map(part => (part ?? '').trim().charAt(0).toUpperCase())
-    .join('')
-})
+const contact = computed(() => user.value?.contact() ?? '')
 
 const isActive = (item: IAccountNavItem) => {
   if (route.path === localePath(item.to)) return true

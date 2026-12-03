@@ -1,0 +1,91 @@
+@use '../../../../shared/styles/utils' as *;
+
+.tm-phone-login {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    &__lead {
+        max-width: 42ch;
+        color: var(--tm-ink-3);
+        font-size: size(14);
+        line-height: 1.5;
+    }
+
+    &__phone {
+        color: var(--tm-ink-1);
+        font-weight: 700;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__link {
+        display: inline;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--tm-brand-secondary);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover { text-decoration: underline; }
+
+        &:disabled {
+            color: var(--tm-ink-4);
+            cursor: default;
+            text-decoration: none;
+        }
+    }
+
+    &__code {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__error {
+        color: var(--tm-status-danger-ink);
+        font-size: size(13);
+        line-height: 1.45;
+    }
+
+    &__resend {
+        display: flex;
+        align-items: center;
+        min-height: 22px;
+        font-size: size(14);
+    }
+
+    &__wait {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--tm-ink-3);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__aside {
+        color: var(--tm-ink-3);
+        font-size: size(13);
+        text-align: center;
+    }
+
+    &__note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        color: var(--tm-ink-3);
+        font-size: size(13);
+        line-height: 1.45;
+
+        .tm-icon { flex: none; margin-top: 1px; }
+    }
+}

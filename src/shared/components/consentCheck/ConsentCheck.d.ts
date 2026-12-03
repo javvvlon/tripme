@@ -3,4 +3,5 @@
  */
 export interface IConsentCheckProps {
   error?: string
+  terms?: boolean
 }

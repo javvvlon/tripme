@@ -84,15 +84,22 @@
     }
 
     &__name {
-        overflow: hidden;
+        display: flex;
+        align-items: center;
+        min-width: 0;
         color: var(--tm-ink-1);
         font-size: size(15);
         font-weight: 600;
-        text-overflow: ellipsis;
         white-space: nowrap;
     }
 
+    &__name-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
     &__you {
+        flex: none;
         margin-left: 6px;
         color: var(--tm-ink-4);
         font-size: size(12);
@@ -161,6 +168,22 @@
     &__label {
         color: var(--tm-ink-2);
         font-size: size(13);
+        font-weight: 600;
+    }
+
+    &__hint {
+        color: var(--tm-ink-3);
+        font-size: size(12);
+    }
+
+    &__phone-state {
+        flex: none;
+        margin-left: 6px;
+        padding: 1px 6px;
+        border-radius: radius('xs');
+        background: color-mix(in srgb, var(--tm-status-warning) 22%, var(--tm-surface-1));
+        color: var(--tm-ink-2);
+        font-size: size(11);
         font-weight: 600;
     }
 

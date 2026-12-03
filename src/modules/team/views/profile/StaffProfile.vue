@@ -3,9 +3,9 @@
         <header class="tm-staff-profile__head">
             <span class="tm-staff-profile__avatar" :class="`is-${(user?.get('role') ?? '').toLowerCase()}`" aria-hidden="true">{{ initials }}</span>
             <div>
-                <h1 class="tm-staff-profile__name">{{ fullName || user?.get('email') }}</h1>
+                <h1 class="tm-staff-profile__name">{{ fullName || user?.displayName() }}</h1>
                 <p class="tm-staff-profile__meta">
-                    {{ user?.get('role') ? t(`cms.ownership.roles.${user.get('role')}`) : '' }} · {{ user?.get('email') }}
+                    {{ user?.get('role') ? t(`cms.ownership.roles.${user.get('role')}`) : '' }}<template v-if="contact"> · {{ contact }}</template>
                 </p>
             </div>
         </header>
@@ -26,12 +26,6 @@
                     :label="t('auth.lastName')"
                     autocomplete="family-name"
                 />
-                <PhoneInput
-                    v-model="details.phone"
-                    :label="t('auth.phone')"
-                    :error="detailsTouched.phone ? detailsErrors.phone : undefined"
-                    @blur="touchDetails('phone')"
-                />
             </div>
 
             <footer class="tm-staff-profile__foot">
@@ -39,7 +33,11 @@
             </footer>
         </form>
 
-        <form class="tm-staff-profile__card" novalidate @submit.prevent="savePassword">
+        <section class="tm-staff-profile__card">
+            <PhoneSettings :hint="t('account.phone.staffHint')" />
+        </section>
+
+        <form v-if="emailLogin" class="tm-staff-profile__card" novalidate @submit.prevent="savePassword">
             <h2 class="tm-staff-profile__title">{{ t('account.profile.password') }}</h2>
 
             <div class="tm-staff-profile__row">
@@ -76,14 +74,14 @@
 
 <script setup lang="ts">
 import Button from '~/shared/components/button/Button.vue'
-import PhoneInput from '~/shared/components/phoneInput/PhoneInput.vue'
+import PhoneSettings from '~/modules/account/components/phoneSettings/PhoneSettings.vue'
 import { MIN_PASSWORD_LENGTH } from '~/modules/auth/views/auth/Auth.config'
 import { useStaffProfile } from './StaffProfile.hooks'
 
 const { t } = useI18n()
 
 const {
-    user, fullName, initials,
+    user, fullName, initials, contact, emailLogin,
     details, detailsForm, saveDetails, savingDetails,
     password, passwordForm, savePassword, savingPassword,
 } = useStaffProfile()

@@ -13,6 +13,14 @@ export const routes: IModuleRoute[] = [
     meta: { middleware: 'guest' },
   },
   {
+    name: 'auth-staff',
+    path: '/auth/staff',
+    file: 'modules/auth/views/staff/Staff.vue',
+    layout: 'blank',
+    ssr: false,
+    meta: { middleware: 'guest' },
+  },
+  {
     name: 'auth-reset',
     path: '/auth/reset',
     file: 'modules/auth/views/reset/Reset.vue',
@@ -23,7 +31,7 @@ export const routes: IModuleRoute[] = [
   {
     name: 'auth-register',
     path: '/register',
-    file: 'modules/auth/views/register/Register.vue',
+    file: 'modules/auth/views/auth/Auth.vue',
     layout: 'blank',
     ssr: false,
     meta: { middleware: 'guest' },

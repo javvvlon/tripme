@@ -112,13 +112,17 @@ export type ITravellerDraft = Omit<ITraveller, 'id'>
 export interface IProfileDraft {
   firstName: string
   lastName: string
-  phone: string
 }
 
 export interface IPasswordDraft {
   current: string
   next: string
   confirm: string
+}
+
+export interface IDeletionProof {
+  password?: string
+  code?: string
 }
 
 export type UzumPayKind = 'deposit' | 'balance'

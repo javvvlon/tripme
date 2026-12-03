@@ -1,3 +1,6 @@
 export * from './use-auth-session'
 export * from './use-authorize'
+export * from './use-auth-link'
 export * from './use-capabilities'
+export * from './use-email-login-gate'
+export * from './use-phone-failure'

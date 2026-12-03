@@ -7,5 +7,6 @@ export interface IPhoneInputProps {
   error?: string
   required?: boolean
   disabled?: boolean
+  fixed?: boolean
   id?: string
 }

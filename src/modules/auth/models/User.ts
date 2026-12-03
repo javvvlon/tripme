@@ -1,5 +1,6 @@
 import { Model } from '~/shared/helpers/model'
 import { UserRole } from '~/modules/auth/contracts/auth'
+import { phoneLabel } from '~/shared/helpers/phone'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -17,6 +18,7 @@ export interface IUserRaw {
   role: UserRole
   is_verified: boolean
   phone_verified?: boolean
+  has_password?: boolean
 }
 
 export interface IUser {
@@ -28,19 +30,21 @@ export interface IUser {
   role: UserRole | null
   isVerified: boolean
   phoneVerified: boolean
+  passwordSet: boolean
 }
 
 export class User extends Model<IUser> {
   protected static override mapRaw(raw: IUserRaw): IUser {
     return {
       id: raw.id,
-      firstName: raw.first_name,
-      lastName: raw.last_name,
-      email: raw.email,
-      phoneNumber: raw.phone_number,
+      firstName: raw.first_name ?? '',
+      lastName: raw.last_name ?? '',
+      email: raw.email ?? '',
+      phoneNumber: raw.phone_number ?? '',
       role: raw.role,
       isVerified: raw.is_verified,
       phoneVerified: Boolean(raw.phone_verified),
+      passwordSet: raw.has_password ?? true,
     }
   }
 
@@ -74,6 +78,35 @@ export class User extends Model<IUser> {
   }
 
   public fullName(): string {
-    return [this.get('firstName'), this.get('lastName')].filter(Boolean).join(' ')
+    return [this.get('firstName'), this.get('lastName')].map(part => part?.trim()).filter(Boolean).join(' ')
+  }
+
+  public hasEmail(): boolean {
+    return Boolean(this.get('email')?.trim())
+  }
+
+  public hasPassword(): boolean {
+    return this.get('passwordSet') ?? true
+  }
+
+  public phoneLabel(): string {
+    return phoneLabel(this.get('phoneNumber') ?? '')
+  }
+
+  public displayName(): string {
+    return this.fullName() || this.phoneLabel() || this.get('email')?.trim() || ''
+  }
+
+  public contact(): string {
+    if (!this.fullName()) return this.hasEmail() && this.phoneLabel() ? this.get('email').trim() : ''
+
+    return this.hasEmail() ? this.get('email').trim() : this.phoneLabel()
+  }
+
+  public initials(): string {
+    return [this.get('firstName'), this.get('lastName')]
+      .map(part => part?.trim().charAt(0).toUpperCase() ?? '')
+      .join('')
+      .slice(0, 2)
   }
 }

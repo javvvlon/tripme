@@ -8,7 +8,6 @@ export const resource: IResource = {
   prefix: 'users',
   resources: {
     login: { url: 'auth/login/', method: 'POST', skipAuthRefresh: true },
-    signup: { url: 'auth/signup/', method: 'POST', skipAuthRefresh: true },
     refresh: { url: 'auth/login/refresh/', method: 'POST', skipAuthRefresh: true },
     logout: { url: 'auth/logout/', method: 'POST', skipAuthRefresh: true },
     sendVerification: { url: 'auth/send-verification-message/', method: 'POST' },
@@ -17,5 +16,8 @@ export const resource: IResource = {
     capabilities: { url: 'auth/capabilities', method: 'GET', skipAuthRefresh: true },
     forgotPassword: { url: 'auth/password/forgot', method: 'POST', skipAuthRefresh: true },
     resetPassword: { url: 'auth/password/reset', method: 'POST', skipAuthRefresh: true },
+    phoneSendCode: { url: 'auth/phone/send-code', method: 'POST', skipAuthRefresh: true },
+    phoneVerify: { url: 'auth/phone/verify', method: 'POST', skipAuthRefresh: true },
+    saveProfile: { url: 'profile/', method: 'PATCH' },
   },
 }

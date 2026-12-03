@@ -2,7 +2,7 @@ import type { Ref } from 'vue'
 import { PHONE_COUNTRIES, PINNED_PHONE_COUNTRIES } from '~/shared/config/phone-countries'
 import type { IPhoneCountry } from '~/shared/config/phone-countries'
 import { countryName } from '~/shared/helpers/country'
-import { PHONE_COUNTRY_CODE, formatNational, formatPhone, joinPhone, phoneDigits, splitPhone } from '~/shared/helpers/phone'
+import { PHONE_COUNTRY_CODE, PHONE_NATIONAL_LENGTH, formatNational, formatPhone, isInternationalPhone, joinPhone, phoneDigits, splitPhone } from '~/shared/helpers/phone'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -23,7 +23,16 @@ const INTERNATIONAL = /^\s*(\+|00)/
 
 const digitsOf = (value: string): string => value.replace(/\D/g, '')
 
-export const usePhoneInput = (model: Ref<string>, elements: IPhoneElements) => {
+const FOREIGN_MIN_DIGITS = 4
+
+const foreignDigits = (text: string): string | null => {
+  const digits = digitsOf(text.replace(/^\s*00/, ''))
+  const national = !text.trim().startsWith('+') && digitsOf(text).length === PHONE_NATIONAL_LENGTH
+
+  return INTERNATIONAL.test(text) && !national && digits.length >= FOREIGN_MIN_DIGITS && !digits.startsWith(PHONE_COUNTRY_CODE) ? digits : null
+}
+
+export const usePhoneInput = (model: Ref<string>, elements: IPhoneElements, fixed: () => boolean = () => false) => {
   const { locale } = useI18n()
 
   const country = ref<IPhoneCountry>(splitPhone(model.value).country)
@@ -34,14 +43,18 @@ export const usePhoneInput = (model: Ref<string>, elements: IPhoneElements) => {
 
     emitted = value
 
-    if (value) country.value = splitPhone(value).country
+    if (value && !fixed()) country.value = splitPhone(value).country
   })
 
   const isHome = computed(() => country.value.code === PHONE_COUNTRY_CODE)
 
   const national = computed(() => splitPhone(model.value).national)
 
-  const display = computed(() => (isHome.value ? formatPhone(national.value) : formatNational(national.value)))
+  const display = computed(() => {
+    if (fixed() && isInternationalPhone(model.value)) return `+${formatNational(digitsOf(model.value))}`
+
+    return isHome.value ? formatPhone(national.value) : formatNational(national.value)
+  })
 
   const placeholder = computed(() => (isHome.value ? '(90) 123-45-67' : ''))
 
@@ -80,7 +93,15 @@ export const usePhoneInput = (model: Ref<string>, elements: IPhoneElements) => {
   }
 
   function accept(text: string, digitsBeforeCaret: number) {
-    if (INTERNATIONAL.test(text)) {
+    const foreign = fixed() ? foreignDigits(text) : null
+
+    if (foreign) {
+      emit(`+${foreign.slice(0, 15)}`)
+
+      return
+    }
+
+    if (INTERNATIONAL.test(text) && !fixed()) {
       const parts = splitPhone(`+${digitsOf(text.replace(/^\s*00/, ''))}`)
 
       country.value = parts.country

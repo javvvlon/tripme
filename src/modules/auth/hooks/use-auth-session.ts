@@ -1,4 +1,5 @@
 import type { User } from '~/modules/auth/models/User'
+import type { IAuthTokens } from '~/modules/auth/contracts/auth'
 import { useAuthRepository } from '~/modules/auth/repositories/auth.repository'
 import { useAuthStorage } from '~/modules/auth/storage/auth-storage'
 import { isExpired } from '~/shared/helpers/jwt'
@@ -11,7 +12,7 @@ const REFRESH_LOCK = 'tripme:auth-refresh'
 export const useAuthSession = () => {
   const user = useState<User | null>('auth:user', () => null)
 
-  const { login: loginRequest, logout: logoutRequest, me, refresh: refreshRequest, signup: signupRequest } = useAuthRepository()
+  const { login: loginRequest, logout: logoutRequest, me, refresh: refreshRequest } = useAuthRepository()
   const storage = useAuthStorage()
 
   const isAuthenticated = computed(() => user.value !== null)
@@ -133,22 +134,16 @@ export const useAuthSession = () => {
     return refresh()
   }
 
-  const login = async (email: string, password: string): Promise<User> => {
+  const enter = async (tokens: IAuthTokens): Promise<User> => {
     expired.value = false
-    storage.setTokens(await loginRequest({ email, password }))
+    storage.setTokens(tokens)
     user.value = await me()
     resolved.value = true
 
     return user.value
   }
 
-  const signup = async (payload: Parameters<typeof signupRequest>[0]): Promise<User> => {
-    storage.setTokens(await signupRequest(payload))
-    user.value = await me()
-    resolved.value = true
-
-    return user.value
-  }
+  const login = async (email: string, password: string): Promise<User> => enter(await loginRequest({ email, password }))
 
   const logout = async (): Promise<void> => {
     storage.syncFromCookies()
@@ -165,5 +160,5 @@ export const useAuthSession = () => {
     }
   }
 
-  return { user, isAuthenticated, isStaff, isClient, expired, restore, refresh, ensure, expire, login, signup, logout }
+  return { user, isAuthenticated, isStaff, isClient, expired, restore, refresh, ensure, expire, enter, login, logout }
 }

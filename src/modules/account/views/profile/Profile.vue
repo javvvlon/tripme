@@ -2,7 +2,7 @@
     <div class="tm-profile">
         <header class="tm-profile__head">
             <h1 class="tm-profile__title">{{ t('account.profile.title') }}</h1>
-            <p class="tm-profile__lead">{{ t('account.profile.lead') }}</p>
+            <p class="tm-profile__lead">{{ hasEmail ? t('account.profile.lead') : t('account.profile.leadShort') }}</p>
         </header>
 
         <form class="tm-profile__card" novalidate @submit.prevent="saveDetails">
@@ -27,23 +27,16 @@
             </div>
 
             <div class="tm-profile__row">
-                <div class="tm-profile__phone">
-                    <PhoneInput
-                        v-model="details.phone"
-                        :label="t('auth.phone')"
-                        required
-                        :error="detailsTouched.phone ? detailsErrors.phone : undefined"
-                        @blur="touchDetails('phone')"
-                    />
-                    <PhoneCheck />
-                </div>
+                <PhoneSettings />
 
                 <Input
+                    v-if="hasEmail"
                     :model-value="user?.get('email') ?? ''"
                     :label="t('auth.email')"
                     :hint="t('account.profile.emailLocked')"
                     type="email" disabled
                 />
+                <AddEmail v-else />
             </div>
 
             <footer class="tm-profile__foot">
@@ -53,10 +46,11 @@
             </footer>
         </form>
 
-        <form class="tm-profile__card" novalidate @submit.prevent="savePassword">
-            <h2 class="tm-profile__card-title">{{ t('account.profile.password') }}</h2>
+        <form v-if="hasEmail && emailLogin" class="tm-profile__card" novalidate @submit.prevent="savePassword">
+            <h2 class="tm-profile__card-title">{{ hasPassword ? t('account.profile.password') : t('account.profile.setPassword') }}</h2>
+            <p v-if="!hasPassword" class="tm-profile__note">{{ t('account.profile.setPasswordLead') }}</p>
 
-            <div class="tm-profile__row">
+            <div v-if="hasPassword" class="tm-profile__row">
                 <Input
                     v-model="password.current"
                     :label="t('account.profile.currentPassword')"
@@ -88,7 +82,7 @@
 
             <footer class="tm-profile__foot">
                 <Button type="submit" variant="secondary" :disabled="savingPassword">
-                    {{ savingPassword ? t('common.saving') : t('account.profile.changePassword') }}
+                    {{ savingPassword ? t('common.saving') : hasPassword ? t('account.profile.changePassword') : t('account.profile.setPasswordAction') }}
                 </Button>
             </footer>
         </form>
@@ -99,16 +93,16 @@
 
 <script setup lang="ts">
 import Button from '~/shared/components/button/Button.vue'
-import PhoneInput from '~/shared/components/phoneInput/PhoneInput.vue'
-import PhoneCheck from '~/modules/account/components/phoneCheck/PhoneCheck.vue'
+import PhoneSettings from '~/modules/account/components/phoneSettings/PhoneSettings.vue'
 import DeleteAccount from '~/modules/account/components/deleteAccount/DeleteAccount.vue'
+import AddEmail from '~/modules/account/components/addEmail/AddEmail.vue'
 import { MIN_PASSWORD_LENGTH } from '~/modules/auth/views/auth/Auth.config'
 import { useProfile } from './Profile.hooks'
 
 const { t } = useI18n()
 
 const {
-    user,
+    user, hasEmail, hasPassword, emailLogin,
     details, detailsForm, savingDetails, saveDetails,
     password, passwordForm, savingPassword, savePassword,
 } = useProfile()

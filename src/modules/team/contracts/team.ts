@@ -11,6 +11,7 @@ export interface ITeamMember {
   first_name: string
   last_name: string
   phone: string
+  phone_verified?: boolean
   role: TeamRole
   archived_at: string | null
   last_seen_at: string | null

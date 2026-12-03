@@ -72,7 +72,7 @@ export class HttpConnector {
       headers: config.headers,
       signal: config.signal,
       credentials: config.credentials,
-      body: config.method === 'GET' || config.method === 'DELETE' ? undefined : config.data,
+      body: config.method === 'GET' ? undefined : config.data,
     }
 
     try {

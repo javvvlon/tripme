@@ -53,3 +53,9 @@ export function formatDistance(metres: number, locale = 'ru'): string {
     ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(metres / 1000)} km`
     : `${metres} m`
 }
+
+export function formatCountdown(seconds: number): string {
+  const total = Math.max(0, Math.ceil(seconds))
+
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}

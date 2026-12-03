@@ -1,8 +1,6 @@
 @use '../../../../shared/styles/utils' as *;
 
 .tm-profile {
-    &__phone { display: flex; flex-direction: column; gap: 6px; }
-
     &__head { margin-bottom: 22px; }
 
     &__title {
@@ -17,6 +15,14 @@
         margin: 6px 0 0;
         font-size: size(14);
         color: var(--tm-ink-3);
+    }
+
+    &__note {
+        margin: -6px 0 0;
+        max-width: 60ch;
+        color: var(--tm-ink-3);
+        font-size: size(14);
+        line-height: 1.5;
     }
 
     &__card {

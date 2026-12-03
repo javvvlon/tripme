@@ -5,7 +5,13 @@
         </label>
 
         <div class="tm-phone__control" :class="{ 'has-error': error, 'is-open': open }">
+            <span v-if="fixed" class="tm-phone__country is-fixed">
+                <span class="tm-phone__flag" aria-hidden="true">{{ flagOf(country.iso) }}</span>
+                <span class="tm-phone__code">+{{ country.code }}</span>
+            </span>
+
             <button
+                v-else
                 type="button"
                 class="tm-phone__country"
                 :disabled="disabled"
@@ -40,7 +46,7 @@
             >
         </div>
 
-        <div v-if="open" class="tm-phone__menu">
+        <div v-if="open && !fixed" class="tm-phone__menu">
             <div class="tm-phone__search">
                 <Icon name="search" :size="16" />
                 <input
@@ -111,7 +117,7 @@ const root = useTemplateRef<HTMLElement>('root')
 const {
   country, display, placeholder, nameOf, onInput, onPaste,
   open, query, active, options, toggle, move, choose, onEscape, onFocusOut,
-} = usePhoneInput(model, { field, search, list, root })
+} = usePhoneInput(model, { field, search, list, root }, () => props.fixed)
 
 const activeId = computed(() => {
   const option = options.value[active.value]
