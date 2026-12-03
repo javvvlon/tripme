@@ -1,0 +1,39 @@
+# Posts every finished Production deploy of the site (Vercel) to the team's
+# Telegram chat: what changed, grouped as new / fixed / technical, or why it failed.
+#
+# Secret (Settings -> Secrets and variables -> Actions):
+#   TELEGRAM_DEPLOY_BOT_TOKEN   token of the release bot from @BotFather
+# Variables:
+#   TELEGRAM_DEPLOY_CHAT_ID     chat id of the team group (starts with -100)
+#   TELEGRAM_DEPLOY_THREAD_ID   topic id, only if the group uses topics
+
+name: Deploy notifications
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  telegram:
+    if: >-
+      github.event.deployment.environment == 'Production' &&
+      contains(fromJSON('["success", "failure", "error"]'), github.event.deployment_status.state)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Send to Telegram
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_DEPLOY_BOT_TOKEN: ${{ secrets.TELEGRAM_DEPLOY_BOT_TOKEN }}
+          TELEGRAM_DEPLOY_CHAT_ID: ${{ vars.TELEGRAM_DEPLOY_CHAT_ID }}
+          TELEGRAM_DEPLOY_THREAD_ID: ${{ vars.TELEGRAM_DEPLOY_THREAD_ID }}
+          NOTIFY_STATUS: ${{ github.event.deployment_status.state == 'success' && 'success' || 'failure' }}
+          NOTIFY_TO: ${{ github.event.deployment.sha }}
+          NOTIFY_DEPLOYMENT_ID: ${{ github.event.deployment.id }}
+        run: bash .github/scripts/deploy-notify.sh
