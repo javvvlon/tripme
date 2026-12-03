@@ -50,9 +50,11 @@
 
     &__row {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 12px;
-        padding: 14px 18px;
+        width: 100%;
+        min-width: 0;
+        padding: 12px 16px;
         border: 0;
         border-bottom: 1px solid var(--tm-border-2);
         background: none;
@@ -62,7 +64,7 @@
 
         &:hover { background: var(--tm-surface-2); }
 
-        &.is-active { background: color-mix(in srgb, var(--tm-brand-primary) 8%, var(--tm-surface-1)); }
+        &.is-active { background: var(--tm-surface-2); box-shadow: inset 2px 0 0 var(--tm-ink-1); }
 
         &.is-unread strong { color: var(--tm-ink-1); }
 
@@ -214,16 +216,20 @@
 
     &__tabs {
         display: flex;
-        flex-wrap: wrap;
         gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
     }
 
     &__tab {
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        flex: none;
         height: 28px;
-        padding: 0 10px;
+        padding: 0 9px;
         border: 0;
         border-radius: radius('pill');
         background: var(--tm-surface-2);
@@ -260,20 +266,26 @@
         font-size: size(12);
 
         select {
-            height: 28px;
-            padding: 0 8px;
-            border: 1px solid var(--tm-border-1);
+            height: 26px;
+            padding: 0 6px;
+            border: 0;
             border-radius: radius('sm');
-            background: var(--tm-surface-field);
+            background: transparent;
             color: var(--tm-ink-1);
             font: inherit;
             font-size: size(12);
             font-weight: 600;
+            field-sizing: content;
+            cursor: pointer;
+
+            &:hover { background: var(--tm-surface-2); }
         }
     }
 
     &__rows {
+        display: flex;
         flex: 1;
+        flex-direction: column;
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -297,22 +309,33 @@
         font-size: size(12);
         white-space: nowrap;
 
-        strong { color: var(--tm-ink-2); font-weight: 700; }
+        > span:first-child { flex: none; color: var(--tm-ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
     }
 
     &__status {
-        flex: none;
-        padding: 1px 8px;
-        border-radius: radius('pill');
-        background: var(--tm-surface-2);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        overflow: hidden;
         color: var(--tm-ink-3);
-        font-size: size(11);
-        font-weight: 600;
+        font-size: size(12);
+        text-overflow: ellipsis;
 
-        &.is-new { background: var(--tm-brand-secondary-soft); color: var(--tm-brand-secondary-dark); }
+        &::before {
+            content: '';
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--tm-ink-4);
+        }
 
-        &.is-confirmed,
-        &.is-issued { background: var(--tm-status-success-soft); color: var(--tm-status-success-ink); }
+        &.is-new::before { background: var(--tm-brand-secondary); }
+
+        &.is-confirmed::before,
+        &.is-issued::before,
+        &.is-travelling::before { background: var(--tm-status-success-ink); }
     }
 
     &__row-bottom {
@@ -320,6 +343,7 @@
         align-items: center;
         gap: 8px;
         min-width: 0;
+        margin-top: 1px;
 
         .tm-inbox__preview { flex: 1; min-width: 0; }
     }

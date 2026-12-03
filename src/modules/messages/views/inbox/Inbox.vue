@@ -63,13 +63,9 @@
                                     <strong>{{ row.name }}</strong>
                                     <time v-if="row.last_message_at">{{ when(row.last_message_at) }}</time>
                                 </span>
-                                <span v-if="row.phone || row.ref" class="tm-inbox__meta">
-                                    <span v-if="row.phone">{{ row.phone }}</span>
-                                    <template v-if="row.ref">
-                                        <span v-if="row.phone" aria-hidden="true">·</span>
-                                        <strong>{{ row.ref.label }}</strong>
-                                        <span class="tm-inbox__status" :class="`is-${row.ref.status}`">{{ statusOf(row.ref) }}</span>
-                                    </template>
+                                <span v-if="row.ref" class="tm-inbox__meta">
+                                    <span>{{ row.ref.label }}</span>
+                                    <span class="tm-inbox__status" :class="`is-${row.ref.status}`">{{ statusOf(row.ref) }}</span>
                                 </span>
                                 <span class="tm-inbox__row-bottom">
                                     <span class="tm-inbox__preview">
