@@ -7,6 +7,7 @@ import type { ILeadTrip } from '~/modules/leads/contracts/leads'
 import { mealText } from '~/shared/helpers/meal'
 import { addDays } from '~/shared/helpers/dates'
 import { formatDateRange, formatDayRange } from '~/shared/utils/format'
+import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -52,6 +53,8 @@ export const useOfferPage = () => {
   const criteria = readCriteria(route.query)
   const hotel = readText(route.query.hotel)
   const place = readText(route.query.place)
+  const campaign = readText(route.query.campaign)
+  const { isStaff } = useAuthSession()
   const seen = Number(route.query.seen) > 0 ? Math.round(Number(route.query.seen)) : null
 
   const { data, status, refresh } = useAsyncData(`offer:${offerId}:${seen ?? ''}`, () => checkOffer({
@@ -197,9 +200,13 @@ export const useOfferPage = () => {
     }
   }
 
-  const trip = computed<ILeadTrip | null>(() => (current.value
-    ? tripFromTour(current.value, { from: criteria.from, to: criteria.to, toLabel: countryName.value, kidAges: criteria.kidAges })
-    : null))
+  const trip = computed<ILeadTrip | null>(() => {
+    if (!current.value) return null
+
+    const base = tripFromTour(current.value, { from: criteria.from, to: criteria.to, toLabel: countryName.value, kidAges: criteria.kidAges })
+
+    return campaign ? { ...base, campaign } : base
+  })
   const summary = computed(() => [current.value?.displayName(), dates.value, price.value].filter(Boolean).join(' · '))
   const { asking, sending, sent, request, done } = useTourRequest(() => trip.value as ILeadTrip)
 
@@ -217,6 +224,6 @@ export const useOfferPage = () => {
     data, loading, refresh, state, current, rooms, meals, choose, isPackage,
     tones, cityName, countryName, guests, nights, dates, departure, returning,
     price, oldPrice, perPerson, checkedTime, searchLink, back, share,
-    trip, summary, asking, sending, sent, request, done, mealLabel,
+    trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
   }
 }

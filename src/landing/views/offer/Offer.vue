@@ -105,6 +105,17 @@
                     </Button>
                 </ClientOnly>
                 <span class="tm-offer__cta-note">{{ t('offerPage.ctaNote') }}</span>
+                <Button
+                    v-if="isStaff && current.canBook()"
+                    variant="ghost"
+                    size="sm"
+                    :href="current.get('bookingUrl')!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    icon-right="arrow-up-right"
+                >
+                    {{ t('results.bookAtOperator') }}
+                </Button>
             </aside>
 
             <div class="tm-offer__dock">
@@ -159,7 +170,7 @@ const {
   loading, refresh, state, current, rooms, meals, choose, isPackage,
   tones, cityName, countryName, guests, nights, dates, departure, returning,
   price, oldPrice, perPerson, checkedTime, searchLink, back, share,
-  trip, summary, asking, sending, sent, request, done, mealLabel,
+  trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
 } = useOfferPage()
 </script>
 

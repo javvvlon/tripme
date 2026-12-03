@@ -29,6 +29,7 @@
 
             <h3 class="tm-tour-card__name">
                 <NuxtLink v-if="hotelPage" :to="localePath(hotelPage)">{{ tour.displayName() }}</NuxtLink>
+                <NuxtLink v-else-if="offerLink" :to="offerLink">{{ tour.displayName() }}</NuxtLink>
                 <span v-else>{{ tour.displayName() }}</span>
             </h3>
 
@@ -133,7 +134,16 @@
                     </Tooltip>
 
                     <Button
-                        v-if="agentView && tour.canBook()"
+                        v-if="offerLink"
+                        size="sm"
+                        :to="offerLink"
+                        icon-right="arrow-right"
+                    >
+                        {{ t('offerPage.view') }}
+                    </Button>
+
+                    <Button
+                        v-else-if="agentView && tour.canBook()"
                         :href="tour.get('bookingUrl')!"
                         size="sm"
                         target="_blank"
@@ -141,15 +151,6 @@
                         icon-right="arrow-right"
                     >
                         {{ t('results.bookAtOperator') }}
-                    </Button>
-
-                    <Button
-                        v-if="!agentView && offerLink"
-                        size="sm"
-                        :to="offerLink"
-                        icon-right="arrow-right"
-                    >
-                        {{ t('offerPage.view') }}
                     </Button>
 
                     <Button
@@ -310,11 +311,11 @@ const { asking, sending, sent, request, done } = useTourRequest(() => trip.value
 const linkToOffer = useOfferLink()
 
 const offerLink = computed(() => {
-  if (!props.route || props.campaign || props.tour.isStopped()) return null
+  if (!props.route || props.tour.isStopped()) return null
 
   const mode = product.value === 'hotel' ? 'hotels' : product.value === 'excursion' ? 'excursions' : undefined
 
-  return linkToOffer(props.tour, { ...props.route, mode })
+  return linkToOffer(props.tour, { ...props.route, mode, campaign: props.campaign })
 })
 
 defineExpose<ITourCardExpose>({ request })

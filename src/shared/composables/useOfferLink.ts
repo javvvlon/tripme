@@ -9,6 +9,7 @@ export interface IOfferLinkRoute {
   toLabel?: string
   kidAges?: number[]
   mode?: string
+  campaign?: string
 }
 
 export const useOfferLink = () => {
@@ -25,6 +26,7 @@ export const useOfferLink = () => {
     if (hotel) query.hotel = hotel
     if (seen) query.seen = String(Math.round(seen))
     if (route.toLabel) query.place = route.toLabel
+    if (route.campaign) query.campaign = route.campaign
 
     return localePath({ path: `/tour/${encodeURIComponent(tour.get('id'))}`, query })
   }
