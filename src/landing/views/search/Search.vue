@@ -140,6 +140,7 @@
                                 <VariantsTable
                                     v-if="variantsShown(group.key)"
                                     :tours="restOf(group).slice(0, variantsShown(group.key))"
+                                    :agent-view="isStaff"
                                     @choose="choose(group, $event)"
                                 />
 

@@ -8,6 +8,7 @@ import { useHotelLabels } from '~/shared/composables/useHotelLabels'
 import { formatDayRange } from '~/shared/utils/format'
 import { useTourPrice } from '~/shared/composables/useTourPrice'
 import type { IShowcaseView } from './Showcase.d'
+import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -20,6 +21,7 @@ export const useShowcase = () => {
   const localePath = useLocalePath()
   const { stream } = useShowcaseRepository()
   const tourPrice = useTourPrice()
+  const { isStaff } = useAuthSession()
   const { remember } = useHotelLabels()
 
   const theme = computed<ShowcaseTheme>(() => {
@@ -116,9 +118,7 @@ export const useShowcase = () => {
   const savingOf = (card: IShowcaseCard): string => {
     if (!card.discount) return ''
 
-    return card.discountKind === 'median'
-      ? t('showcase.belowMedian', { percent: card.discount, stars: card.tour.stars() })
-      : t('showcase.discount', { percent: card.discount })
+    return t('showcase.discount', { percent: card.discount })
   }
 
   const views = computed<IShowcaseView[]>(() => ordered.value.map((card) => {
@@ -128,7 +128,7 @@ export const useShowcase = () => {
       ...card,
       link: linkOf(card),
       price: tourPrice.main(tour),
-      priceUzs: tourPrice.reference(tour),
+      priceUzs: isStaff.value ? tourPrice.reference(tour) : '',
       when: `${formatDayRange(tour.get('checkIn'), '', locale.value)} · ${t('search.nights', { n: tour.get('nights') }, tour.get('nights'))}`,
       saving: savingOf(card),
     }

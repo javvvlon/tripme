@@ -1,6 +1,6 @@
 import { useToursRepository } from '~/search_engine/repositories/tours.repository'
 import { useHotelLabels } from '~/shared/composables/useHotelLabels'
-import { earliestDeparture, hotPicks } from '~/shared/helpers/hot'
+import { earliestDeparture } from '~/shared/helpers/hot'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
 import { SearchCriteriaIntention } from '~/search_engine/intentions/search'
 import { SearchSort, isProductMode } from '~/search_engine/contracts/search'
@@ -363,7 +363,7 @@ export const useSearch = () => {
   const onDay = computed(() =>
     day.value ? sorted.value.filter(tour => tour.get('checkIn') === day.value) : sorted.value)
 
-  const hotIds = computed(() => hotPicks(offers.value))
+  const hotIds = computed(() => new Set(offers.value.filter(tour => tour.isHot()).map(tour => tour.get('id'))))
 
   const isHot = (tour: Tour): boolean => hotIds.value.has(tour.get('id'))
 

@@ -8,7 +8,7 @@ export const SHOWCASE_THEMES = ['all', 'beach', 'history', 'kids', 'discount'] a
 
 export type ShowcaseTheme = typeof SHOWCASE_THEMES[number]
 
-export type SavingKind = 'old_price' | 'median'
+export type SavingKind = 'old_price'
 
 export interface IShowcasePlace {
   slug: string

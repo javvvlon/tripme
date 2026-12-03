@@ -3392,7 +3392,6 @@
     "from": "dan",
     "offers": "Tur yo'q | {count} ta tur | {count} ta tur | {count} ta tur",
     "discount": "Chegirma −{percent}%",
-    "belowMedian": "{stars}★ o'rtachasidan −{percent}%",
     "empty": "Bu sanalarga tur topilmadi. Boshqa sanalarni sinab ko'ring."
   }
 }

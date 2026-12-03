@@ -5,6 +5,7 @@ import type { Tour } from '~/search_engine/models/Tour'
  */
 export interface IVariantsTableProps {
   tours: Tour[]
+  agentView?: boolean
 }
 
 export interface IVariantsTableEmits {

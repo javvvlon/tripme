@@ -1,6 +1,5 @@
 import { Model } from '~/shared/helpers/model'
 import type { Money } from '~/search_engine/contracts/search'
-import { isHotDeparture } from '~/shared/helpers/hot'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -114,10 +113,8 @@ export class Tour extends Model<ITour> {
     return this.get('availability') === Availability.Stopped
   }
 
-  public isHot(today?: string): boolean {
-    const known = this.get('hot')
-
-    return typeof known === 'boolean' && today === undefined ? known : isHotDeparture(this.get('checkIn'), this.isStopped(), today)
+  public isHot(): boolean {
+    return this.get('hot') === true && !this.isStopped()
   }
 
   public oldComparablePrice(): Money | null {

@@ -6,7 +6,7 @@
                     <th scope="col">{{ whenLabel }}</th>
                     <th scope="col">{{ t('results.variants.room') }}</th>
                     <th scope="col">{{ t('results.variants.meal') }}</th>
-                    <th scope="col">{{ t('results.operator') }}</th>
+                    <th v-if="agentView" scope="col">{{ t('results.operator') }}</th>
                     <th scope="col" class="is-price">{{ t('results.variants.price') }}</th>
                     <th scope="col"><span class="tm-variants__hidden">{{ t('results.variants.choose') }}</span></th>
                 </tr>
@@ -19,10 +19,10 @@
                     </td>
                     <td :data-label="t('results.variants.room')">{{ row.room }}</td>
                     <td :data-label="t('results.variants.meal')">{{ row.meal }}</td>
-                    <td :data-label="t('results.operator')">{{ row.operator }}</td>
+                    <td v-if="agentView" :data-label="t('results.operator')">{{ row.operator }}</td>
                     <td :data-label="t('results.variants.price')" class="is-price">
                         <strong>{{ row.price }}</strong>
-                        <span v-if="row.uzs">{{ row.uzs }}</span>
+                        <span v-if="agentView && row.uzs">{{ row.uzs }}</span>
                     </td>
                     <td class="is-action">
                         <Button size="sm" variant="secondary" @click="emit('choose', row.tour)">{{ t('results.variants.choose') }}</Button>

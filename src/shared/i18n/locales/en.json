@@ -3392,7 +3392,6 @@
     "from": "from",
     "offers": "No tours | {count} tour | {count} tours | {count} tours",
     "discount": "Discount −{percent}%",
-    "belowMedian": "−{percent}% vs average {stars}★",
     "empty": "No tours for these dates. Try other dates."
   }
 }

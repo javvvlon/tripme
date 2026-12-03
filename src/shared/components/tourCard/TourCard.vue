@@ -99,12 +99,12 @@
             <div class="tm-tour-card__pricing">
                 <p v-if="oldPrice" class="tm-tour-card__old">{{ oldPrice }}</p>
                 <p class="tm-tour-card__price">{{ price }}</p>
-                <p v-if="priceUzs" class="tm-tour-card__uzs">{{ priceUzs }}</p>
+                <p v-if="agentView && priceUzs" class="tm-tour-card__uzs">{{ priceUzs }}</p>
                 <p class="tm-tour-card__price-note">
                     {{ t('results.priceFor', { nights: t('search.nights', tour.get('nights')), guests }) }}
                 </p>
                 <p v-if="perPerson" class="tm-tour-card__per-person">{{ perPerson }}</p>
-                <p v-if="sourcePrice" class="tm-tour-card__source">{{ sourcePrice }}</p>
+                <p v-if="agentView && sourcePrice" class="tm-tour-card__source">{{ sourcePrice }}</p>
             </div>
 
             <div class="tm-tour-card__actions">

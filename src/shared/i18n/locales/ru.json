@@ -3392,7 +3392,6 @@
     "from": "от",
     "offers": "Нет туров | {count} тур | {count} тура | {count} туров",
     "discount": "Скидка −{percent}%",
-    "belowMedian": "−{percent}% к средней цене {stars}★",
     "empty": "На эти даты туров не нашли. Попробуйте другие даты."
   }
 }
