@@ -232,6 +232,7 @@ import { useAssignTour } from '~/modules/leads/hooks/use-assign-tour'
 import type { ILeadRaw } from '~/modules/leads/contracts/leads'
 import { RESULTS_PAGE_SIZE } from './Search.config'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { useOfferLink } from '~/shared/composables/useOfferLink'
 import { useSearch } from './Search.hooks'
 import { useTourPrice } from '~/shared/composables/useTourPrice'
 import type { IHotelGroup } from './Search.hooks'
@@ -299,7 +300,7 @@ const choose = (group: IHotelGroup, tour: Tour) => {
   nextTick(() => {
     document.querySelector(`[data-hotel="${CSS.escape(group.key)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-    if (!isStaff.value) void cards.get(group.key)?.request()
+    if (!isStaff.value) void navigateTo(linkToOffer(tour, { ...cardRoute.value, mode: criteria.value.mode }))
   })
 }
 
@@ -321,6 +322,8 @@ const variantsLabel = (group: IHotelGroup): string => {
 }
 
 const cardRoute = computed(() => ({ from: criteria.value.from, to: criteria.value.to, toLabel: label(criteria.value.to), kidAges: criteria.value.kidAges }))
+
+const linkToOffer = useOfferLink()
 
 const { count: quoteCount, leadId: quoteLead, tours: quoteTours, opened: quoteOpen } = useQuote()
 const { one: fetchLead } = useLeadsRepository()

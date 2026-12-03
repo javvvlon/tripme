@@ -38,6 +38,35 @@ interface ISearchStreamRaw {
   total?: number
 }
 
+export type OfferState = 'same' | 'changed' | 'gone' | 'unknown'
+
+export interface IOfferQuery {
+  id: string
+  mode?: string
+  from: string
+  to: string
+  adults: number
+  kidAges: number[]
+  hotel?: string
+  seen?: number | null
+}
+
+export interface IOfferCheck {
+  offer: Tour | null
+  variants: Tour[]
+  state: OfferState
+  previous: number | null
+  checkedAt: string | null
+}
+
+interface IOfferCheckRaw {
+  offer: ITourRaw | null
+  variants: ITourRaw[]
+  state: OfferState
+  previous: number | null
+  checkedAt: string | null
+}
+
 interface ISearchResponseRaw {
   total: number
   page: number
@@ -139,5 +168,29 @@ export const useToursRepository = () => {
     return Tour.fromRaw(response.data)
   }
 
-  return { search, stream, soonestDeparture, fetchOne }
+  const checkOffer = async (query: IOfferQuery): Promise<IOfferCheck> => {
+    const params = Object.fromEntries(Object.entries({
+      id: query.id,
+      mode: query.mode && query.mode !== 'tours' ? query.mode : undefined,
+      from: query.from,
+      to: query.to,
+      adults: query.adults,
+      children: query.kidAges.length ? query.kidAges.join(',') : undefined,
+      hotels: query.hotel,
+      seen: query.seen ?? undefined,
+    }).filter(([, value]) => value !== undefined && value !== ''))
+
+    const response = await http.call<IOfferCheckRaw>('SearchEngine', 'checkOffer', params)
+    const raw = response.data
+
+    return {
+      offer: raw.offer ? Tour.fromRaw(raw.offer) : null,
+      variants: (raw.variants ?? []).map(item => Tour.fromRaw(item)),
+      state: raw.state,
+      previous: raw.previous ?? null,
+      checkedAt: raw.checkedAt ?? null,
+    }
+  }
+
+  return { search, stream, soonestDeparture, fetchOne, checkOffer }
 }

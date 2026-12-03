@@ -144,7 +144,16 @@
                     </Button>
 
                     <Button
-                        v-if="!agentView"
+                        v-if="!agentView && offerLink"
+                        size="sm"
+                        :to="offerLink"
+                        icon-right="arrow-right"
+                    >
+                        {{ t('offerPage.view') }}
+                    </Button>
+
+                    <Button
+                        v-else-if="!agentView"
                         size="sm"
                         :variant="sent ? 'secondary' : 'primary'"
                         :icon="sent ? 'check' : undefined"
@@ -177,6 +186,7 @@ import { useTourPrice } from '~/shared/composables/useTourPrice'
 import LeadModal from '~/modules/leads/components/leadModal/LeadModal.vue'
 import { tripFromTour } from '~/modules/leads/helpers/trip'
 import { useTourRequest } from '~/modules/leads/hooks/use-tour-request'
+import { useOfferLink } from '~/shared/composables/useOfferLink'
 import { useQuote } from '~/modules/leads/hooks/use-quote'
 import { addDays, fromIso } from '~/shared/helpers/dates'
 import type { ILeadTrip } from '~/modules/leads/contracts/leads'
@@ -296,6 +306,16 @@ const trip = computed<ILeadTrip>(() => {
 })
 
 const { asking, sending, sent, request, done } = useTourRequest(() => trip.value)
+
+const linkToOffer = useOfferLink()
+
+const offerLink = computed(() => {
+  if (!props.route || props.campaign || props.tour.isStopped()) return null
+
+  const mode = product.value === 'hotel' ? 'hotels' : product.value === 'excursion' ? 'excursions' : undefined
+
+  return linkToOffer(props.tour, { ...props.route, mode })
+})
 
 defineExpose<ITourCardExpose>({ request })
 

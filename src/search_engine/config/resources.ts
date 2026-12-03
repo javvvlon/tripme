@@ -20,6 +20,11 @@ export const resource: IResource = {
       params: ['from', 'to', 'date', 'nights', 'nightsTo', 'adults', 'children', 'currency'],
     },
     fetchTour: { url: 'offers/:tour_id/', method: 'GET' },
+    checkOffer: {
+      url: 'offer',
+      method: 'GET',
+      params: ['id', 'mode', 'from', 'to', 'adults', 'children', 'hotels', 'seen'],
+    },
     suggestDestinations: {
       url: 'destinations/suggest/',
       method: 'GET',

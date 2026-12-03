@@ -25,6 +25,12 @@ export const routes: IModuleRoute[] = [
     meta: { header: 'solid' },
   },
   {
+    name: 'landing-offer',
+    path: '/tour/:offerId',
+    file: 'landing/views/offer/Offer.vue',
+    meta: { header: 'solid' },
+  },
+  {
     name: 'landing-legal',
     path: '/legal/:doc(offer|privacy|terms)',
     file: 'landing/views/legal/Legal.vue',
