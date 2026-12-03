@@ -3454,6 +3454,28 @@
     "retry": "Check again",
     "view": "View tour",
     "ctaShort": "Book",
-    "changedShort": "Price updated"
+    "changedShort": "Price updated",
+    "incFlightRoute": "Flight {route}",
+    "incInsurance": "Medical insurance",
+    "incTransferGroup": "Group transfer",
+    "incTransferIndividual": "Private transfer",
+    "incTransfer": "Transfer",
+    "noInsurance": "Medical insurance is not included; we arrange it separately",
+    "extras": "Add to your trip",
+    "extrasNote": "A manager adds the selected services to your booking and confirms their price",
+    "extrasTotal": "Extras: +{price}",
+    "nextDay": "+1",
+    "departAt": "Departs at {time}",
+    "flightOptions": "A manager confirms the exact return flight when booking",
+    "baggage": "Baggage {kg} kg",
+    "handLuggage": "Hand luggage {kg} kg",
+    "detailsLoading": "Checking flights and what the tour includes",
+    "seat": {
+      "yes": "Seats available",
+      "few": "Few seats left",
+      "no": "No seats",
+      "request": "Seats on request"
+    },
+    "extrasMore": "Show all ({n})"
   }
 }

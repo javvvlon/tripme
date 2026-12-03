@@ -22,7 +22,7 @@
             <div class="tm-offer__main">
                 <section class="tm-offer__card tm-offer__hotel">
                     <p class="tm-offer__meta">
-                        <span v-if="current.stars()" class="tm-offer__stars" :aria-label="t('results.starsLabel', { n: current.stars() })">{{ '★'.repeat(current.stars()) }}</span>
+                        <span v-if="current.stars()" class="tm-offer__stars" :aria-label="t('common.rating', { value: current.stars(), max: 5 })">{{ '★'.repeat(current.stars()) }}</span>
                         <span v-if="current.location()" class="tm-offer__place"><Icon name="pin" :size="14" />{{ current.location() }}</span>
                     </p>
                     <h1 class="tm-offer__title">{{ current.displayName() }}</h1>
@@ -33,20 +33,36 @@
                 <section v-if="isPackage" class="tm-offer__card" :aria-label="t('offerPage.flight')">
                     <h2 class="tm-offer__subtitle">{{ t('offerPage.flight') }}</h2>
                     <div class="tm-offer__legs">
-                        <div class="tm-offer__leg">
-                            <span class="tm-offer__leg-label">{{ t('offerPage.there') }} · {{ departure }}</span>
-                            <strong class="tm-offer__leg-route">{{ cityName }} → {{ countryName }}</strong>
-                        </div>
-                        <div class="tm-offer__leg">
-                            <span class="tm-offer__leg-label">{{ t('offerPage.return') }} · {{ returning }}</span>
-                            <strong class="tm-offer__leg-route">{{ countryName }} → {{ cityName }}</strong>
+                        <div v-for="leg in legs" :key="leg.key" class="tm-offer__leg">
+                            <span class="tm-offer__leg-label">{{ leg.label }}</span>
+                            <template v-if="leg.flights.length">
+                                <div v-for="flight in leg.flights" :key="`${flight.number}-${flight.departTime}`" class="tm-offer__flight">
+                                    <span class="tm-offer__flight-times">
+                                        <strong>{{ flight.departTime }}</strong>&nbsp;{{ flight.departAirport }}<span class="tm-offer__arrow" aria-hidden="true">→</span><strong>{{ flight.arriveTime }}</strong>&nbsp;{{ flight.arriveAirport }}
+                                        <sup v-if="flight.nextDay" class="tm-offer__next-day">{{ t('offerPage.nextDay') }}</sup>
+                                    </span>
+                                    <span class="tm-offer__flight-line">{{ [flight.airline, flight.number, flight.aircraft].filter(Boolean).join(' · ') }}</span>
+                                    <span class="tm-offer__tags">
+                                        <span v-if="flight.seats" class="tm-offer__tag" :class="`is-${flight.seats}`">{{ t(`offerPage.seat.${flight.seats}`) }}</span>
+                                        <span v-if="flight.baggageKg" class="tm-offer__tag is-good">{{ t('offerPage.baggage', { kg: flight.baggageKg }) }}</span>
+                                        <span v-if="flight.handLuggageKg" class="tm-offer__tag">{{ t('offerPage.handLuggage', { kg: flight.handLuggageKg }) }}</span>
+                                    </span>
+                                </div>
+                                <span v-if="leg.flights.length > 1" class="tm-offer__note">{{ t('offerPage.flightOptions') }}</span>
+                            </template>
+                            <template v-else>
+                                <strong class="tm-offer__leg-route">{{ leg.route }}</strong>
+                                <span v-if="leg.time" class="tm-offer__note">{{ t('offerPage.departAt', { time: leg.time }) }}</span>
+                            </template>
                         </div>
                     </div>
-                    <p class="tm-offer__seats" :class="{ 'is-request': current.get('availability') !== 'available' }">
-                        <Icon :name="current.get('availability') === 'available' ? 'check' : 'clock'" :size="15" />
-                        {{ current.get('availability') === 'available' ? t('offerPage.seats') : t('offerPage.seatsRequest') }}
-                    </p>
-                    <p class="tm-offer__note">{{ t('offerPage.flightNote') }}</p>
+                    <template v-if="!hasFlights">
+                        <p class="tm-offer__seats" :class="{ 'is-request': current.get('availability') !== 'available' }">
+                            <Icon :name="current.get('availability') === 'available' ? 'check' : 'clock'" :size="15" />
+                            {{ current.get('availability') === 'available' ? t('offerPage.seats') : t('offerPage.seatsRequest') }}
+                        </p>
+                        <p class="tm-offer__note">{{ detailsLoading ? t('offerPage.detailsLoading') : t('offerPage.flightNote') }}</p>
+                    </template>
                 </section>
 
                 <section v-if="rooms.length > 1 || meals.length > 1" class="tm-offer__card">
@@ -74,14 +90,34 @@
                 <section class="tm-offer__card">
                     <h2 class="tm-offer__subtitle">{{ t('offerPage.included') }}</h2>
                     <ul class="tm-offer__included">
-                        <li v-if="isPackage"><Icon name="check" :size="15" />{{ t('offerPage.incFlight') }}</li>
+                        <li v-if="isPackage && !includedItems"><Icon name="check" :size="15" />{{ t('offerPage.incFlight') }}</li>
                         <li><Icon name="check" :size="15" />{{ t('offerPage.incStay', { nights }) }}</li>
                         <li v-if="mealLabel(current)"><Icon name="check" :size="15" />{{ t('offerPage.incMeal', { meal: mealLabel(current) }) }}</li>
                         <li v-if="current.get('roomName')"><Icon name="bed" :size="15" />{{ current.get('roomName') }}</li>
+                        <li v-for="item in includedItems ?? []" :key="item"><Icon name="check" :size="15" />{{ item }}</li>
                     </ul>
+                    <p v-if="noInsurance" class="tm-offer__note">{{ t('offerPage.noInsurance') }}</p>
                     <p class="tm-offer__terms" :class="{ 'is-warning': current.get('refundable') === false }">
                         {{ current.get('refundable') === false ? t('offerPage.refundNo') : t('offerPage.refundTerms') }}
                     </p>
+                </section>
+
+                <section v-if="extras.length" class="tm-offer__card" :aria-label="t('offerPage.extras')">
+                    <h2 class="tm-offer__subtitle">{{ t('offerPage.extras') }}</h2>
+                    <ul class="tm-offer__extras">
+                        <li v-for="extra in shownExtras" :key="extra.id">
+                            <label class="tm-offer__extra">
+                                <input type="checkbox" :checked="picked.includes(extra.id)" @change="toggleExtra(extra.id)">
+                                <span class="tm-offer__extra-main">
+                                    <span class="tm-offer__extra-title">{{ extra.title }}</span>
+                                    <span class="tm-offer__extra-meta">{{ [extra.group, extraDate(extra)].filter(Boolean).join(' · ') }}</span>
+                                </span>
+                                <span class="tm-offer__extra-price">{{ extraPrice(extra) }}</span>
+                            </label>
+                        </li>
+                    </ul>
+                    <button v-if="extras.length > shownExtras.length" type="button" class="tm-offer__more" @click="allExtras = true">{{ t('offerPage.extrasMore', { n: extras.length }) }}</button>
+                    <p class="tm-offer__note">{{ t('offerPage.extrasNote') }}</p>
                 </section>
             </div>
 
@@ -91,6 +127,7 @@
                 <span v-if="oldPrice" class="tm-offer__price-old">{{ oldPrice }}</span>
                 <strong class="tm-offer__price-value">{{ price }}</strong>
                 <span v-if="perPerson" class="tm-offer__price-per">{{ perPerson }}</span>
+                <span v-if="extrasPrice" class="tm-offer__price-extras">{{ extrasPrice }}</span>
                 <span v-if="checkedTime" class="tm-offer__checked"><Icon name="check" :size="14" />{{ t('offerPage.checked', { time: checkedTime }) }}</span>
                 <ClientOnly>
                     <Button
@@ -171,6 +208,8 @@ const {
   tones, cityName, countryName, guests, nights, dates, departure, returning,
   price, oldPrice, perPerson, checkedTime, searchLink, back, share,
   trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
+  detailsLoading, legs, hasFlights, includedItems, noInsurance,
+  extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,
 } = useOfferPage()
 </script>
 

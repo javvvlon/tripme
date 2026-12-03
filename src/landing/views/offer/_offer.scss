@@ -366,6 +366,127 @@
         color: var(--tm-ink-2);
     }
 
+    &__flight {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 4px;
+
+        & + & { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--tm-border-2); }
+    }
+
+    &__flight-times {
+        font-size: size(15);
+        font-variant-numeric: tabular-nums;
+
+        strong { font-size: size(17); }
+    }
+
+    &__arrow {
+        margin-inline: 8px;
+        color: var(--tm-ink-3);
+    }
+
+    &__more {
+        align-self: flex-start;
+        padding: 4px 0;
+        border: 0;
+        background: none;
+        color: var(--tm-brand-secondary);
+        font: inherit;
+        font-size: size(14);
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover { color: var(--tm-brand-secondary-dark); }
+    }
+
+    &__next-day {
+        margin-left: 2px;
+        color: var(--tm-brand-secondary);
+        font-size: size(11);
+        font-weight: 700;
+    }
+
+    &__flight-line {
+        color: var(--tm-ink-2);
+        font-size: size(13);
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+    }
+
+    &__tag {
+        padding: 3px 10px;
+        border-radius: radius('pill');
+        background: var(--tm-surface-1);
+        color: var(--tm-ink-2);
+        font-size: size(12);
+        font-weight: 600;
+
+        &.is-good,
+        &.is-yes { background: var(--tm-status-success-soft); color: var(--tm-status-success-ink); }
+
+        &.is-few { background: var(--tm-brand-secondary-soft); color: var(--tm-brand-secondary-dark); }
+
+        &.is-no { background: var(--tm-status-danger-soft); color: var(--tm-status-danger-ink); }
+    }
+
+    &__extras {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li + li { border-top: 1px solid var(--tm-border-2); }
+    }
+
+    &__extra {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        cursor: pointer;
+
+        input { flex: none; width: 18px; height: 18px; accent-color: var(--tm-ink-1); }
+    }
+
+    &__extra-main {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__extra-title {
+        font-size: size(14);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    &__extra-meta {
+        color: var(--tm-ink-3);
+        font-size: size(12);
+    }
+
+    &__extra-price {
+        flex: none;
+        font-size: size(14);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__price-extras {
+        color: var(--tm-ink-2);
+        font-size: size(13);
+        font-weight: 600;
+    }
+
     &__dock { display: none; }
 
     @media #{$until-lg} {

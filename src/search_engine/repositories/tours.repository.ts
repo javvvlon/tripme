@@ -59,6 +59,44 @@ export interface IOfferCheck {
   checkedAt: string | null
 }
 
+export interface IOfferFlight {
+  date: string | null
+  route: string
+  airline: string
+  number: string
+  aircraft: string | null
+  departTime: string | null
+  departAirport: string | null
+  arriveTime: string | null
+  arriveAirport: string | null
+  nextDay: boolean
+  seats: 'yes' | 'few' | 'no' | 'request' | null
+  cabin: string | null
+  baggageKg: number | null
+  handLuggageKg: number | null
+}
+
+export interface IOfferIncluded {
+  kind: 'flight' | 'hotel' | 'insurance' | 'transfer' | 'service'
+  text: string
+  transfer?: 'group' | 'individual' | 'other'
+}
+
+export interface IOfferExtra {
+  id: string
+  group: string
+  title: string
+  date: string | null
+  uzs: number
+}
+
+export interface IOfferDetails {
+  included: IOfferIncluded[]
+  extras: IOfferExtra[]
+  flights: IOfferFlight[]
+  departureTime: string | null
+}
+
 interface IOfferCheckRaw {
   offer: ITourRaw | null
   variants: ITourRaw[]
@@ -168,6 +206,27 @@ export const useToursRepository = () => {
     return Tour.fromRaw(response.data)
   }
 
+  const offerParams = (query: IOfferQuery): Record<string, unknown> => Object.fromEntries(Object.entries({
+    id: query.id,
+    mode: query.mode && query.mode !== 'tours' ? query.mode : undefined,
+    from: query.from,
+    to: query.to,
+    adults: query.adults,
+    children: query.kidAges.length ? query.kidAges.join(',') : undefined,
+    hotels: query.hotel,
+  }).filter(([, value]) => value !== undefined && value !== ''))
+
+  const fetchOfferDetails = async (query: IOfferQuery): Promise<IOfferDetails> => {
+    const response = await http.call<IOfferDetails>('SearchEngine', 'offerDetails', offerParams(query))
+
+    return {
+      included: response.data?.included ?? [],
+      extras: response.data?.extras ?? [],
+      flights: response.data?.flights ?? [],
+      departureTime: response.data?.departureTime ?? null,
+    }
+  }
+
   const checkOffer = async (query: IOfferQuery): Promise<IOfferCheck> => {
     const params = Object.fromEntries(Object.entries({
       id: query.id,
@@ -192,5 +251,5 @@ export const useToursRepository = () => {
     }
   }
 
-  return { search, stream, soonestDeparture, fetchOne, checkOffer }
+  return { search, stream, soonestDeparture, fetchOne, checkOffer, fetchOfferDetails }
 }

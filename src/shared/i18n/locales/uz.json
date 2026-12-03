@@ -3454,6 +3454,28 @@
     "retry": "Qayta tekshirish",
     "view": "Turni koʻrish",
     "ctaShort": "Rasmiylashtirish",
-    "changedShort": "Narx yangilandi"
+    "changedShort": "Narx yangilandi",
+    "incFlightRoute": "Parvoz {route}",
+    "incInsurance": "Tibbiy sugʻurta",
+    "incTransferGroup": "Guruhli transfer",
+    "incTransferIndividual": "Individual transfer",
+    "incTransfer": "Transfer",
+    "noInsurance": "Tibbiy sugʻurta narxga kirmaydi, uni alohida rasmiylashtiramiz",
+    "extras": "Qoʻshish mumkin",
+    "extrasNote": "Belgilangan xizmatlarni menejer buyurtmaga qoʻshadi va narxini tasdiqlaydi",
+    "extrasTotal": "Qoʻshimcha xizmatlar: +{price}",
+    "nextDay": "+1",
+    "departAt": "Uchish {time} da",
+    "flightOptions": "Qaytish reysini menejer bron qilishda tasdiqlaydi",
+    "baggage": "Bagaj {kg} kg",
+    "handLuggage": "Qoʻl yuki {kg} kg",
+    "detailsLoading": "Reyslar va tur tarkibini aniqlayapmiz",
+    "seat": {
+      "yes": "Joy bor",
+      "few": "Joy kam",
+      "no": "Joy yoʻq",
+      "request": "Joylar soʻrov boʻyicha"
+    },
+    "extrasMore": "Hammasini koʻrsatish ({n})"
   }
 }

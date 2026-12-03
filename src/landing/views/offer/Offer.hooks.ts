@@ -1,4 +1,5 @@
 import { useToursRepository } from '~/search_engine/repositories/tours.repository'
+import type { IOfferDetails, IOfferExtra, IOfferFlight } from '~/search_engine/repositories/tours.repository'
 import type { Tour } from '~/search_engine/models/Tour'
 import { readCriteria } from '~/shared/composables/useSearchCriteria'
 import { useTourRequest } from '~/modules/leads/hooks/use-tour-request'
@@ -21,6 +22,8 @@ export interface IOfferOption {
 }
 
 const readText = (value: unknown): string => (typeof value === 'string' ? value : '')
+
+const EXTRAS_SHOWN = 5
 
 const PLACEHOLDER_PALETTES = [
   ['#cfe3ea', '#e9dcc4', '#9fc3cf'],
@@ -47,7 +50,7 @@ export const useOfferPage = () => {
   const localePath = useLocalePath()
   const tourPrice = useTourPrice()
   const { saved } = useToast()
-  const { checkOffer } = useToursRepository()
+  const { checkOffer, fetchOfferDetails } = useToursRepository()
 
   const offerId = String(route.params.offerId ?? '')
   const criteria = readCriteria(route.query)
@@ -200,14 +203,92 @@ export const useOfferPage = () => {
     }
   }
 
+  const details = ref<IOfferDetails | null>(null)
+  const detailsLoading = ref(false)
+
+  watch(() => data.value?.offer?.get('id'), async (id) => {
+    if (!id || details.value || detailsLoading.value) return
+
+    detailsLoading.value = true
+
+    try {
+      details.value = await fetchOfferDetails({
+        id: offerId,
+        mode: criteria.mode,
+        from: criteria.from,
+        to: criteria.to,
+        adults: criteria.adults,
+        kidAges: criteria.kidAges,
+        hotel,
+      })
+    }
+    catch {
+      details.value = null
+    }
+    finally {
+      detailsLoading.value = false
+    }
+  }, { immediate: true })
+
+  const legs = computed(() => {
+    const tour = current.value
+
+    if (!tour) return []
+
+    const flights: IOfferFlight[] = details.value?.flights ?? []
+    const checkIn = tour.get('checkIn')
+
+    return [
+      { key: 'there', label: `${t('offerPage.there')} · ${departure.value}`, route: `${cityName.value} → ${countryName.value}`, flights: flights.filter(flight => flight.date === checkIn), time: details.value?.departureTime ?? null },
+      { key: 'back', label: `${t('offerPage.return')} · ${returning.value}`, route: `${countryName.value} → ${cityName.value}`, flights: flights.filter(flight => flight.date !== checkIn), time: null },
+    ]
+  })
+  const hasFlights = computed(() => (details.value?.flights.length ?? 0) > 0)
+
+  const includedItems = computed<string[] | null>(() => {
+    const list = details.value?.included ?? []
+
+    if (!list.length) return null
+
+    return list.map((item) => {
+      if (item.kind === 'flight') return t('offerPage.incFlightRoute', { route: item.text })
+      if (item.kind === 'insurance') return t('offerPage.incInsurance')
+      if (item.kind === 'transfer') {
+        if (item.transfer === 'group') return t('offerPage.incTransferGroup')
+
+        return item.transfer === 'individual' ? t('offerPage.incTransferIndividual') : t('offerPage.incTransfer')
+      }
+
+      return item.text
+    })
+  })
+  const noInsurance = computed(() =>
+    isPackage.value && Boolean(details.value?.included.length) && !details.value!.included.some(item => item.kind === 'insurance'))
+
+  const extras = computed<IOfferExtra[]>(() => details.value?.extras ?? [])
+  const picked = ref<string[]>([])
+  const allExtras = ref(false)
+  const shownExtras = computed(() => (allExtras.value ? extras.value : extras.value.slice(0, EXTRAS_SHOWN)))
+  const toggleExtra = (id: string) => {
+    picked.value = picked.value.includes(id) ? picked.value.filter(item => item !== id) : [...picked.value, id]
+  }
+  const pickedExtras = computed(() => extras.value.filter(extra => picked.value.includes(extra.id)))
+  const extrasTotal = computed(() => pickedExtras.value.reduce((sum, extra) => sum + extra.uzs, 0))
+  const extrasPrice = computed(() => (extrasTotal.value ? t('offerPage.extrasTotal', { price: tourPrice.sum(extrasTotal.value) }) : ''))
+  const extraDate = (extra: IOfferExtra): string => (extra.date ? formatDayRange(extra.date, '', locale.value) : '')
+  const extraPrice = (extra: IOfferExtra): string => t('offerPage.more', { price: tourPrice.sum(extra.uzs) })
+
   const trip = computed<ILeadTrip | null>(() => {
     if (!current.value) return null
 
     const base = tripFromTour(current.value, { from: criteria.from, to: criteria.to, toLabel: countryName.value, kidAges: criteria.kidAges })
+    const withExtras = pickedExtras.value.length
+      ? { ...base, extras: pickedExtras.value.map(extra => ({ title: extra.title, date: extra.date, price_uzs: extra.uzs })) }
+      : base
 
-    return campaign ? { ...base, campaign } : base
+    return campaign ? { ...withExtras, campaign } : withExtras
   })
-  const summary = computed(() => [current.value?.displayName(), dates.value, price.value].filter(Boolean).join(' · '))
+  const summary = computed(() => [current.value?.displayName(), dates.value, price.value, extrasPrice.value].filter(Boolean).join(' · '))
   const { asking, sending, sent, request, done } = useTourRequest(() => trip.value as ILeadTrip)
 
   useSeoMeta({
@@ -225,5 +306,7 @@ export const useOfferPage = () => {
     tones, cityName, countryName, guests, nights, dates, departure, returning,
     price, oldPrice, perPerson, checkedTime, searchLink, back, share,
     trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
+    detailsLoading, legs, hasFlights, includedItems, noInsurance,
+    extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,
   }
 }
