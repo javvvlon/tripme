@@ -2377,7 +2377,9 @@
           "both": "Send and download",
           "send": "Send to channel",
           "download": "Download"
-        }
+        },
+        "selection": "Selection",
+        "settingsTitle": "Output settings"
       }
     },
     "ai": {

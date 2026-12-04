@@ -2377,7 +2377,9 @@
           "both": "Yuborish va yuklab olish",
           "send": "Kanalga yuborish",
           "download": "Yuklab olish"
-        }
+        },
+        "selection": "Tanlov",
+        "settingsTitle": "Materiallar sozlamalari"
       }
     },
     "ai": {

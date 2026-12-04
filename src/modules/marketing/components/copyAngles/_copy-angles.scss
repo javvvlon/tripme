@@ -18,7 +18,8 @@
         padding: 7px 13px;
         border: 0;
         border-radius: radius('pill');
-        background: var(--tm-surface-2);
+        background: var(--tm-surface-1);
+        box-shadow: inset 0 0 0 1px var(--tm-border-1);
         color: var(--tm-ink-1);
         font: inherit;
         font-size: size(13);
@@ -26,7 +27,7 @@
         cursor: pointer;
         transition: background .2s ease, color .2s ease, opacity .2s ease;
 
-        &:hover:not(.is-on, :disabled) { background: color-mix(in srgb, var(--tm-ink-1) 10%, var(--tm-surface-2)); }
+        &:hover:not(.is-on, :disabled) { box-shadow: inset 0 0 0 1px var(--tm-ink-4); }
 
         &.is-on {
             background: var(--tm-ink-1);

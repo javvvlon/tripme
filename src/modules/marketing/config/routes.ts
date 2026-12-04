@@ -24,6 +24,6 @@ export const routes: IModuleRoute[] = [
     file: 'modules/marketing/views/selection/Selection.vue',
     layout: 'cms',
     ssr: false,
-    meta: { middleware: 'auth' },
+    meta: { middleware: 'auth', wide: true },
   },
 ]

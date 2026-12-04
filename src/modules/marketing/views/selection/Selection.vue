@@ -1,16 +1,13 @@
 <template>
     <div class="tm-ad-studio">
-        <NuxtLink :to="backTo" class="tm-ad-studio__back">
-            <Icon name="chevron-left" :size="16" />{{ t('cms.marketing.back') }}
-        </NuxtLink>
-
         <EditorSkeleton v-if="status === 'pending' && !selection" variant="form" />
-
         <p v-else-if="!selection" class="tm-ad-studio__empty">{{ t('cms.marketing.missing') }}</p>
-
         <template v-else>
-            <header class="tm-ad-studio__head">
+            <header class="tm-ad-studio__top">
                 <div class="tm-ad-studio__heading">
+                    <NuxtLink :to="backTo" class="tm-ad-studio__back" :aria-label="t('cms.marketing.back')">
+                        <Icon name="chevron-left" :size="18" />
+                    </NuxtLink>
                     <input
                         v-model="title"
                         class="tm-ad-studio__title"
@@ -19,12 +16,31 @@
                         @blur="saveTitle"
                         @keydown.enter="($event.target as HTMLInputElement).blur()"
                     >
-                    <p class="tm-ad-studio__sub">
+                    <span class="tm-ad-studio__state">
                         <span class="tm-ad-studio__code">{{ selection.code }}</span>
-                        <span v-if="selection.author">{{ selection.author }}</span>
                         <span :class="{ 'tm-ad-studio__leads': selection.leads }">{{ t('cms.marketing.leads', { n: selection.leads }) }}</span>
-                        <span v-if="selection.published.length">{{ t('cms.marketing.postedTimes', { n: selection.published.length }) }}</span>
-                    </p>
+                    </span>
+                </div>
+
+                <div class="tm-ad-studio__view">
+                    <label v-if="channel === 'instagram'" class="tm-ad-studio__switch">
+                        <input v-model="zones" type="checkbox">
+                        <span class="tm-ad-studio__switch-track" aria-hidden="true" />
+                        {{ t('cms.marketing.studio.stage.zones') }}
+                    </label>
+                    <div v-else-if="channel === 'video'" class="tm-ad-studio__formats is-sliding" role="group" :aria-label="t('cms.marketing.preview')" :style="segment(formatIndex, formatItems.length)">
+                        <button
+                            v-for="item in formatItems" :key="item.value"
+                            type="button"
+                            class="tm-ad-studio__format"
+                            :class="[`is-${item.value}`, { 'is-on': format === item.value }]"
+                            :aria-pressed="format === item.value"
+                            @click="format = item.value"
+                        >
+                            <span class="tm-ad-studio__format-shape" aria-hidden="true" />
+                            {{ RATIOS[item.value] }}
+                        </button>
+                    </div>
                 </div>
 
                 <div class="tm-ad-studio__head-actions">
@@ -34,45 +50,58 @@
                 </div>
             </header>
 
-            <section v-if="selection.archived_at" class="tm-cms-archived" role="status">
+            <section v-if="selection.archived_at" class="tm-cms-archived tm-ad-studio__archived" role="status">
                 <Icon name="folder" :size="18" />
                 <span>{{ t('cms.marketing.archivedSince', { date: day(selection.archived_at) }) }}</span>
                 <Button type="button" size="sm" variant="secondary" icon="undo" :loading="busy === 'archive'" @click="restore">{{ t('cms.marketing.restore') }}</Button>
             </section>
 
             <div class="tm-ad-studio__body">
-                <StudioRail v-model="channel" :items="channelItems" :title="t('cms.marketing.studio.rail')" :note="t('cms.marketing.studio.railNote')" class="tm-ad-studio__rail" />
+                <aside class="tm-ad-studio__left">
+                    <StudioRail v-model="channel" :items="channelItems" :title="t('cms.marketing.studio.rail')" />
 
-                <section class="tm-ad-studio__stage" :aria-label="current.label">
-                    <header class="tm-ad-studio__stage-head">
+                    <section class="tm-ad-studio__group">
+                        <h2 class="tm-ad-studio__heading-label">{{ t('cms.marketing.studio.selection') }}</h2>
+                        <dl class="tm-ad-studio__facts">
+                            <div><dt>{{ t('cms.marketing.columns.leads') }}</dt><dd>{{ selection.leads }}</dd></div>
+                            <div><dt>{{ t('cms.marketing.columns.tours') }}</dt><dd>{{ selection.tours.filter(tour => tour.check_state !== 'gone').length }} / {{ selection.tours.length }}</dd></div>
+                            <div v-if="selection.checked_at"><dt>{{ t('cms.marketing.pricesChecked') }}</dt><dd>{{ moment(selection.checked_at) }}</dd></div>
+                        </dl>
+                        <Button v-if="selection.tours.some(tour => tour.source !== 'own')" size="sm" variant="tinted" icon="undo" block :loading="busy === 'recheck'" :disabled="Boolean(busy)" @click="recheck">
+                            {{ busy === 'recheck' ? t('cms.marketing.rechecking') : t('cms.marketing.recheck') }}
+                        </Button>
+                        <button type="button" class="tm-ad-studio__link" @click="copy(link)">
+                            <span>{{ link.replace(/^https?:\/\//, '') }}</span>
+                            <Icon name="copy" :size="15" />
+                        </button>
+                    </section>
+                </aside>
+
+                <section class="tm-ad-studio__canvas" :aria-label="current.label">
+                    <header class="tm-ad-studio__canvas-bar">
                         <span class="tm-ad-studio__stage-title">
                             <h2>{{ current.label }}</h2>
                             <span>{{ stageSub }}</span>
                         </span>
                         <span class="tm-ad-studio__stage-actions">
                             <template v-if="channel === 'instagram'">
-                                <label class="tm-ad-studio__switch">
-                                    <input v-model="zones" type="checkbox">
-                                    <span class="tm-ad-studio__switch-track" aria-hidden="true" />
-                                    {{ t('cms.marketing.studio.stage.zones') }}
-                                </label>
                                 <Button size="sm" variant="tinted" icon="layers" :loading="busy === 'download'" :disabled="Boolean(busy)" @click="downloadAll">{{ t('cms.marketing.studio.stage.downloadThree') }}</Button>
                             </template>
                             <template v-else-if="channel === 'telegram'">
                                 <Button size="sm" variant="tinted" icon="copy" :disabled="!post" @click="copy(post)">{{ t('cms.marketing.copyPost') }}</Button>
                                 <Tooltip v-slot="{ tipId }" :text="t('cms.marketing.botOff')" :disabled="settings?.telegram.connected">
-                                    <Button size="sm" icon="telegram" :loading="busy === 'publish'" :disabled="!settings?.telegram.connected || Boolean(busy)" :aria-describedby="tipId" @click="publish">{{ t('cms.marketing.studio.stage.send') }}</Button>
+                                    <Button size="sm" variant="tinted" icon="telegram" :loading="busy === 'publish'" :disabled="!settings?.telegram.connected || Boolean(busy)" :aria-describedby="tipId" @click="publish">{{ t('cms.marketing.studio.stage.send') }}</Button>
                                 </Tooltip>
                             </template>
                             <template v-else-if="channel === 'video'">
                                 <Button size="sm" variant="tinted" icon="film" :loading="busy === 'video'" :disabled="!videoReady || Boolean(busy)" @click="renderThen(downloadVideo)">{{ t('cms.marketing.video.download') }}</Button>
                                 <Tooltip v-slot="{ tipId }" :text="t('cms.marketing.botOff')" :disabled="settings?.telegram.connected">
-                                    <Button size="sm" icon="telegram" :loading="busy === 'publish'" :disabled="!videoReady || !settings?.telegram.connected || Boolean(busy)" :aria-describedby="tipId" @click="renderThen(publishVideo)">{{ t('cms.marketing.video.publish') }}</Button>
+                                    <Button size="sm" variant="tinted" icon="telegram" :loading="busy === 'publish'" :disabled="!videoReady || !settings?.telegram.connected || Boolean(busy)" :aria-describedby="tipId" @click="renderThen(publishVideo)">{{ t('cms.marketing.video.publish') }}</Button>
                                 </Tooltip>
                             </template>
                             <template v-else>
                                 <Button size="sm" variant="tinted" icon="copy" @click="copy(link)">{{ t('cms.marketing.copy') }}</Button>
-                                <Button size="sm" :href="link" target="_blank" rel="noopener" icon="arrow-up-right">{{ t('cms.marketing.open') }}</Button>
+                                <Button size="sm" variant="tinted" :href="link" target="_blank" rel="noopener" icon="arrow-up-right">{{ t('cms.marketing.open') }}</Button>
                             </template>
                         </span>
                     </header>
@@ -103,19 +132,6 @@
                         />
 
                         <div v-else-if="channel === 'video'" class="tm-ad-studio__video">
-                            <div class="tm-ad-studio__formats is-sliding" role="group" :aria-label="t('cms.marketing.preview')" :style="segment(formatIndex, formatItems.length)">
-                                <button
-                                    v-for="item in formatItems" :key="item.value"
-                                    type="button"
-                                    class="tm-ad-studio__format"
-                                    :class="[`is-${item.value}`, { 'is-on': format === item.value }]"
-                                    :aria-pressed="format === item.value"
-                                    @click="format = item.value"
-                                >
-                                    <span class="tm-ad-studio__format-shape" aria-hidden="true" />
-                                    {{ item.label }}
-                                </button>
-                            </div>
                             <div class="tm-ad-studio__frame" :class="`is-${format}`">
                                 <VideoStage ref="stage" :spec="motionSpec" :mood="design.mood" />
                                 <Transition name="tm-ad-render">
@@ -154,11 +170,6 @@
                     <p v-if="channel === 'video' && !videoReady" class="tm-ad-studio__status"><Icon name="film" :size="15" />{{ t('cms.marketing.video.unsupported') }}</p>
                     <p v-else-if="(channel === 'telegram' || channel === 'video') && !settings?.telegram.connected" class="tm-ad-studio__status"><Icon name="telegram" :size="15" />{{ t('cms.marketing.botOff') }}</p>
 
-                    <dl v-if="channel === 'page'" class="tm-ad-studio__facts">
-                        <div><dt>{{ t('cms.marketing.columns.leads') }}</dt><dd>{{ selection.leads }}</dd></div>
-                        <div><dt>{{ t('cms.marketing.columns.tours') }}</dt><dd>{{ selection.tours.filter(tour => tour.check_state !== 'gone').length }} / {{ selection.tours.length }}</dd></div>
-                        <div v-if="selection.checked_at"><dt>{{ t('cms.marketing.pricesChecked') }}</dt><dd>{{ moment(selection.checked_at) }}</dd></div>
-                    </dl>
 
                     <ul v-if="channel === 'telegram' && selection.published.length" class="tm-ad-studio__history">
                         <li v-for="item in selection.published" :key="`${item.channel}-${item.message_id}`">
@@ -168,7 +179,14 @@
                     </ul>
                 </section>
 
-                <aside class="tm-ad-studio__inspector" :aria-label="t('cms.marketing.studio.settings')">
+                <aside class="tm-ad-studio__right" :aria-label="t('cms.marketing.studio.settings')">
+                    <header class="tm-ad-studio__inspector-head">
+                        <span class="tm-ad-studio__inspector-icon" aria-hidden="true"><Icon name="settings" :size="18" /></span>
+                        <span>
+                            <strong>{{ t('cms.marketing.studio.settingsTitle') }}</strong>
+                            <span>{{ t('cms.marketing.studio.railNote') }}</span>
+                        </span>
+                    </header>
                     <section v-if="channel === 'telegram'" class="tm-ad-studio__step is-channel">
                         <header class="tm-ad-studio__step-head"><h3>{{ t('cms.marketing.studio.steps.onlyTelegram') }}</h3></header>
                         <div class="tm-ad-studio__fields">
@@ -412,12 +430,6 @@
                             <pre>{{ selection.intake.text }}</pre>
                         </details>
 
-                        <div v-if="selection.tours.some(tour => tour.source !== 'own')" class="tm-ad-studio__label-row">
-                            <span class="tm-ad-studio__hint">{{ selection.checked_at ? t('cms.marketing.checkedAt', { date: moment(selection.checked_at) }) : '' }}</span>
-                            <Button size="sm" variant="tinted" icon="undo" :loading="busy === 'recheck'" :disabled="Boolean(busy)" @click="recheck">
-                                {{ busy === 'recheck' ? t('cms.marketing.rechecking') : t('cms.marketing.recheck') }}
-                            </Button>
-                        </div>
 
                         <ol class="tm-ad-studio__tours">
                             <li v-for="(tour, index) in selection.tours" :key="tour.offer_id" class="tm-ad-studio__tour" :class="[tour.check_state ? `is-${tour.check_state}` : undefined, { 'is-hidden': index >= design.rows }]">

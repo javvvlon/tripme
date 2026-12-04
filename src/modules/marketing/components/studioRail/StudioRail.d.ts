@@ -6,7 +6,7 @@ import type { IStudioChannelItem, StudioChannel } from '../../contracts/marketin
 export interface IStudioRailProps {
   items: IStudioChannelItem[]
   title: string
-  note: string
+  note?: string
 }
 
 export interface IStudioRailEmits {
