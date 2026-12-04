@@ -2213,7 +2213,8 @@
         "mine": "Mening uslublarim",
         "keep": "Mening uslublarimga saqlash",
         "saved": "Shablon saqlandi",
-        "ready": "Shablonlar tayyor"
+        "ready": "Shablonlar tayyor",
+        "drop": "Mening uslublarimdan olib tashlash"
       },
       "video": {
         "play": "Ko‘rish",
@@ -2315,7 +2316,69 @@
         "invalid": "Nom yoki yulduzlar, sana, tunlar va narx kerak",
         "includes": "Narxga nima kiradi"
       },
-      "applying": "Versiya qo‘llanmoqda…"
+      "applying": "Versiya qo‘llanmoqda…",
+      "studio": {
+        "rail": "Materiallar",
+        "railNote": "Matn, bezak va surat umumiy: o‘ngdagi o‘zgarish barcha materiallarga tushadi.",
+        "settings": "Materiallar sozlamasi",
+        "channels": {
+          "instagram": "Instagram",
+          "telegram": "Telegram",
+          "video": "Video",
+          "page": "Sahifa"
+        },
+        "subs": {
+          "instagram": "Stories, post, kvadrat",
+          "telegram": "Kanal ulanmagan",
+          "video": "Reels va Stories"
+        },
+        "status": {
+          "published": "{date} e’lon qilingan",
+          "draft": "E’lon qilinmagan",
+          "leads": "0 ta ariza | {n} ta ariza | {n} ta ariza | {n} ta ariza"
+        },
+        "stage": {
+          "instagram": "Bitta maketdan uchta format",
+          "page": "Banner va post tugmalari shu yerga olib keladi",
+          "zones": "Instagram zonalari",
+          "downloadThree": "Uchalasini yuklab olish",
+          "send": "Kanalga yuborish"
+        },
+        "where": {
+          "story": "Stories va Reels",
+          "post": "Lenta",
+          "square": "Telegram va Facebook"
+        },
+        "steps": {
+          "angle": "Taqdimot",
+          "look": "Bezak",
+          "photo": "Surat",
+          "hotels": "Mehmonxonalar",
+          "all": "Hammasi",
+          "mine": "Meniki · {n}",
+          "moreLooks": "AI yana",
+          "newPhoto": "Yangi surat",
+          "onlyTelegram": "Faqat Telegram uchun",
+          "onlyVideo": "Faqat video uchun"
+        },
+        "publish": {
+          "title": "«{title}»ni e’lon qilish",
+          "lead": "Qayerga yuborishni tanlang. Hammasi bir qadamda ketadi.",
+          "working": "E’lon qilinmoqda…",
+          "telegram": "Telegram-kanal {channel}",
+          "telegramPlain": "Telegram-kanal",
+          "what": "Kanalga nima yuboriladi",
+          "photo": "Rasmli post",
+          "video": "Video",
+          "files": "Instagram uchun fayllarni yuklab olish",
+          "videoFile": "Video {format}",
+          "link": "Tanlov havolasi",
+          "history": "Avval e’lon qilingan: {list}",
+          "both": "Yuborish va yuklab olish",
+          "send": "Kanalga yuborish",
+          "download": "Yuklab olish"
+        }
+      }
     },
     "ai": {
       "title": "TripMe AI",

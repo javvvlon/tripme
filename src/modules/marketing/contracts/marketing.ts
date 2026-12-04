@@ -117,6 +117,22 @@ export const POST_STYLES = ['plain'] as const
 
 export type PostStyle = typeof POST_STYLES[number]
 
+export type StudioChannel = 'instagram' | 'telegram' | 'video' | 'page'
+
+export interface IStudioChannelItem {
+  value: StudioChannel
+  label: string
+  sub: string
+  status: string
+  live: boolean
+}
+
+export interface IPublishPlan {
+  telegram: 'photo' | 'video' | null
+  formats: AdFormat[]
+  video: boolean
+}
+
 export const AD_BUTTONS = ['both', 'managers', 'link', 'none'] as const
 
 export type AdButtons = typeof AD_BUTTONS[number]

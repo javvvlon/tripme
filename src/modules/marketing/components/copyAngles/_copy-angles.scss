@@ -1,0 +1,71 @@
+@use '../../../../shared/styles/utils' as *;
+
+.tm-copy-angles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &__glow { padding: 2px; border-radius: 14px; }
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__chip {
+        min-height: 34px;
+        padding: 7px 13px;
+        border: 0;
+        border-radius: radius('pill');
+        background: var(--tm-surface-2);
+        color: var(--tm-ink-1);
+        font: inherit;
+        font-size: size(13);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s ease, color .2s ease, opacity .2s ease;
+
+        &:hover:not(.is-on, :disabled) { background: color-mix(in srgb, var(--tm-ink-1) 10%, var(--tm-surface-2)); }
+
+        &.is-on {
+            background: var(--tm-ink-1);
+            color: var(--tm-surface-1);
+            font-weight: 700;
+            cursor: default;
+        }
+
+        &.is-applying {
+            background: var(--tm-ink-1);
+            color: var(--tm-surface-1);
+            animation: tm-copy-angles-pulse 1s ease-in-out infinite;
+        }
+
+        &:disabled { opacity: .45; cursor: default; }
+
+        &.is-ghost {
+            width: 92px;
+            cursor: default;
+            animation: tm-copy-angles-pulse 1.6s ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+
+        @include focus-ring(var(--tm-ink-1));
+    }
+
+    &__intro {
+        margin: 0;
+        color: var(--tm-ink-3);
+        font-size: size(13);
+        line-height: 1.45;
+    }
+}
+
+@keyframes tm-copy-angles-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tm-copy-angles__chip { animation: none !important; }
+}

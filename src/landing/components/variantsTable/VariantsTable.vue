@@ -1,6 +1,6 @@
 <template>
-    <div class="tm-variants">
-        <table class="tm-variants__table">
+    <div class="tm-variants-table">
+        <table class="tm-variants-table__table">
             <thead>
                 <tr>
                     <th scope="col">{{ whenLabel }}</th>
@@ -8,7 +8,7 @@
                     <th scope="col">{{ t('results.variants.meal') }}</th>
                     <th v-if="agentView" scope="col">{{ t('results.operator') }}</th>
                     <th scope="col" class="is-price">{{ t('results.variants.price') }}</th>
-                    <th scope="col"><span class="tm-variants__hidden">{{ t('results.variants.choose') }}</span></th>
+                    <th scope="col"><span class="tm-variants-table__hidden">{{ t('results.variants.choose') }}</span></th>
                 </tr>
             </thead>
             <tbody>

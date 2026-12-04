@@ -1,7 +1,7 @@
 import { useMarketingRepository } from '~/modules/marketing/repositories'
-import { AD_FORMATS, AD_INCLUDES, AD_LANGUAGES, AD_MOODS, AD_SIZES, AD_STYLES, CONTEXT_BACKDROPS, DEFAULT_DESIGN, MAX_BUTTONS } from '~/modules/marketing/contracts/marketing'
+import { AD_FORMATS, AD_INCLUDES, AD_LANGUAGES, AD_MOODS, AD_SIZES, AD_STYLES, DEFAULT_DESIGN, MAX_BUTTONS } from '~/modules/marketing/contracts/marketing'
 import type {
-  AdBackdrop, AdButtons, AdFormat, AdInclude, AdLanguage, AdMood, AdStyle, IAdContact, IAdCopy, IAdDesign, IAdTemplate, IAdTour, IMarketingSettings, ISavedTemplate, ISelection,
+  AdButtons, AdFormat, AdInclude, AdLanguage, AdMood, AdStyle, IAdContact, IAdCopy, IAdDesign, IAdTemplate, IAdTour, IMarketingSettings, IPublishPlan, ISavedTemplate, ISelection, IStudioChannelItem, StudioChannel,
 } from '~/modules/marketing/contracts/marketing'
 import { adText, amountOf, telegramPost } from '~/modules/marketing/helpers/ad'
 import { download, fontsReady, loadImage, saveBlob, toBlob, toDataUrl } from '~/modules/marketing/helpers/banner/render'
@@ -22,8 +22,6 @@ const SITE = 'tripme.uz'
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
 const MAX_VIDEO_BYTES = 48 * 1024 * 1024
-
-export type StudioPanel = 'image' | 'post' | 'video' | 'page' | 'tours'
 
 type Busy = '' | 'recheck' | 'write' | 'paint' | 'background' | 'order' | 'archive' | 'publish' | 'download' | 'templates' | 'video'
 
@@ -69,7 +67,7 @@ export const useSelection = () => {
     triggerRef(settingsData)
   }
 
-  const panel = ref<StudioPanel>('image')
+  const channel = ref<StudioChannel>('instagram')
   const format = ref<AdFormat>('story')
   const language = ref<AdLanguage>(locale.value === 'uz' ? 'uz' : 'ru')
   const ready = ref(false)
@@ -202,8 +200,6 @@ export const useSelection = () => {
     void repository.patch(selection.value.id, { style }).catch(failed)
   }
 
-  const setBackdrop = (backdrop: AdBackdrop) => tune({ backdrop })
-
   function move(tour: IAdTour, step: -1 | 1) {
     if (!selection.value) return
 
@@ -314,7 +310,7 @@ export const useSelection = () => {
 
     return {
       ...selection.value,
-      design: { ...design },
+      design: { ...design, backdrop: design.backdrop === 'photo' && image.value ? 'photo' : 'night' },
       copy: {
         ...selection.value.copy,
         [language.value]: { ...draft[language.value], hashtags: tagsOf(hashtags[language.value]) },
@@ -349,7 +345,7 @@ export const useSelection = () => {
     }
   }
 
-  const spec = computed(() => specFor(format.value))
+  const specs = computed(() => Object.fromEntries(AD_FORMATS.map(target => [target, specFor(target)])) as Record<AdFormat, IBannerSpec | null>)
 
   const motionSpec = computed<IMotionSpec | null>(() => text.value && fonts.value
     ? {
@@ -361,8 +357,6 @@ export const useSelection = () => {
     : null)
 
   const place = computed(() => text.value?.place ?? '')
-
-  const sceneKind = computed(() => text.value?.scene ?? 'coast')
 
   const matches = ref<IMediaFile[]>([])
 
@@ -452,9 +446,9 @@ export const useSelection = () => {
 
   let previewTimer: ReturnType<typeof setTimeout> | null = null
 
-  watch([() => specFor('post'), panel], ([next, current]) => {
+  watch([() => specFor('post'), channel], ([next, current]) => {
     if (previewTimer) clearTimeout(previewTimer)
-    if (current !== 'post' || !next) return
+    if (current !== 'telegram' || !next) return
 
     previewTimer = setTimeout(() => { telegramImage.value = toDataUrl(next) }, 250)
   }, { immediate: true })
@@ -502,19 +496,19 @@ export const useSelection = () => {
     }
   }
 
-  async function publish() {
+  async function publish(): Promise<boolean> {
     const target = specFor('post')
 
-    if (!selection.value || !target) return
+    if (!selection.value || !target) return false
 
     const blob = await toBlob(target)
 
     if (!blob) {
       fail(t('cms.marketing.exportBlocked'))
-      return
+      return false
     }
 
-    await run('publish', () => repository.publish(selection.value!.id, {
+    return run('publish', () => repository.publish(selection.value!.id, {
       media: blob,
       kind: 'photo',
       caption: caption.value,
@@ -565,25 +559,40 @@ export const useSelection = () => {
     }
   }
 
-  async function downloadVideo() {
+  async function downloadVideo(): Promise<boolean> {
     const file = await renderClip()
 
     if (file) saveBlob(file.blob, `tripme-${selection.value?.code ?? 'ad'}-${format.value}-${language.value}.mp4`)
+
+    return Boolean(file)
   }
 
-  async function publishVideo() {
-    if (!selection.value) return
+  async function publishAll(plan: IPublishPlan): Promise<boolean> {
+    if (plan.telegram === 'photo' && !await publish()) return false
+    if (plan.telegram === 'video' && !await publishVideo()) return false
+
+    for (const target of plan.formats) {
+      if (!await downloadOne(target)) return false
+
+      await new Promise(resolve => setTimeout(resolve, 350))
+    }
+
+    return plan.video ? downloadVideo() : true
+  }
+
+  async function publishVideo(): Promise<boolean> {
+    if (!selection.value) return false
 
     const file = await renderClip()
 
-    if (!file) return
+    if (!file) return false
 
     if (file.blob.size > MAX_VIDEO_BYTES) {
       fail(t('cms.marketing.video.tooLarge'))
-      return
+      return false
     }
 
-    await run('publish', () => repository.publish(selection.value!.id, {
+    return run('publish', () => repository.publish(selection.value!.id, {
       media: file.blob,
       kind: 'video',
       caption: caption.value,
@@ -691,7 +700,7 @@ export const useSelection = () => {
     return t('cms.marketing.video.facts', { seconds: DURATION, size: `${width}×${height}` })
   })
 
-  watch(panel, async (next) => {
+  watch([channel, format], async ([next]) => {
     if (next !== 'video' || !import.meta.client) return
 
     const { canRenderVideo } = await import('~/modules/marketing/helpers/video/export')
@@ -719,12 +728,26 @@ export const useSelection = () => {
   const priceOf = (tour: IAdTour, amount = tour.price_amount) =>
     amountOf(design.price === 'person' ? amount / Math.max(1, tour.adults + tour.children) : amount, tour.price_currency, language.value, translate)
 
-  const panelItems = computed(() => [
-    { value: 'image', label: t('cms.marketing.panels.image') },
-    { value: 'post', label: t('cms.marketing.panels.post') },
-    { value: 'video', label: t('cms.marketing.panels.video') },
-    { value: 'page', label: t('cms.marketing.panels.page') },
-    { value: 'tours', label: t('cms.marketing.panels.tours'), count: selection.value?.tours.length },
+  const shortDay = (value: string) => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short' }).format(new Date(value))
+
+  const stamp = (video: boolean) => {
+    const items = (selection.value?.published ?? []).filter(item => (item.kind === 'video') === video)
+    const last = items.reduce((latest, item) => (item.at > latest ? item.at : latest), '')
+
+    return { live: Boolean(last), status: last ? t('cms.marketing.studio.status.published', { date: shortDay(last) }) : t('cms.marketing.studio.status.draft') }
+  }
+
+  const channelItems = computed<IStudioChannelItem[]>(() => [
+    { value: 'instagram', label: t('cms.marketing.studio.channels.instagram'), sub: t('cms.marketing.studio.subs.instagram'), status: '', live: false },
+    { value: 'telegram', label: t('cms.marketing.studio.channels.telegram'), sub: settings.value?.telegram.channel || t('cms.marketing.studio.subs.telegram'), ...stamp(false) },
+    { value: 'video', label: t('cms.marketing.studio.channels.video'), sub: t('cms.marketing.studio.subs.video'), ...stamp(true) },
+    {
+      value: 'page',
+      label: t('cms.marketing.studio.channels.page'),
+      sub: link.value.replace(/^https?:\/\//, ''),
+      status: t('cms.marketing.studio.status.leads', selection.value?.leads ?? 0),
+      live: (selection.value?.leads ?? 0) > 0,
+    },
   ])
 
   const formatItems = computed(() => AD_FORMATS.map(value => ({ value, label: t(`cms.marketing.formats.${value}`) })))
@@ -779,13 +802,13 @@ export const useSelection = () => {
   })
 
   return {
-    selection, settings, status, panel, format, language, busy, generation, imageBlocked, title, design, draft, hashtags,
-    spec, motionSpec, thumbs, drafts, savedStyles, templateGeneration, templateSteps, post, buttons, contacts, link, telegramImage, variants, settingsOpen, settingsTab,
-    videoProgress, videoReady, videoFacts, moodItems, setMood, downloadVideo, publishVideo,
+    selection, settings, status, channel, format, language, busy, generation, imageBlocked, title, design, draft, hashtags,
+    specs, motionSpec, thumbs, drafts, savedStyles, templateGeneration, templateSteps, post, buttons, contacts, link, telegramImage, variants, settingsOpen, settingsTab,
+    videoProgress, videoReady, videoFacts, moodItems, setMood, downloadVideo, publishVideo, publishAll,
     editing, lineForm, lineError, editable, editLine, addLine, saveLine, toggleInclude, includeKeys: AD_INCLUDES,
-    panelItems, formatItems, languageItems, buttonItems, hotelOptions, moreItems, writeSteps, paintSteps, backTo,
-    contextBackdrops: CONTEXT_BACKDROPS, place, sceneKind, libraryPhotos, withManagers,
-    edited, tune, saveTitle, setStyle, setBackdrop, move, remove, recheck, write, pick, picking, paint, useBackground, pickBackground,
+    channelItems, formatItems, languageItems, buttonItems, hotelOptions, moreItems, writeSteps, paintSteps, backTo,
+    libraryPhotos, withManagers,
+    edited, tune, saveTitle, setStyle, move, remove, recheck, write, pick, picking, paint, useBackground, pickBackground,
     applyTemplate, designTemplates, keepTemplate, dropTemplate, isApplied, isSaved,
     restore, onMore, toggleContact, setButtons, downloadOne, downloadAll, publish, copy, openSettings, setSettings, hotelOf, priceOf,
   }

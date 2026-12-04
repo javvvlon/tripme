@@ -1,0 +1,92 @@
+@use '../../../../shared/styles/utils' as *;
+
+.tm-publish-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--tm-surface-2);
+
+        &.is-link {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tm-checkbox.is-off { opacity: .5; pointer-events: none; }
+    }
+
+    &__sub { padding-left: 30px; }
+
+    &__seg {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--tm-ink-1) 8%, transparent);
+
+        button {
+            padding: 6px 12px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--tm-ink-3);
+            font: inherit;
+            font-size: size(13);
+            font-weight: 600;
+            cursor: pointer;
+
+            &.is-on {
+                background: var(--tm-surface-1);
+                color: var(--tm-ink-1);
+                box-shadow: 0 1px 3px rgba(10, 10, 10, .12);
+            }
+
+            &:disabled { opacity: .5; cursor: not-allowed; }
+
+            @include focus-ring(var(--tm-ink-1));
+        }
+    }
+
+    &__label {
+        font-size: size(14);
+        font-weight: 700;
+    }
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    &__link {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    &__url {
+        overflow: hidden;
+        color: var(--tm-ink-2);
+        font-family: var(--tm-font-body-mono);
+        font-size: size(13);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__note,
+    &__history {
+        margin: 0;
+        color: var(--tm-ink-3);
+        font-size: size(13);
+    }
+
+    &__note { padding-left: 30px; }
+}

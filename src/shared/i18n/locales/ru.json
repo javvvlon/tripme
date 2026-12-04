@@ -2213,7 +2213,8 @@
         "mine": "Мои стили",
         "keep": "Сохранить в Мои стили",
         "saved": "Шаблон сохранён в Мои стили",
-        "ready": "Шаблоны готовы"
+        "ready": "Шаблоны готовы",
+        "drop": "Убрать из Моих стилей"
       },
       "video": {
         "play": "Смотреть",
@@ -2315,7 +2316,69 @@
         "invalid": "Нужны название или звёзды, дата, ночи и цена",
         "includes": "Что включено"
       },
-      "applying": "Применяю версию…"
+      "applying": "Применяю версию…",
+      "studio": {
+        "rail": "Материалы",
+        "railNote": "Текст, оформление и фото общие: правка справа меняет все материалы.",
+        "settings": "Настройка материалов",
+        "channels": {
+          "instagram": "Instagram",
+          "telegram": "Telegram",
+          "video": "Видео",
+          "page": "Страница"
+        },
+        "subs": {
+          "instagram": "Сторис, пост, квадрат",
+          "telegram": "Канал не подключён",
+          "video": "Reels и Stories"
+        },
+        "status": {
+          "published": "Опубликовано {date}",
+          "draft": "Не опубликовано",
+          "leads": "0 заявок | {n} заявка | {n} заявки | {n} заявок"
+        },
+        "stage": {
+          "instagram": "Три формата из одного макета",
+          "page": "Сюда ведут кнопки баннеров и поста",
+          "zones": "Зоны Instagram",
+          "downloadThree": "Скачать все три",
+          "send": "Отправить в канал"
+        },
+        "where": {
+          "story": "Stories и Reels",
+          "post": "Лента",
+          "square": "Telegram и Facebook"
+        },
+        "steps": {
+          "angle": "Подача",
+          "look": "Оформление",
+          "photo": "Фото",
+          "hotels": "Отели",
+          "all": "Все",
+          "mine": "Мои · {n}",
+          "moreLooks": "Ещё от ИИ",
+          "newPhoto": "Новое фото",
+          "onlyTelegram": "Только для Telegram",
+          "onlyVideo": "Только для видео"
+        },
+        "publish": {
+          "title": "Опубликовать «{title}»",
+          "lead": "Выберите, куда отправить. Всё уйдёт в одном шаге.",
+          "working": "Публикуем…",
+          "telegram": "Telegram-канал {channel}",
+          "telegramPlain": "Telegram-канал",
+          "what": "Что отправить в канал",
+          "photo": "Пост с картинкой",
+          "video": "Видео",
+          "files": "Скачать файлы для Instagram",
+          "videoFile": "Видео {format}",
+          "link": "Ссылка на подборку",
+          "history": "Уже публиковали: {list}",
+          "both": "Отправить и скачать",
+          "send": "Отправить в канал",
+          "download": "Скачать"
+        }
+      }
     },
     "ai": {
       "title": "TripMe AI",

@@ -2213,7 +2213,8 @@
         "mine": "My styles",
         "keep": "Save to My styles",
         "saved": "Template saved to My styles",
-        "ready": "Templates are ready"
+        "ready": "Templates are ready",
+        "drop": "Remove from My styles"
       },
       "video": {
         "play": "Play",
@@ -2315,7 +2316,69 @@
         "invalid": "A name or stars, a date, nights and a price are needed",
         "includes": "What is included"
       },
-      "applying": "Applying this version…"
+      "applying": "Applying this version…",
+      "studio": {
+        "rail": "Outputs",
+        "railNote": "Text, look and photo are shared: an edit on the right changes every output.",
+        "settings": "Output settings",
+        "channels": {
+          "instagram": "Instagram",
+          "telegram": "Telegram",
+          "video": "Video",
+          "page": "Page"
+        },
+        "subs": {
+          "instagram": "Story, post, square",
+          "telegram": "Channel not connected",
+          "video": "Reels and Stories"
+        },
+        "status": {
+          "published": "Published {date}",
+          "draft": "Not published",
+          "leads": "0 requests | {n} request | {n} requests | {n} requests"
+        },
+        "stage": {
+          "instagram": "Three formats from one layout",
+          "page": "Banner and post buttons lead here",
+          "zones": "Instagram zones",
+          "downloadThree": "Download all three",
+          "send": "Send to channel"
+        },
+        "where": {
+          "story": "Stories and Reels",
+          "post": "Feed",
+          "square": "Telegram and Facebook"
+        },
+        "steps": {
+          "angle": "Angle",
+          "look": "Look",
+          "photo": "Photo",
+          "hotels": "Hotels",
+          "all": "All",
+          "mine": "Mine · {n}",
+          "moreLooks": "More from AI",
+          "newPhoto": "New photo",
+          "onlyTelegram": "Telegram only",
+          "onlyVideo": "Video only"
+        },
+        "publish": {
+          "title": "Publish “{title}”",
+          "lead": "Choose where it goes. Everything goes out in one step.",
+          "working": "Publishing…",
+          "telegram": "Telegram channel {channel}",
+          "telegramPlain": "Telegram channel",
+          "what": "What to send to the channel",
+          "photo": "Post with image",
+          "video": "Video",
+          "files": "Download files for Instagram",
+          "videoFile": "Video {format}",
+          "link": "Selection link",
+          "history": "Already published: {list}",
+          "both": "Send and download",
+          "send": "Send to channel",
+          "download": "Download"
+        }
+      }
     },
     "ai": {
       "title": "TripMe AI",

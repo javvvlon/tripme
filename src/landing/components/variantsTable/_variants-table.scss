@@ -1,6 +1,6 @@
 @use '../../../shared/styles/utils' as *;
 
-.tm-variants {
+.tm-variants-table {
     overflow-x: auto;
     border: 1px solid var(--tm-border-1);
     border-radius: radius('md');
@@ -64,7 +64,7 @@
 }
 
 @media #{$until-md} {
-    .tm-variants {
+    .tm-variants-table {
         overflow: visible;
         border: 0;
         background: none;
