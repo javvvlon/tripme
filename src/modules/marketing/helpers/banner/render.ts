@@ -29,6 +29,8 @@ export interface IBannerSpec {
 
 export interface ILayout {
   pad: number
+  top: number
+  bottom: number
   logo: number
   headline: number
   rows: number
@@ -40,9 +42,9 @@ export interface ILayout {
 }
 
 const LAYOUT: Record<AdFormat, ILayout> = {
-  story: { pad: 84, logo: 60, headline: 170, rows: 5, row: 112, sub: 38, tile: 104, ticket: 600, extra: 3 },
-  post: { pad: 72, logo: 50, headline: 136, rows: 4, row: 92, sub: 32, tile: 92, ticket: 440, extra: 2 },
-  square: { pad: 64, logo: 46, headline: 116, rows: 3, row: 84, sub: 30, tile: 80, ticket: 400, extra: 0 },
+  story: { pad: 84, top: 220, bottom: 340, logo: 60, headline: 170, rows: 5, row: 112, sub: 38, tile: 104, ticket: 600, extra: 3 },
+  post: { pad: 72, top: 72, bottom: 72, logo: 50, headline: 136, rows: 4, row: 92, sub: 32, tile: 92, ticket: 440, extra: 2 },
+  square: { pad: 64, top: 64, bottom: 64, logo: 46, headline: 116, rows: 3, row: 84, sub: 30, tile: 80, ticket: 400, extra: 0 },
 }
 
 export interface IFrame {
@@ -70,7 +72,7 @@ function hotPill(frame: IFrame): void {
   const pillWidth = ctx.measureText(label).width + height * 1.1
 
   track(ctx, 0)
-  pill(ctx, label, width - layout.pad - pillWidth, layout.pad + (layout.logo - height) / 2, height, {
+  pill(ctx, label, width - layout.pad - pillWidth, layout.top + (layout.logo - height) / 2, height, {
     fill: BRAND.mark, ink: BRAND.bg, size: height * 0.4,
   })
 }
@@ -94,7 +96,7 @@ function paint(frame: IFrame, stops: Array<[number, number]>, plain: Array<[numb
 function footer(frame: IFrame): number {
   const { ctx, height, layout, spec } = frame
   const size = Math.round(layout.sub * 0.68)
-  const y = height - layout.pad
+  const y = height - layout.bottom
 
   ctx.font = font(600, size, BODY)
   ctx.fillStyle = BRAND.mute
@@ -175,7 +177,7 @@ function classic(frame: IFrame): void {
   const { text } = spec
 
   paint(frame, [[0, 0.62], [0.2, 0.08], [0.36, 0.12], [0.58, 0.82], [1, 0.97]], [[0, 0], [0.5, 0.1], [1, 0.55]])
-  logo(ctx, layout.pad, layout.pad, layout.logo)
+  logo(ctx, layout.pad, layout.top, layout.logo)
   hotPill(frame)
 
   const headline = headlineOf(text)
@@ -183,7 +185,7 @@ function classic(frame: IFrame): void {
   const headHeight = head.size * 0.92 * head.lines.length + (head.lines.length - 1) * head.size * 0.08
   const kickerHeight = text.copy.kicker ? layout.sub * 1.5 + 26 : 0
   const fixed = layout.sub * 0.68 + 30 + layout.row * 0.84 + 40 + 36 + layout.sub + 22 + headHeight + 26 + kickerHeight
-  const room = height - layout.pad * 2 - layout.logo - 60 - fixed
+  const room = height - layout.top - layout.bottom - layout.logo - 60 - fixed
   const rows = Math.max(1, Math.min(layout.rows, text.design.rows, text.lines.length, Math.floor(room / layout.row)))
 
   let y = callToAction(frame, footer(frame))
@@ -269,7 +271,7 @@ function board(frame: IFrame): void {
   const { text, labels } = spec
 
   paint(frame, [[0, 0.78], [0.5, 0.86], [1, 0.95]], [[0, 0.35], [1, 0.75]])
-  logo(ctx, layout.pad, layout.pad, layout.logo)
+  logo(ctx, layout.pad, layout.top, layout.logo)
 
   if (text.hotBadge) hotPill(frame)
   else {
@@ -278,13 +280,13 @@ function board(frame: IFrame): void {
     ctx.fillStyle = BRAND.mark
     ctx.textAlign = 'right'
     ctx.textBaseline = 'middle'
-    ctx.fillText(labels.departures.toUpperCase(), width - layout.pad, layout.pad + layout.logo / 2)
+    ctx.fillText(labels.departures.toUpperCase(), width - layout.pad, layout.top + layout.logo / 2)
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
     track(ctx, 0)
   }
 
-  let y = tiles(frame, text.copy.headline, layout.pad + layout.logo + layout.tile * 0.7)
+  let y = tiles(frame, text.copy.headline, layout.top + layout.logo + layout.tile * 0.7)
 
   y += layout.sub * 0.9
 
@@ -350,7 +352,7 @@ function ticket(frame: IFrame): void {
   const { text } = spec
 
   paint(frame, [[0, 0.5], [0.16, 0.05], [0.4, 0.2], [0.62, 0.92], [1, 1]], [[0, 0], [0.55, 0.2], [1, 0.7]])
-  logo(ctx, layout.pad, layout.pad, layout.logo)
+  logo(ctx, layout.pad, layout.top, layout.logo)
   hotPill(frame)
 
   let bottom = callToAction(frame, footer(frame))

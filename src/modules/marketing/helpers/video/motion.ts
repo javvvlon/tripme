@@ -23,6 +23,9 @@ export interface IMotionSpec {
 
 interface IMotionLayout {
   pad: number
+  top: number
+  bottom: number
+  aside: number
   logo: number
   headline: number
   row: number
@@ -31,9 +34,9 @@ interface IMotionLayout {
 }
 
 const LAYOUT: Record<AdFormat, IMotionLayout> = {
-  story: { pad: 84, logo: 64, headline: 176, row: 108, sub: 38, rows: 5 },
-  post: { pad: 72, logo: 54, headline: 140, row: 92, sub: 32, rows: 4 },
-  square: { pad: 64, logo: 48, headline: 120, row: 80, sub: 30, rows: 3 },
+  story: { pad: 84, top: 220, bottom: 340, aside: 96, logo: 64, headline: 176, row: 108, sub: 38, rows: 5 },
+  post: { pad: 72, top: 72, bottom: 72, aside: 0, logo: 54, headline: 140, row: 92, sub: 32, rows: 4 },
+  square: { pad: 64, top: 64, bottom: 64, aside: 0, logo: 48, headline: 120, row: 80, sub: 30, rows: 3 },
 }
 
 const clamp01 = (x: number): number => Math.max(0, Math.min(1, x))
@@ -139,7 +142,7 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
   const logoIn = outCubic(span(t, BEATS.open, 0.6))
   const logoWidth = layout.logo * 3.38
 
-  withAlpha(ctx, logoIn, () => logo(ctx, center ? (width - logoWidth) / 2 : pad, pad - (1 - logoIn) * 24, layout.logo))
+  withAlpha(ctx, logoIn, () => logo(ctx, center ? (width - logoWidth) / 2 : pad, layout.top - (1 - logoIn) * 24, layout.logo))
 
   if (text.hotBadge) {
     const pop = outBack(span(t, 0.7, 0.5))
@@ -155,13 +158,13 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
 
     if (pop > 0) {
       const cx = width - pad - w / 2
-      const cy = pad + layout.logo / 2
+      const cy = layout.top + layout.logo / 2
 
       ctx.save()
       ctx.translate(cx, cy)
       ctx.scale(pop, pop)
       ctx.translate(-cx, -cy)
-      pill(ctx, label, width - pad - w, pad + (layout.logo - pillHeight) / 2, pillHeight, { fill: BRAND.mark, ink: BRAND.bg, size: pillHeight * 0.4 })
+      pill(ctx, label, width - pad - w, layout.top + (layout.logo - pillHeight) / 2, pillHeight, { fill: BRAND.mark, ink: BRAND.bg, size: pillHeight * 0.4 })
       ctx.restore()
     }
   }
@@ -202,12 +205,18 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
   const inner = width - pad * 2
   const headline = template.case === 'title' ? text.copy.headline : text.copy.headline.toLocaleUpperCase(text.language)
   const head = fitLines(ctx, headline, inner, layout.headline, layout.headline * 0.4, 900)
-  const rows = text.lines.slice(0, Math.max(1, Math.min(layout.rows, text.design.rows)))
   const rowGap = layout.row * (template.list === 'cards' ? 1.08 : 1)
+  const reserve = layout.row * 0.84 + layout.sub * 2.4
+  const stack = head.size * 0.95 * head.lines.length + layout.sub * (text.copy.kicker && template.kicker !== 'none' ? 5 : 2.8)
+  const ceiling = layout.top + layout.logo + layout.sub
+  let count = Math.max(1, Math.min(layout.rows, text.design.rows))
+
+  while (count > 1 && height - layout.bottom - reserve - count * rowGap - stack < ceiling) count--
+
+  const rows = text.lines.slice(0, count)
   const listHeight = rows.length * rowGap
   const sub = [text.departureHero || text.dates, text.nights, text.design.meal ? text.meal : ''].filter(Boolean).join(' · ')
-  const reserve = layout.row * 0.84 + layout.sub * 2.4
-  const listTop = height - pad - reserve - listHeight
+  const listTop = height - layout.bottom - reserve - listHeight
   const subTop = listTop - layout.sub * 2.2
   const headBottom = subTop - layout.sub * 0.6
   const headTop = headBottom - head.size * 0.95 * head.lines.length
@@ -289,7 +298,7 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
       withAlpha(ctx, enter, () => {
         ctx.save()
         ctx.translate((1 - enter) * 70, 0)
-        priceRow(ctx, text, line, listTop + index * rowGap, layout.row, pad, width - pad, Math.round(counted), template.list === 'cards')
+        priceRow(ctx, text, line, listTop + index * rowGap, layout.row, pad, width - pad - layout.aside, Math.round(counted), template.list === 'cards')
         ctx.restore()
       })
     })
@@ -301,7 +310,7 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
 
       if (sweep > 0) {
         ctx.fillStyle = BRAND.mark
-        ctx.fillRect(pad, listTop + layout.row - 3, (width - pad * 2) * sweep, 3)
+        ctx.fillRect(pad, listTop + layout.row - 3, (width - pad * 2 - layout.aside) * sweep, 3)
       }
     }
 
@@ -413,7 +422,7 @@ export function motionFrame(ctx: Ctx, spec: IMotionSpec, t: number): void {
         ctx.fillText(text.site, x, (button ? ctaTop + ctaHeight + layout.sub * 1.7 : ctaTop + layout.sub))
         ctx.font = font(600, layout.sub * 0.62, BODY)
         ctx.fillStyle = BRAND.mute
-        ctx.fillText(clip(ctx, [text.pricesAt, text.design.party ? text.party : ''].filter(Boolean).join(' · '), inner), x, height - pad)
+        ctx.fillText(clip(ctx, [text.pricesAt, text.design.party ? text.party : ''].filter(Boolean).join(' · '), inner), x, height - layout.bottom)
         ctx.textAlign = 'left'
       })
     }

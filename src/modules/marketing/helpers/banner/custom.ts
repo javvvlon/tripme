@@ -174,7 +174,7 @@ export function custom(frame: IFrame): void {
   const split = template.layout === 'split'
   const card = template.layout === 'card'
   const photo = text.design.backdrop === 'photo' && Boolean(spec.image)
-  const splitAt = height * (frame.spec.format === 'story' ? 0.5 : 0.44)
+  const splitAt = height * (frame.spec.format === 'story' ? 0.4 : 0.44)
 
   backdrop(ctx, width, height, photo ? spec.image : null, text.design.focus / 100, {
     kind: text.design.backdrop === 'photo' ? 'scene' : text.design.backdrop,
@@ -198,8 +198,8 @@ export function custom(frame: IFrame): void {
 
   const logoWidth = layout.logo * 3.38
 
-  logo(ctx, center ? (width - logoWidth) / 2 : pad, layout.pad, layout.logo)
-  hot(frame, layout.pad)
+  logo(ctx, center ? (width - logoWidth) / 2 : pad, layout.top, layout.logo)
+  hot(frame, layout.top)
 
   const left = card ? pad + pad * 0.55 : pad
   const right = width - left
@@ -419,8 +419,8 @@ export function custom(frame: IFrame): void {
     return build(1)
   }
 
-  const contentTop = layout.pad + layout.logo + gap * 2
-  const bottom = height - pad
+  const contentTop = layout.top + layout.logo + gap * 2
+  const bottom = height - (layout.bottom - layout.pad + pad)
 
   if (template.layout === 'poster') {
     const top = [kickerBlock(), headlineBlock, subBlock]
