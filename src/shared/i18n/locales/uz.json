@@ -1320,8 +1320,8 @@
         "suppliersOk": "Barcha majburiy xizmatlar tasdiqlangan",
         "suppliersWaiting": "Tasdiq kutilmoqda: {list}",
         "contract": "Shartnoma imzolangan",
-        "contractOk": "{date} da yuklangan",
-        "contractMissing": "Imzolangan shartnoma skanini yuklang",
+        "contractOk": "Imzolangan {date}",
+        "contractMissing": "Mijoz hali shartnomani imzolamadi",
         "contractUpload": "Shartnomani yuklash",
         "contractUploading": "Yuklanmoqda…",
         "contractSaved": "Shartnoma yuklandi",
@@ -1351,12 +1351,14 @@
         "requestGate": "So‘rov turoperatorga faqat imzolangan shartnoma va kamida 30% oldindan to‘lov (chek bilan) qabul qilingach yuboriladi. Shu tarzda ta’minlanmagan bronlar yuborilmaydi.",
         "requestGateFull": "So‘rov yetkazib beruvchiga faqat to‘liq to‘lov (chek bilan) qabul qilingach yuboriladi.",
         "requestBlocked": "Avval shartnoma va kamida 30% oldindan to‘lov",
-        "requestBlockedFull": "Avval to‘liq to‘lov"
+        "requestBlockedFull": "Avval to‘liq to‘lov",
+        "goSigning": "Imzoni ochish"
       },
       "tabs": {
         "services": "Xizmatlar",
         "finance": "Moliya",
         "details": "Turist va tur",
+        "signing": "Imzo",
         "documents": "Hujjatlar",
         "history": "Tarix"
       },
@@ -1367,6 +1369,85 @@
         "all": "Barchasi",
         "allMine": "Barcha mavjud",
         "none": "Menejersiz"
+      },
+      "signing": {
+        "waiting": "{n}-versiya mijoz imzosini kutmoqda",
+        "sentAt": "Yuborildi {at}: kabinet va chat",
+        "remind": "Eslatish",
+        "reminded": "Eslatma chatga yuborildi",
+        "withdraw": "Qaytarib olish",
+        "withdrawn": "Shartnoma qaytarib olindi",
+        "withdrawTitle": "Shartnomani qaytarib olasizmi?",
+        "withdrawText": "Mijoz bu versiyani endi imzolay olmaydi. Qayta imzolash uchun shartnomani yana yuboring",
+        "signed": "{n}-versiya imzolandi",
+        "signedAt": "{at}, {phone} raqamidan",
+        "pdf": "PDF ochish",
+        "readyTitle": "Shartnoma yuborishga tayyor",
+        "readyText": "Mijoz havolani kabinet va chatda oladi va SMS kod bilan imzolaydi",
+        "notReadyTitle": "Shartnomani hozircha yuborib bo'lmaydi",
+        "saveFirst": "Avval quyidagi o'zgarishlarni saqlang",
+        "send": "Imzoga yuborish",
+        "sentToast": "Shartnoma mijozga yuborildi",
+        "travellers": "Shartnomadagi sayyohlar",
+        "addTraveller": "Qo'shish",
+        "noTravellers": "Sayyohlarni mijoz profilidan yoki qo'lda qo'shing. Ismlar pasportdagidek lotin harflarida",
+        "lastName": "Familiya",
+        "firstName": "Ism",
+        "birthDate": "Tug'ilgan sana",
+        "removeTraveller": "Sayyohni olib tashlash",
+        "travellersSaved": "Sayyohlar saqlandi",
+        "terms": "Mijoz uchun bekor qilish shartlari",
+        "termsPlaceholder": "Turni bekor qilsangiz, faqat bron bo'yicha haqiqiy xarajatlarni ushlab qolamiz: …",
+        "termsNote": "Mijoz bu matnni shartnomada ko'radi. Undagi operator nomi buyurtmani yuborishga yo'l qo'ymaydi",
+        "termsSaved": "Bekor qilish shartlari saqlandi",
+        "operatorNamed": "Matnda «{term}» bor. Mijoz operator nomlarini ko'rmasligi kerak, uni olib tashlang",
+        "source": {
+          "order": "Buyurtma uchun alohida tahrir",
+          "template": "Operator shablonidan",
+          "none": "Operatorda shablon yo'q"
+        },
+        "editTemplate": "shablonni o'zgartirish",
+        "versions": "Versiyalar va imzolar",
+        "columns": {
+          "version": "Versiya",
+          "changes": "Nima o'zgardi",
+          "status": "Holat",
+          "when": "Qachon"
+        },
+        "signedFrom": "{phone} raqamidan imzolangan",
+        "first": "Birinchi versiya",
+        "status": {
+          "sent": "Imzo kutmoqda",
+          "signed": "Imzolangan",
+          "superseded": "Almashtirilgan",
+          "withdrawn": "Qaytarib olingan"
+        },
+        "office": "Ofisda imzolash",
+        "officeText": "Mijoz kodni telefoni bilan skanerlaydi, raqami orqali kiradi va imzolaydi. Qog'oz kerak emas",
+        "copyLink": "Havolani nusxalash",
+        "linkCopied": "Havola nusxalandi",
+        "qrLabel": "Imzolash havolasining QR kodi",
+        "paper": "Qog'oz shartnoma",
+        "paperText": "SMS orqali imzo ishga tushguncha imzolangan shartnoma skanini yuklash mumkin",
+        "paperAdmin": "Faqat admin uchun: SMS orqali imzo allaqachon ishlaydi. Jurnalda «qog'ozda» belgisi qoladi",
+        "paperUpload": "Skanni yuklash",
+        "issues": {
+          "closed": "Buyurtma yopilgan yoki arxivda",
+          "esim": "eSIM uchun imzo kerak emas",
+          "no_phone": "Mijozda telefon yo'q",
+          "no_services": "Xizmatlarni qo'shing",
+          "no_price": "Xizmatlardan birida narx yo'q",
+          "no_dates": "Sayohat sanalarini kiriting",
+          "no_travellers": "Sayyohlarni qo'shing",
+          "traveller_name": "{traveller}: ism va familiya lotincha",
+          "traveller_birth": "{traveller}: tug'ilgan sana",
+          "passport_missing": "{traveller}: pasport raqami va amal qilish muddati",
+          "passport_expiry": "{traveller}: pasport qaytgandan keyin 180 kundan kam amal qiladi",
+          "no_terms": "Bekor qilish shartlarini to'ldiring",
+          "terms_too_long": "Bekor qilish shartlari 4000 belgidan uzun",
+          "terms_operator": "Bekor qilish shartlarida operator nomi bor: {term}"
+        },
+        "latinHint": "Ismlar pasportdagidek lotin harflarida"
       }
     },
     "operators": {
@@ -1397,14 +1478,16 @@
         "apiKey": "API kalit",
         "apiSecret": "Secret",
         "note": "Eslatma",
-        "tin": "STIR (chekdagi komitent)"
+        "tin": "STIR (chekdagi komitent)",
+        "cancellationTerms": "Bekor qilish shartlari (FPR)"
       },
       "inSearch": "Qidiruvda qatnashadi",
       "offSearch": "Qidiruvda qatnashmaydi",
       "notePlaceholder": "Operator menejeri kontaktlari, shartlar, komissiya…",
       "tips": {
         "siteUrl": "Ma’lumot uchun: operator sayti manzili. Qidiruvga ta’sir qilmaydi.",
-        "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn to‘lov yoqilmaydi."
+        "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn to‘lov yoqilmaydi.",
+        "cancellationTerms": "Matn mijoz shartnomasiga qo'yiladi. Operator nomisiz: mijoz bu matnni ko'radi"
       },
       "rates": {
         "title": "Hisob-kitob kursi",
@@ -1416,7 +1499,8 @@
         "contractShort": "Shartnoma kursi: {rates}",
         "none": "Kurs olinmadi, hisob MB kursi + 2% bo‘yicha",
         "sum": "{value} so‘m"
-      }
+      },
+      "cancellationPlaceholder": "Turni bekor qilsangiz, faqat bron bo'yicha haqiqiy xarajatlarni ushlab qolamiz: …"
     },
     "points": {
       "title": "TripMe points",
@@ -2882,6 +2966,117 @@
       "travellerName": "Pasportdagidek ism va familiya kerak.",
       "tooManyTravellers": "20 tagacha sayohatchini saqlash mumkin.",
       "staffDelete": "Xodim akkauntini administrator o'chiradi."
+    },
+    "sign": {
+      "pageTitle": "Shartnomani imzolash",
+      "steps": {
+        "tour": "Tur",
+        "travellers": "Sayyohlar",
+        "sign": "Imzo",
+        "pay": "To'lov"
+      },
+      "toOrders": "Buyurtmalarimga",
+      "toOrder": "Buyurtmaga",
+      "none": {
+        "title": "Buyurtma hozir imzo kutmayapti",
+        "text": "Menejer shartnomani tayyorlagach, havola chatga va shu yerga keladi"
+      },
+      "updating": {
+        "title": "Menejer buyurtmani yangilamoqda",
+        "text": "Yangi versiya shu yerga va chatga keladi. Avvalgisi endi amal qilmaydi"
+      },
+      "title": "Buyurtmani tekshiring va shartnomani imzolang",
+      "changed": {
+        "title": "Buyurtma o'zgardi",
+        "text": "Menejer buyurtmani yangiladi. Eski kod endi amal qilmaydi, yangi versiyani tekshiring",
+        "before": "Avval",
+        "after": "Hozir",
+        "updated": "yangilandi",
+        "fields": {
+          "dates": "Sanalar",
+          "hotel": "Mehmonxona",
+          "services": "Xizmatlar",
+          "prices": "Narx",
+          "travellers": "Sayyohlar",
+          "deposit": "Avans",
+          "balance_due": "Qoldiq muddati",
+          "terms": "Bekor qilish shartlari"
+        }
+      },
+      "tour": "Tur",
+      "travellers": {
+        "title": "Sayyohlar",
+        "hint": "Lotin yozuvidagi ismlar va pasport muddatlarini tekshiring: ular bron va chiptalarga o'tadi",
+        "name": "Ism va familiya",
+        "birth": "Tug'ilgan sana",
+        "passport": "Pasport",
+        "until": "Amal qilish muddati",
+        "valid": "Pasportlar qaytgandan keyin 180 kundan ko'proq amal qiladi",
+        "mistake": "Xato topdingizmi? Menejerga yozing"
+      },
+      "terms": "Bekor qilish shartlari",
+      "consent": {
+        "privacy": "Shaxsiy ma'lumotlarimni {link} asosida qayta ishlashga roziman",
+        "privacyLink": "maxfiylik siyosati",
+        "offer": "Men 18 yoshdaman. {link} va ushbu buyurtmani bekor qilish shartlarini qabul qilaman hamda barcha sayyohlar ma'lumotlari to'g'riligiga javob beraman",
+        "offerLink": "Shartnoma-ofertani"
+      },
+      "getCode": "SMS kod olish",
+      "tickBoth": "Ikkala bandni belgilasangiz, faol bo'ladi. Kod {phone} raqamiga keladi",
+      "willSend": "Kod {phone} raqamiga keladi",
+      "code": {
+        "title": "SMS kodni kiriting",
+        "sent": "{phone} raqamiga yubordik. SMSda buyurtma raqami va summa bor",
+        "label": "SMS kod",
+        "resend": "Kodni qayta yuborish",
+        "resendIn": "Qayta yuborish {time} dan keyin",
+        "attempts": "Qolgan urinishlar: {n}",
+        "submit": "Shartnomani imzolash"
+      },
+      "locked": {
+        "title": "Kod 5 marta noto'g'ri kiritildi",
+        "wait": "Yangi kodni {time} dan keyin so'rash mumkin",
+        "again": "Yangi kod so'rang. Agar kelmasa, menejerga chatda yozing",
+        "newCode": "Yangi kod olish",
+        "chat": "Chatni ochish"
+      },
+      "signed": {
+        "title": "Shartnoma imzolandi",
+        "when": "{at}, {phone} raqamidan",
+        "sheet": "Tasdiqlash varaqasi va shartnoma-oferta aksepti",
+        "sheetSub": "{ref} · oddiy elektron imzo belgisi bilan",
+        "inDocuments": "PDF buyurtmaning «Hujjatlar» bo'limida ham bor",
+        "pay": "Avansni to'lash {amount}"
+      },
+      "errors": {
+        "invalid": "Kod noto'g'ri",
+        "expired": "Kod muddati tugadi. Yangisini so'rang",
+        "tooMany": "So'rovlar juda ko'p. Birozdan keyin urinib ko'ring",
+        "sms_unavailable": "SMS yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring",
+        "no_phone": "Akkauntda tasdiqlangan telefon raqami yo'q. Menejerga yozing",
+        "legal_missing": "Shartnoma-oferta hali e'lon qilinmagan. Menejerga yozing",
+        "consents_required": "Ikkala bandni belgilang"
+      },
+      "order": "BUYURTMA {ref}",
+      "total": "Jami",
+      "deposit": "Imzodan keyin {percent}% avans",
+      "balance": "Qoldiq {date} gacha",
+      "version": "Versiya {n} · yuborildi {at}",
+      "nights": "{n} kecha | {n} kecha | {n} kecha | {n} kecha",
+      "adults": "{n} katta | {n} katta | {n} katta | {n} katta",
+      "children": "{n} bola | {n} bola | {n} bola | {n} bola",
+      "banner": {
+        "sent": {
+          "title": "Shartnoma imzoingizni kutmoqda",
+          "text": "Tafsilotlarni tekshiring va SMS kod bilan imzolang. Imzodan keyin avans to'lovi ochiladi",
+          "action": "Shartnomani imzolash"
+        },
+        "signed": {
+          "title": "Shartnoma imzolandi",
+          "text": "Imzo belgisi qo'yilgan tasdiqlash varaqasi buyurtma hujjatlarida",
+          "action": "Ochish"
+        }
+      }
     }
   },
   "price": {

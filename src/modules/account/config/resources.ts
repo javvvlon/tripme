@@ -26,5 +26,8 @@ export const resource: IResource = {
     uzumOffer: { url: 'account/orders/:id/uzum', method: 'GET' },
     uzumStart: { url: 'account/orders/:id/uzum', method: 'POST' },
     uzumCheck: { url: 'account/orders/:id/uzum/:number', method: 'GET' },
+    signing: { url: 'account/orders/:id/signing', method: 'GET', params: ['locale'] },
+    signingCode: { url: 'account/orders/:id/signing/code', method: 'POST' },
+    sign: { url: 'account/orders/:id/signing', method: 'POST' },
   },
 }

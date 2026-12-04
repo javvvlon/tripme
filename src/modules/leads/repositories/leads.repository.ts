@@ -3,6 +3,7 @@ import type {
   ILeadDraft, ILeadEvent, ILeadManualDraft, ILeadRaw, ILeadRelated, ILeadSearchPlan, ILeadTrip, IOrderDocument, IOrderEvent, IOrderItemBody, IOrderRaw,
   IStaffMember, LeadSort, LeadStatus, ManagerFilter, OrderStatus, SortDirection,
 } from '../contracts/leads'
+import type { IOrderTravellerDraft, IStaffSigning } from '../contracts/signing'
 import type { AnyObject } from '~/shared/contracts/data'
 import type { ISignedUrl } from '~/shared/contracts/files'
 import type { ITraveller } from '~/modules/account/contracts/account'
@@ -316,6 +317,34 @@ export const useLeadsRepository = () => {
     return response.data
   }
 
+  const signing = async (id: string): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'signing', { id })).data
+
+  const saveSigningTravellers = async (id: string, travellers: IOrderTravellerDraft[]): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'signingTravellers', { id }, {
+      travellers: travellers.map(traveller => ({
+        first_name: traveller.firstName.trim(),
+        last_name: traveller.lastName.trim(),
+        birth_date: traveller.birthDate || null,
+        citizenship: traveller.citizenship.trim(),
+        passport_number: traveller.passportNumber.trim(),
+        passport_expires_at: traveller.passportExpiresAt || null,
+        source_traveller_id: traveller.sourceTravellerId,
+      })),
+    } as AnyObject)).data
+
+  const saveSigningTerms = async (id: string, text: string): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'signingTerms', { id }, { text } as AnyObject)).data
+
+  const sendSigning = async (id: string): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'sendSigning', { id })).data
+
+  const remindSigning = async (id: string): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'remindSigning', { id })).data
+
+  const withdrawSigning = async (id: string): Promise<IStaffSigning> =>
+    (await http.call<IStaffSigning>('Leads', 'withdrawSigning', { id })).data
+
   const orderTravellers = async (id: string): Promise<ITraveller[]> =>
     (await http.call<ITraveller[]>('Leads', 'orderTravellers', { id })).data
 
@@ -325,6 +354,7 @@ export const useLeadsRepository = () => {
 
   return {
     submit, all, page, one, history, take, newRequest, related, aiSearch, staff, create, patch, setStatus, archive, restore,
+    signing, saveSigningTravellers, saveSigningTerms, sendSigning, remindSigning, withdrawSigning,
     orders, ordersPage, ordersFor, createOrder, order, orderHistory, patchOrder, archiveOrder, restoreOrder, orderTravellers,
     orderDocuments, generateDocument, attachDocument, removeDocument, documentUrl, uploadContract, confirmItem,
     addItem, updateItem, removeItem, issueItem,

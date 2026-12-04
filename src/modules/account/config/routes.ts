@@ -21,6 +21,14 @@ export const routes: IModuleRoute[] = [
     meta: { middleware: 'customer' },
   },
   {
+    name: 'account-order-sign',
+    path: '/account/orders/:id/sign',
+    file: 'modules/account/views/sign/Sign.vue',
+    layout: 'blank',
+    ssr: false,
+    meta: { middleware: 'customer' },
+  },
+  {
     name: 'account-points',
     path: '/account/points',
     file: 'modules/account/views/points/Points.vue',

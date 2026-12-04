@@ -1,0 +1,45 @@
+@use '../../../../shared/styles/utils' as *;
+
+.tm-signing-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--tm-border-1);
+    border-radius: radius('lg');
+    background: var(--tm-surface-1);
+
+    &.is-sent { border-color: var(--tm-brand-primary); }
+
+    &__mark {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--tm-brand-primary-soft);
+        color: var(--tm-ink-1);
+
+        .is-signed & {
+            background: var(--tm-status-success-soft);
+            color: var(--tm-status-success-ink);
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 200px;
+        color: var(--tm-ink-3);
+        font-size: size(14);
+
+        strong {
+            color: var(--tm-ink-1);
+            font-size: size(15);
+        }
+    }
+}

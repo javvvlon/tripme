@@ -76,7 +76,6 @@
                 class="tm-cms-order__checklist"
                 @confirm="confirmOrder"
                 @request="change('requested')"
-                @contract="attachContract"
                 @go="goTo"
             />
 
@@ -236,6 +235,18 @@
                 </footer>
             </form>
 
+            <div v-show="tab === 'signing'" class="tm-cms-order__pane">
+                <OrderSigning
+                    ref="signingBlock"
+                    :order-id="order.uuid"
+                    :saved="savedTravellers"
+                    :busy="contractBusy"
+                    @changed="signingChanged"
+                    @open-document="openDocument"
+                    @contract="attachContract"
+                />
+            </div>
+
             <section v-show="tab === 'documents'" class="tm-cms-order__group tm-cms-order__pane">
                 <header class="tm-cms-order__group-head">
                     <h2>{{ t('cms.orders.documents.title') }}</h2>
@@ -357,6 +368,8 @@ import EsimOffer from '~/modules/esim/components/esimOffer/EsimOffer.vue'
 import ChatButton from '~/modules/messages/components/chatButton/ChatButton.vue'
 import MoreMenu from '~/shared/components/moreMenu/MoreMenu.vue'
 import OrderChecklist from '~/modules/leads/components/orderChecklist/OrderChecklist.vue'
+import OrderSigning from '~/modules/leads/components/orderSigning/OrderSigning.vue'
+import type { ChecklistTarget } from '~/modules/leads/components/orderChecklist/OrderChecklist.d'
 import Tabs from '~/shared/components/tabs/Tabs.vue'
 import OrderFinance from '~/modules/finance/components/orderFinance/OrderFinance.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
@@ -400,7 +413,7 @@ const router = useRouter()
 
 const TRIP_STATUSES: string[] = ['confirmed', 'paid', 'issued', 'travelling']
 
-const TABS = ['services', 'finance', 'details', 'documents', 'history'] as const
+const TABS = ['services', 'finance', 'details', 'signing', 'documents', 'history'] as const
 type OrderTab = typeof TABS[number]
 
 const tab = computed<OrderTab>({
@@ -424,7 +437,22 @@ const contractBusy = ref(false)
 
 const financeBlock = useTemplateRef<{ openForm: () => void }>('financeBlock')
 
-function goTo(target: 'services' | 'finance' | 'details') {
+const signingBlock = useTemplateRef<{ load: () => Promise<void> }>('signingBlock')
+
+async function signingChanged() {
+    if (!order.value) return
+
+    void loadDocuments()
+
+    try {
+        adoptFresh(await fetchOrder(order.value.uuid))
+    }
+    catch {
+        return
+    }
+}
+
+function goTo(target: ChecklistTarget) {
     tab.value = target
 
     if (target === 'finance') nextTick(() => financeBlock.value?.openForm())
@@ -472,6 +500,7 @@ async function attachContract(file: File) {
     try {
         adoptFresh(await uploadContract(order.value.uuid, file))
         await loadDocuments()
+        void signingBlock.value?.load()
         rateSaved(t('cms.orders.checklist.contractSaved'))
     }
     catch (e) {

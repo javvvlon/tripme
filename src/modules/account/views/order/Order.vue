@@ -28,6 +28,8 @@
 
             <p class="tm-my-order__hint">{{ t(`account.statusHint.${order.status}`) }}</p>
 
+            <SigningBanner :order-id="order.uuid" class="tm-my-order__signing" />
+
             <div class="tm-my-order__grid">
                 <section class="tm-my-order__card">
                     <h2 class="tm-my-order__card-title">{{ t('account.order.trip') }}</h2>
@@ -166,6 +168,7 @@
 </template>
 
 <script setup lang="ts">
+import SigningBanner from '~/modules/account/components/signingBanner/SigningBanner.vue'
 import Button from '~/shared/components/button/Button.vue'
 import Icon from '~/shared/components/icon/Icon.vue'
 import Spinner from '~/shared/components/spinner/Spinner.vue'

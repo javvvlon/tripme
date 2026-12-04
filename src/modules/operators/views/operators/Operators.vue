@@ -134,6 +134,8 @@
                     </div>
                 </section>
 
+                <Input v-model="draft.cancellationTerms" dense :rows="4" :label="t('cms.operators.fields.cancellationTerms')" :tip="t('cms.operators.tips.cancellationTerms')" :placeholder="t('cms.operators.cancellationPlaceholder')" />
+
                 <Input v-model="draft.note" dense :rows="2" :label="t('cms.operators.fields.note')" :placeholder="t('cms.operators.notePlaceholder')" />
             </div>
         </Modal>

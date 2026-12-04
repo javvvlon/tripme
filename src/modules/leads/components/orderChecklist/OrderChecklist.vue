@@ -48,17 +48,13 @@
                 <span v-if="blocksRequest(row)" class="tm-checklist__gate">{{ t('cms.orders.checklist.beforeRequest') }}</span>
 
                 <template v-if="!row.ok && !confirmed || row.key === 'contract' && !row.ok">
-                    <button v-if="row.key === 'contract'" type="button" class="tm-checklist__action" :disabled="busy" @click="file?.click()">
-                        {{ busy ? t('cms.orders.checklist.contractUploading') : t('cms.orders.checklist.contractUpload') }}
-                    </button>
-                    <button v-else-if="row.target" type="button" class="tm-checklist__action" @click="emit('go', row.target)">
+                    <button v-if="row.target" type="button" class="tm-checklist__action" @click="emit('go', row.target)">
                         {{ row.action }}
                     </button>
                 </template>
             </li>
         </ul>
 
-        <input ref="file" type="file" class="tm-checklist__file" accept="application/pdf,image/png,image/jpeg,image/webp" @change="pick">
 
         <p v-if="status === 'draft' && !requestReady" class="tm-checklist__hint is-gate">
             {{ fullPayment ? t('cms.orders.checklist.requestGateFull') : t('cms.orders.checklist.requestGate') }}
@@ -129,6 +125,8 @@ const rows = computed<IRow[]>(() => {
             detail: c.contract.signed_at
                 ? t('cms.orders.checklist.contractOk', { date: formatDate(c.contract.signed_at, locale.value, { dateStyle: 'medium' }) })
                 : t('cms.orders.checklist.contractMissing'),
+            target: 'signing',
+            action: t('cms.orders.checklist.goSigning'),
         },
         {
             key: 'deposit',
@@ -168,14 +166,6 @@ const tone = (row: IRow): 'ok' | 'warning' | 'error' => {
     if (blocksRequest(row)) return 'error'
 
     return severity.value
-}
-
-function pick(event: Event) {
-    const input = event.target as HTMLInputElement
-    const chosen = input.files?.[0]
-
-    if (chosen) emit('contract', chosen)
-    input.value = ''
 }
 </script>
 

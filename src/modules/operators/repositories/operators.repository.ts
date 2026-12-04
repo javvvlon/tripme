@@ -27,6 +27,7 @@ export const useOperatorsRepository = () => {
       api_base_url: draft.apiBaseUrl.trim(),
       api_login: draft.apiLogin.trim(),
       note: draft.note.trim(),
+      cancellation_terms: draft.cancellationTerms.trim(),
       tin: draft.tin.replace(/\s/g, ''),
       contract_rates: {
         USD: draft.contractUsd.replace(/\s/g, '') || null,

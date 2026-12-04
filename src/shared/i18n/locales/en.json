@@ -1320,8 +1320,8 @@
         "suppliersOk": "All required services are confirmed",
         "suppliersWaiting": "Waiting for: {list}",
         "contract": "Contract signed",
-        "contractOk": "Uploaded {date}",
-        "contractMissing": "Upload a scan of the signed contract",
+        "contractOk": "Signed {date}",
+        "contractMissing": "The client has not signed the contract yet",
         "contractUpload": "Upload contract",
         "contractUploading": "Uploading…",
         "contractSaved": "Contract uploaded",
@@ -1351,12 +1351,14 @@
         "requestGate": "The request goes to the tour operator only after the contract is signed and at least a 30% deposit is received with a receipt, so we never send an unsecured booking.",
         "requestGateFull": "The request goes to the supplier only after full payment is received with a receipt.",
         "requestBlocked": "Contract and a 30% deposit first",
-        "requestBlockedFull": "Full payment first"
+        "requestBlockedFull": "Full payment first",
+        "goSigning": "Open signature"
       },
       "tabs": {
         "services": "Services",
         "finance": "Finance",
         "details": "Traveller & trip",
+        "signing": "Signature",
         "documents": "Documents",
         "history": "History"
       },
@@ -1367,6 +1369,85 @@
         "all": "All",
         "allMine": "All available",
         "none": "No manager"
+      },
+      "signing": {
+        "waiting": "Version {n} is waiting for the client",
+        "sentAt": "Sent {at}: account and chat",
+        "remind": "Remind",
+        "reminded": "Reminder sent to the chat",
+        "withdraw": "Withdraw",
+        "withdrawn": "Contract withdrawn",
+        "withdrawTitle": "Withdraw the contract?",
+        "withdrawText": "The client will no longer be able to sign this version. To sign again, send the contract once more",
+        "signed": "Version {n} is signed",
+        "signedAt": "{at} from {phone}",
+        "pdf": "Open PDF",
+        "readyTitle": "The contract is ready to send",
+        "readyText": "The client gets the link in their account and the chat and signs with an SMS code",
+        "notReadyTitle": "The contract cannot be sent yet",
+        "saveFirst": "Save the changes below first",
+        "send": "Send for signature",
+        "sentToast": "Contract sent to the client",
+        "travellers": "Travellers in the contract",
+        "addTraveller": "Add",
+        "noTravellers": "Add travellers from the client profile or by hand. Names in Latin letters, as in the passport",
+        "lastName": "Surname",
+        "firstName": "Name",
+        "birthDate": "Date of birth",
+        "removeTraveller": "Remove traveller",
+        "travellersSaved": "Travellers saved",
+        "terms": "Cancellation terms for the client",
+        "termsPlaceholder": "If you cancel the tour, we keep only the actual booking costs: …",
+        "termsNote": "The client sees this text in the contract. An operator name in it blocks sending the order",
+        "termsSaved": "Cancellation terms saved",
+        "operatorNamed": "The text contains «{term}». Clients must not see operator names, please remove it",
+        "source": {
+          "order": "Edited for this order",
+          "template": "From the operator template",
+          "none": "The operator has no template"
+        },
+        "editTemplate": "edit the template",
+        "versions": "Versions and signatures",
+        "columns": {
+          "version": "Version",
+          "changes": "What changed",
+          "status": "Status",
+          "when": "When"
+        },
+        "signedFrom": "Signed from {phone}",
+        "first": "First version",
+        "status": {
+          "sent": "Waiting",
+          "signed": "Signed",
+          "superseded": "Replaced",
+          "withdrawn": "Withdrawn"
+        },
+        "office": "Signing in the office",
+        "officeText": "The client scans the code with their phone, signs in with their number and signs. No paper needed",
+        "copyLink": "Copy link",
+        "linkCopied": "Link copied",
+        "qrLabel": "QR code of the signing link",
+        "paper": "Paper contract",
+        "paperText": "Until SMS signing is live, you can upload a scan of the signed contract",
+        "paperAdmin": "Admins only: SMS signing is live. The log will mark it as paper",
+        "paperUpload": "Upload scan",
+        "issues": {
+          "closed": "The order is closed or archived",
+          "esim": "eSIM orders need no signature",
+          "no_phone": "The client has no phone",
+          "no_services": "Add services",
+          "no_price": "A service has no price",
+          "no_dates": "Set the trip dates",
+          "no_travellers": "Add travellers",
+          "traveller_name": "{traveller}: name in Latin letters",
+          "traveller_birth": "{traveller}: date of birth",
+          "passport_missing": "{traveller}: passport number and expiry",
+          "passport_expiry": "{traveller}: passport valid for less than 180 days after return",
+          "no_terms": "Fill in the cancellation terms",
+          "terms_too_long": "The cancellation terms are longer than 4000 characters",
+          "terms_operator": "The cancellation terms name an operator: {term}"
+        },
+        "latinHint": "Names in Latin letters, as in the passport"
       }
     },
     "operators": {
@@ -1397,14 +1478,16 @@
         "apiKey": "API key",
         "apiSecret": "Secret",
         "note": "Note",
-        "tin": "TIN (committent on receipts)"
+        "tin": "TIN (committent on receipts)",
+        "cancellationTerms": "Cancellation terms (FPR)"
       },
       "inSearch": "Included in search",
       "offSearch": "Not included in search",
       "notePlaceholder": "Operator contact, terms, commission…",
       "tips": {
         "siteUrl": "For reference: the operator’s website. It doesn’t affect search.",
-        "tin": "9-digit TIN or 14-digit PINFL. Without it, online payment for this operator’s orders stays off."
+        "tin": "9-digit TIN or 14-digit PINFL. Without it, online payment for this operator’s orders stays off.",
+        "cancellationTerms": "This text goes into the client contract. Keep the operator name out: the client sees it"
       },
       "rates": {
         "title": "Settlement rate",
@@ -1416,7 +1499,8 @@
         "contractShort": "Contract rate: {rates}",
         "none": "No rate yet, Central Bank rate + 2% is used",
         "sum": "{value} UZS"
-      }
+      },
+      "cancellationPlaceholder": "If you cancel the tour, we keep only the actual booking costs: …"
     },
     "points": {
       "title": "TripMe points",
@@ -2882,6 +2966,117 @@
       "travellerName": "A first and last name are needed, as in the passport.",
       "tooManyTravellers": "You can save up to 20 travellers.",
       "staffDelete": "Staff accounts are removed by an administrator."
+    },
+    "sign": {
+      "pageTitle": "Sign the contract",
+      "steps": {
+        "tour": "Tour",
+        "travellers": "Travellers",
+        "sign": "Signature",
+        "pay": "Payment"
+      },
+      "toOrders": "To my orders",
+      "toOrder": "To the order",
+      "none": {
+        "title": "This order is not waiting for a signature",
+        "text": "When your manager prepares the contract, the link will appear here and in the chat"
+      },
+      "updating": {
+        "title": "Your manager is updating the order",
+        "text": "The new version will appear here and in the chat. The previous one no longer applies"
+      },
+      "title": "Check the order and sign the contract",
+      "changed": {
+        "title": "The order has changed",
+        "text": "Your manager updated the order. The old code no longer works, please check the new version",
+        "before": "Before",
+        "after": "Now",
+        "updated": "updated",
+        "fields": {
+          "dates": "Dates",
+          "hotel": "Hotel",
+          "services": "Services",
+          "prices": "Price",
+          "travellers": "Travellers",
+          "deposit": "Deposit",
+          "balance_due": "Balance due",
+          "terms": "Cancellation terms"
+        }
+      },
+      "tour": "Tour",
+      "travellers": {
+        "title": "Travellers",
+        "hint": "Check the names in Latin letters and the passport dates: they go into the booking and the tickets",
+        "name": "Name",
+        "birth": "Date of birth",
+        "passport": "Passport",
+        "until": "Valid until",
+        "valid": "The passports are valid for more than 180 days after return",
+        "mistake": "Found a mistake? Message your manager"
+      },
+      "terms": "Cancellation terms",
+      "consent": {
+        "privacy": "I agree to the processing of my personal data under the {link}",
+        "privacyLink": "privacy policy",
+        "offer": "I am 18 or older. I accept the {link} and the cancellation terms of this order and I am responsible for the details of all travellers",
+        "offerLink": "public offer contract"
+      },
+      "getCode": "Get the SMS code",
+      "tickBoth": "Becomes active once you tick both boxes. The code goes to {phone}",
+      "willSend": "The code goes to {phone}",
+      "code": {
+        "title": "Enter the SMS code",
+        "sent": "Sent to {phone}. The SMS shows the order number and the amount",
+        "label": "SMS code",
+        "resend": "Send the code again",
+        "resendIn": "Send again in {time}",
+        "attempts": "Attempts left: {n}",
+        "submit": "Sign the contract"
+      },
+      "locked": {
+        "title": "The code was entered wrong 5 times",
+        "wait": "You can ask for a new code in {time}",
+        "again": "Ask for a new code. If it does not arrive, message your manager in the chat",
+        "newCode": "Get a new code",
+        "chat": "Open the chat"
+      },
+      "signed": {
+        "title": "The contract is signed",
+        "when": "{at} from {phone}",
+        "sheet": "Confirmation sheet and acceptance of the public offer",
+        "sheetSub": "{ref} · with the simple electronic signature stamp",
+        "inDocuments": "The PDF is also in the order’s Documents",
+        "pay": "Pay the deposit {amount}"
+      },
+      "errors": {
+        "invalid": "Wrong code",
+        "expired": "The code has expired. Ask for a new one",
+        "tooMany": "Too many requests. Please try again a little later",
+        "sms_unavailable": "We could not send the SMS. Please try again a little later",
+        "no_phone": "Your account has no confirmed phone number. Message your manager",
+        "legal_missing": "The public offer is not published yet. Message your manager",
+        "consents_required": "Tick both boxes"
+      },
+      "order": "ORDER {ref}",
+      "total": "Total",
+      "deposit": "{percent}% deposit after signing",
+      "balance": "Balance by {date}",
+      "version": "Version {n} · sent {at}",
+      "nights": "{n} nights | {n} night | {n} nights | {n} nights",
+      "adults": "{n} adults | {n} adult | {n} adults | {n} adults",
+      "children": "{n} children | {n} child | {n} children | {n} children",
+      "banner": {
+        "sent": {
+          "title": "The contract is waiting for your signature",
+          "text": "Check the details and sign with an SMS code. The deposit payment opens after signing",
+          "action": "Sign the contract"
+        },
+        "signed": {
+          "title": "The contract is signed",
+          "text": "The confirmation sheet with the signature stamp is in the order documents",
+          "action": "Open"
+        }
+      }
     }
   },
   "price": {

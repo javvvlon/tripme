@@ -5,6 +5,7 @@ import type {
   ICustomerEsim, ICustomerOrder, ICustomerOrderDetail, ICustomerRequest, IPasswordDraft, IProfileDraft, ITraveller, ITravellerDraft,
   IUzumCheck, IUzumOffer, IUzumStart, UzumPayKind,
 } from '../contracts/account'
+import type { IClientSigning, ISignCodeSent, ISignDraft } from '../contracts/signing'
 import type { AnyObject } from '~/shared/contracts/data'
 import type { ISignedUrl } from '~/shared/contracts/files'
 
@@ -95,7 +96,24 @@ export const useAccountRepository = () => {
   const uzumCheck = async (orderId: string, number: string): Promise<IUzumCheck> =>
     (await http.call<IUzumCheck>('Account', 'uzumCheck', { id: orderId, number })).data
 
+  const signing = async (orderId: string, locale: string): Promise<IClientSigning> =>
+    (await http.call<IClientSigning>('Account', 'signing', { id: orderId, locale })).data
+
+  const requestSignCode = async (orderId: string, signatureId: string, locale: string): Promise<ISignCodeSent> =>
+    (await http.call<ISignCodeSent>('Account', 'signingCode', { id: orderId }, { signature_id: signatureId, locale } as AnyObject)).data
+
+  const sign = async (orderId: string, draft: ISignDraft, locale: string): Promise<IClientSigning> =>
+    (await http.call<IClientSigning>('Account', 'sign', { id: orderId }, {
+      signature_id: draft.signatureId,
+      code: draft.code.trim(),
+      consents: { privacy: draft.privacy, offer: draft.offer },
+      offer_version_id: draft.offerVersionId,
+      privacy_version_id: draft.privacyVersionId,
+      locale,
+    } as AnyObject)).data
+
   return {
+    signing, requestSignCode, sign,
     uzumOffer, uzumStart, uzumCheck,
     uploadDocument, removeDocument, documentUrl,
     orders, order, updateProfile, changePassword, requests, esims,
