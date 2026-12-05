@@ -11,3 +11,5 @@ export const AUTH_BANNER = {
 } as const
 
 export const ACCOUNT_DEACTIVATED = 'account_deactivated'
+
+export const LOGIN_LOCKED = 'login_locked'

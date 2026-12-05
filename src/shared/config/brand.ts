@@ -11,6 +11,10 @@ export const AGENCY_EMAIL = 'hi@tripme.uz'
 
 export const AGENCY_HOURS = 'Mo-Sa 09:00-18:00'
 
+export const AGENCY_TIN = '310886482'
+
+export const AGENCY_LICENSE = '158946'
+
 export const FAVICON_VERSION = '1.0'
 
 export const OFFICE_VISIT_ADDRESS: Record<TLocale, string> = {

@@ -327,7 +327,7 @@ export const PASSPORT_CHECKED: OrderStatus[] = ['confirmed', 'issued', 'travelli
 
 export const PASSPORT_MARGIN_MONTHS = 6
 
-export const RESPONSE_SLA_MINUTES = 15
+export const RESPONSE_SLA_MINUTES = 5
 
 export type DocumentKind = 'offer' | 'invoice' | 'attachment' | 'contract' | 'voucher' | 'client_upload'
 

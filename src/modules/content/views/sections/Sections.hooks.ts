@@ -2,7 +2,7 @@ import { useContentRepository } from '~/modules/content/repositories'
 import { usePostsRepository } from '~/modules/posts/repositories'
 import { CMS_DEFAULT_LOCALE, CONTENT_LOCALES, preferredTranslation } from '~/modules/content/contracts/content'
 import { parseGrid } from '~/shared/helpers/grid'
-import { BLOCKS, SINGLE_KINDS, defaultSettings, kindsFor, listKindFor, needsTitle } from '~/modules/content/contracts/blocks'
+import { BLOCKS, HOT_KINDS, SINGLE_KINDS, defaultSettings, kindsFor, listKindFor, needsTitle } from '~/modules/content/contracts/blocks'
 import type { ContentLocale } from '~/modules/content/contracts/content'
 import type { ContentPage, IContentListRaw, IPageMetaDraft, ISectionDraft, SectionKind } from '~/modules/content/contracts/blocks'
 import type { IBuilderContext } from '~/modules/content/contracts/builder'
@@ -163,7 +163,11 @@ export const useSections = (page: ContentPage) => {
       return t('cms.sections.problems.single')
     }
 
-    const anchor = section.anchor.trim().toLowerCase()
+    const anchor = section.kind === 'contact' ? 'contact' : section.anchor.trim().toLowerCase()
+
+    if (anchor === 'contact' && section.kind !== 'contact') return t('cms.sections.problems.anchorContact')
+
+    if (anchor === 'hot' && !HOT_KINDS.includes(section.kind)) return t('cms.sections.problems.anchorHot')
 
     if (anchor && draft.value.some(other => other !== section && other.anchor.trim().toLowerCase() === anchor)) {
       return t('cms.sections.problems.anchor', { anchor })

@@ -412,7 +412,8 @@
       "failed": "Could not sign in. Please try again.",
       "taken": "That email is already registered — try signing in.",
       "registerFailed": "Could not create the account. Please try again.",
-      "deactivated": "Your account is deactivated. Contact the administration for details."
+      "deactivated": "Your account is deactivated. Contact the administration for details.",
+      "locked": "Too many sign-in attempts. Try again in {n} min."
     },
     "expired": "Your session has expired — please sign in again.",
     "registerTitle": "Create an account",
@@ -667,14 +668,17 @@
       "link": "“See all” link",
       "linkHint": "Leave empty for no link.",
       "anchor": "Anchor",
-      "anchorHint": "To link to the section: /#hot. The “On sale” quick link points at hot.",
+      "anchorHint": "To link to the section: /#anchor. Only the hot destinations block may use hot: the “On sale” quick link points at it.",
+      "anchorContact": "The contacts block always uses /#contact.",
       "problems": {
         "title": "No heading",
         "list": "No list chosen",
         "layout": "No layout chosen",
         "anchor": "Anchor “{anchor}” is taken",
         "body": "No text",
-        "single": "A page can hold only one block of this type"
+        "single": "A page can hold only one block of this type",
+        "anchorContact": "The “contact” anchor belongs to the contacts block",
+        "anchorHot": "The “hot” anchor is only for the hot destinations block"
       },
       "discard": "Discard",
       "leave": {
@@ -1350,6 +1354,7 @@
         "beforeRequest": "before sending",
         "requestGate": "The request goes to the tour operator only after the contract is signed and at least a 30% deposit is received with a receipt, so we never send an unsecured booking.",
         "requestGateFull": "The request goes to the supplier only after full payment is received with a receipt.",
+        "requestGatePassport": "The passport must stay valid {n} months after the return, otherwise the request cannot go out.",
         "requestBlocked": "Contract and a 30% deposit first",
         "requestBlockedFull": "Full payment first",
         "goSigning": "Open signature"
@@ -2714,7 +2719,9 @@
       "chatValue": "Start new chat",
       "office": "Office",
       "phone": "Phone",
-      "phoneValue": "+998 93 644 55 55"
+      "phoneValue": "+998 93 644 55 55",
+      "officeHours": "Sales office: {hours}",
+      "support": "Support for travellers on a trip: 24/7"
     },
     "fields": {
       "firstName": "First name",
@@ -2727,7 +2734,8 @@
     "seo": {
       "title": "Contact — TripMe",
       "description": "Reach the TripMe team: email, phone, our Tashkent office, and a contact form."
-    }
+    },
+    "requisites": "TRIPME LLC · TIN {tin} · Licence No. {license} · Registered address: {address} · Bank account at TENGE BANK JSCB"
   },
   "lead": {
     "cta": "Request this tour",

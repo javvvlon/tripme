@@ -1,5 +1,5 @@
 <template>
-    <section :id="section.anchor ?? undefined" class="tm-content-section" :class="`is-${section.kind}`">
+    <section :id="section.kind === 'contact' ? 'contact' : (section.anchor ?? undefined)" class="tm-content-section" :class="`is-${section.kind}`">
         <SectionHead
             v-if="!OWN_HEADING.includes(section.kind) && section.title"
             :title="section.title" class="tm-content-section__head"

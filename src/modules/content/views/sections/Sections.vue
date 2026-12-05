@@ -370,10 +370,18 @@
                         />
 
                         <Input
+                            v-if="current.kind === 'contact'"
+                            model-value="contact"
+                            :label="t('cms.sections.anchor')"
+                            :hint="t('cms.sections.anchorContact')"
+                            disabled
+                        />
+                        <Input
+                            v-else
                             v-model="current.anchor"
                             :label="t('cms.sections.anchor')"
                             :hint="t(page === 'home' ? 'cms.sections.anchorHint' : 'cms.sections.anchorHintBlog')"
-                            placeholder="hot"
+                            :placeholder="HOT_KINDS.includes(current.kind) ? 'hot' : ''"
                         />
 
                         <button
@@ -471,7 +479,7 @@ import { plainHeadline } from '~/shared/helpers/headline'
 import MultiSelect from '~/shared/components/multiSelect/MultiSelect.vue'
 import { CONTENT_LOCALES } from '~/modules/content/contracts/content'
 import type { ContentLocale } from '~/modules/content/contracts/content'
-import { BANNER_STYLES, BLOCKS, BLOCK_TONES, FEED_PAGE_SIZES, HERO_ACCENTS, HERO_OVERLAY, IMAGE_SIDES, SINGLE_KINDS, SPOTLIGHT_SIZES, hasThemeImage, listKindFor, needsTitle } from '~/modules/content/contracts/blocks'
+import { BANNER_STYLES, BLOCKS, BLOCK_TONES, FEED_PAGE_SIZES, HERO_ACCENTS, HERO_OVERLAY, HOT_KINDS, IMAGE_SIDES, SINGLE_KINDS, SPOTLIGHT_SIZES, hasThemeImage, listKindFor, needsTitle } from '~/modules/content/contracts/blocks'
 import { excerptFrom } from '~/shared/helpers/markdown'
 import { DEVICES } from '~/modules/content/contracts/builder'
 import type { BlockField, BlockOption, ContentPage, SectionKind } from '~/modules/content/contracts/blocks'

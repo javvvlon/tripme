@@ -56,6 +56,9 @@
         </ul>
 
 
+        <p v-if="status === 'draft' && confirmation.request?.missing.includes('passport')" class="tm-checklist__hint is-gate">
+            {{ t('cms.orders.checklist.requestGatePassport', { n: PASSPORT_MARGIN_MONTHS }) }}
+        </p>
         <p v-if="status === 'draft' && !requestReady" class="tm-checklist__hint is-gate">
             {{ fullPayment ? t('cms.orders.checklist.requestGateFull') : t('cms.orders.checklist.requestGate') }}
         </p>
@@ -71,6 +74,7 @@ import Button from '~/shared/components/button/Button.vue'
 import Icon from '~/shared/components/icon/Icon.vue'
 import { formatDate } from '~/shared/helpers/format-date'
 import type { ChecklistTarget, IOrderChecklistEmits, IOrderChecklistProps } from './OrderChecklist.d'
+import { PASSPORT_MARGIN_MONTHS } from '~/modules/leads/contracts/leads'
 import type { ConfirmationCheck } from '~/modules/leads/contracts/leads'
 
 const props = defineProps<IOrderChecklistProps>()

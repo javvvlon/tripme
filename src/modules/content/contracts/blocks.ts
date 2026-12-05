@@ -304,6 +304,8 @@ export const BLOCKS: Record<SectionKind, IBlock> = {
 
 export const SINGLE_KINDS: SectionKind[] = ['search', 'contact']
 
+export const HOT_KINDS: SectionKind[] = ['cards', 'featured', 'carousel']
+
 export const defaultSettings = (kind?: SectionKind): ISectionSettings => ({
   imageUrl: '',
   imageUrlDark: '',

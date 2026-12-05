@@ -18,7 +18,8 @@
                                 {{ valueOf(channel) }}
                             </a>
                             <p v-else class="tm-contact__channel-value">{{ valueOf(channel) }}</p>
-                            <p v-if="'hintKey' in channel" class="tm-contact__channel-hint">{{ t(channel.hintKey) }}</p>
+                            <p v-if="'hintKey' in channel" class="tm-contact__channel-hint">{{ t(channel.hintKey, { hours: t('footer.hours') }) }}</p>
+                            <p v-if="'supportKey' in channel" class="tm-contact__channel-hint is-support">{{ t(channel.supportKey) }}</p>
                         </li>
                     </ul>
                 </div>
@@ -77,6 +78,10 @@
                     </Button>
                 </form>
             </div>
+
+            <p class="tm-contact__requisites">
+                {{ t('contact.requisites', { tin: AGENCY_TIN, license: AGENCY_LICENSE, address: LEGAL_ADDRESS[locale as TLocale] }) }}
+            </p>
         </div>
     </section>
 </template>
@@ -84,6 +89,7 @@
 <script setup lang="ts">
 import PhoneInput from '~/shared/components/phoneInput/PhoneInput.vue'
 import type { TLocale } from '~/shared/config/locales'
+import { AGENCY_LICENSE, AGENCY_TIN, LEGAL_ADDRESS } from '~/shared/config/brand'
 import { CONTACT_CHANNELS, MESSAGE_MAX } from './ContactPanel.config'
 import { useContactForm } from './ContactPanel.hooks'
 

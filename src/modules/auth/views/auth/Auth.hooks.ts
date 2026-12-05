@@ -1,7 +1,7 @@
 import { useAuthRepository } from '~/modules/auth/repositories/auth.repository'
 import { useAuthorize } from '~/modules/auth/hooks/use-authorize'
 import { useAuthForm } from './Auth.form'
-import { ACCOUNT_DEACTIVATED } from './Auth.config'
+import { ACCOUNT_DEACTIVATED, LOGIN_LOCKED } from './Auth.config'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -34,9 +34,10 @@ export const useAuth = () => {
     catch (e) {
       if (current !== attempt) return
 
-      const response = e as { status?: number, data?: { code?: string } }
+      const response = e as { status?: number, data?: { code?: string, retry_after?: number } }
 
       if (response.data?.code === ACCOUNT_DEACTIVATED) error.value = t('auth.errors.deactivated')
+      else if (response.data?.code === LOGIN_LOCKED) error.value = t('auth.errors.locked', { n: Math.max(1, Math.ceil((response.data.retry_after ?? 900) / 60)) })
       else if (response.status === 401 || response.status === 400) error.value = t('auth.errors.invalidCredentials')
       else error.value = t('auth.errors.failed')
     }

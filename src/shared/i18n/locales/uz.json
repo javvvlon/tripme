@@ -412,7 +412,8 @@
       "failed": "Kirib bo‘lmadi. Yana urinib ko‘ring.",
       "taken": "Bu pochta allaqachon ro‘yxatdan o‘tgan — kirib ko‘ring.",
       "registerFailed": "Hisob yaratib bo‘lmadi. Yana urinib ko‘ring.",
-      "deactivated": "Akkauntingiz o‘chirilgan. Batafsil ma’lumot uchun administratsiyaga murojaat qiling."
+      "deactivated": "Akkauntingiz o‘chirilgan. Batafsil ma’lumot uchun administratsiyaga murojaat qiling.",
+      "locked": "Kirish urinishlari juda ko‘p. {n} daqiqadan keyin qayta urinib ko‘ring."
     },
     "expired": "Sessiya tugadi — qaytadan kiring.",
     "registerTitle": "Hisob yaratish",
@@ -667,14 +668,17 @@
       "link": "«Hammasini ko‘rish» havolasi",
       "linkHint": "Bo‘sh — havola bo‘lmaydi.",
       "anchor": "Langar",
-      "anchorHint": "Bo‘limga havola uchun: /#hot. «Chegirmali» tezkor havolasi hot ga olib boradi.",
+      "anchorHint": "Bo‘limga havola uchun: /#langar. hot langari faqat «Qaynoq yo‘nalishlar»da: «Chegirmali» tezkor havolasi unga olib boradi.",
+      "anchorContact": "«Kontaktlar» blokining doimiy langari: /#contact.",
       "problems": {
         "title": "Sarlavha yo‘q",
         "list": "Ro‘yxat tanlanmagan",
         "layout": "Joylashuv tanlanmagan",
         "anchor": "«{anchor}» langari band",
         "body": "Matn yoʻq",
-        "single": "Sahifada bunday blok faqat bitta boʻlishi mumkin"
+        "single": "Sahifada bunday blok faqat bitta boʻlishi mumkin",
+        "anchorContact": "«contact» langari «Kontaktlar» blokiga biriktirilgan",
+        "anchorHot": "«hot» langari faqat «Qaynoq yo‘nalishlar» uchun"
       },
       "discard": "Bekor qilish",
       "leave": {
@@ -1350,6 +1354,7 @@
         "beforeRequest": "yuborishdan oldin",
         "requestGate": "So‘rov turoperatorga faqat imzolangan shartnoma va kamida 30% oldindan to‘lov (chek bilan) qabul qilingach yuboriladi. Shu tarzda ta’minlanmagan bronlar yuborilmaydi.",
         "requestGateFull": "So‘rov yetkazib beruvchiga faqat to‘liq to‘lov (chek bilan) qabul qilingach yuboriladi.",
+        "requestGatePassport": "Pasport qaytgandan keyin yana {n} oy amal qilishi kerak, aks holda so‘rovni yuborib bo‘lmaydi.",
         "requestBlocked": "Avval shartnoma va kamida 30% oldindan to‘lov",
         "requestBlockedFull": "Avval to‘liq to‘lov",
         "goSigning": "Imzoni ochish"
@@ -2714,7 +2719,9 @@
       "chatValue": "Yangi chat boshlash",
       "office": "Ofis",
       "phone": "Telefon",
-      "phoneValue": "+998 93 644 55 55"
+      "phoneValue": "+998 93 644 55 55",
+      "officeHours": "Savdo ofisi: {hours}",
+      "support": "Safardagi sayyohlarni qo‘llab-quvvatlash: 24/7"
     },
     "fields": {
       "firstName": "Ism",
@@ -2727,7 +2734,8 @@
     "seo": {
       "title": "Aloqa — TripMe",
       "description": "TripMe jamoasi bilan bogʻlaning: pochta, telefon, Toshkentdagi ofis va aloqa shakli."
-    }
+    },
+    "requisites": "«TRIPME» MChJ · STIR {tin} · Litsenziya № {license} · Yuridik manzil: {address} · Hisob raqami «TENGE BANK» ATBda"
   },
   "lead": {
     "cta": "Ariza qoldirish",
