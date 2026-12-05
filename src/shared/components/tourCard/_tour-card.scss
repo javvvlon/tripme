@@ -19,6 +19,44 @@
 
     &.is-stopped { opacity: .62; }
 
+    &.has-photo { grid-template-columns: 232px minmax(0, 1fr) 232px; }
+
+    &__photo {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        min-height: 100%;
+        border-radius: radius('card') 0 0 radius('card');
+        background: var(--tm-surface-3);
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .tm-tour-card:hover & img { transform: scale(1.03); }
+    }
+
+    &__photo-count {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: radius('pill');
+        background: rgba(10, 10, 10, .72);
+        color: #fff;
+        font-size: size(12);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
     &__stub {
         position: relative;
         display: flex;
@@ -329,6 +367,10 @@
     @media #{$until-lg} {
         grid-template-columns: 116px minmax(0, 1fr);
 
+        &.has-photo { grid-template-columns: 200px minmax(0, 1fr); }
+
+        &__photo { grid-row: span 2; }
+
         &__aside {
             grid-column: 2;
             flex-direction: row;
@@ -349,6 +391,15 @@
 
     @media #{$until-sm} {
         grid-template-columns: minmax(0, 1fr);
+
+        &.has-photo { grid-template-columns: minmax(0, 1fr); }
+
+        &__photo {
+            grid-row: auto;
+            min-height: 0;
+            aspect-ratio: 16 / 9;
+            border-radius: radius('card') radius('card') 0 0;
+        }
 
         &__stub {
             grid-row: auto;

@@ -9,6 +9,8 @@ import { mealText } from '~/shared/helpers/meal'
 import { addDays } from '~/shared/helpers/dates'
 import { formatDateRange, formatDayRange } from '~/shared/utils/format'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { useHotelsRepository } from '~/modules/hotels/repositories'
+import type { IHotelPublicView } from '~/modules/hotels/models/Hotel'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -203,6 +205,36 @@ export const useOfferPage = () => {
     }
   }
 
+  const hotels = useHotelsRepository()
+  const hotelCard = ref<IHotelPublicView | null>(null)
+
+  let hotelLoaded = ''
+
+  watch([() => current.value?.card()?.id ?? null, locale], async ([id, lang]) => {
+    const key = id ? `${id}:${lang}` : ''
+
+    if (key === hotelLoaded) return
+
+    hotelLoaded = key
+
+    if (!id) {
+      hotelCard.value = null
+
+      return
+    }
+
+    try {
+      const view = await hotels.published(id, lang)
+
+      if (hotelLoaded === key) hotelCard.value = view
+    }
+    catch {
+      if (hotelLoaded === key) hotelCard.value = null
+    }
+  }, { immediate: true })
+
+  const galleryPhotos = computed(() => hotelCard.value?.photos ?? [])
+
   const details = ref<IOfferDetails | null>(null)
   const detailsLoading = ref(false)
 
@@ -308,5 +340,6 @@ export const useOfferPage = () => {
     trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
     detailsLoading, legs, hasFlights, includedItems, noInsurance,
     extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,
+    hotelCard, galleryPhotos,
   }
 }

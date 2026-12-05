@@ -16,6 +16,7 @@ import { MessagesModule } from './messages'
 import { TeamModule } from './team'
 import { AiModule } from './ai'
 import { TasksModule } from './tasks'
+import { HotelsModule } from './hotels'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -38,4 +39,5 @@ export const modules: IModule[] = [
   TeamModule,
   AiModule,
   TasksModule,
+  HotelsModule,
 ]

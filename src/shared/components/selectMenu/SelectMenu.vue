@@ -121,15 +121,29 @@ function onViewportChange() {
     if (open.value) open.value = false
 }
 
+function onScroll(event: Event) {
+    if (!open.value || menu.value?.contains(event.target as Node)) return
+
+    const rect = trigger.value?.getBoundingClientRect()
+
+    if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) {
+        open.value = false
+
+        return
+    }
+
+    place()
+}
+
 onMounted(() => {
     document.addEventListener('click', onDocumentClick)
-    window.addEventListener('scroll', onViewportChange, true)
+    window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', onViewportChange)
 })
 
 onBeforeUnmount(() => {
     document.removeEventListener('click', onDocumentClick)
-    window.removeEventListener('scroll', onViewportChange, true)
+    window.removeEventListener('scroll', onScroll, true)
     window.removeEventListener('resize', onViewportChange)
 })
 </script>

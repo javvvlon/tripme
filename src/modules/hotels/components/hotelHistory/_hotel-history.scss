@@ -1,0 +1,134 @@
+@use '../../../../shared/styles/utils' as *;
+
+.tm-hotel-history {
+    &__empty {
+        margin: 0;
+        padding: 24px 0;
+        color: var(--tm-ink-3);
+        font-size: size(14);
+    }
+
+    &__list {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 5px;
+            width: 1px;
+            background: var(--tm-border-1);
+        }
+    }
+
+    &__item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 0 20px 28px;
+
+        &:last-child { padding-bottom: 0; }
+    }
+
+    &__dot {
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 11px;
+        height: 11px;
+        border: 2px solid var(--tm-surface-2);
+        border-radius: radius('pill');
+        background: var(--tm-ink-4);
+
+        .is-published &,
+        .is-linked &,
+        .is-confirmed & { background: var(--tm-status-success-ink); }
+
+        .is-created & { background: var(--tm-ink-1); }
+    }
+
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+    }
+
+    &__what {
+        color: var(--tm-ink-1);
+        font-size: size(14);
+        font-weight: 600;
+    }
+
+    &__who {
+        color: var(--tm-ink-2);
+        font-size: size(13);
+    }
+
+    &__at {
+        @include mono;
+
+        color: var(--tm-ink-3);
+        font-size: size(12);
+    }
+
+    &__supplier {
+        margin: 0;
+        color: var(--tm-ink-2);
+        font-size: size(13);
+    }
+
+    &__operator {
+        margin-right: 6px;
+        color: var(--tm-ink-3);
+    }
+
+    &__code {
+        @include mono;
+
+        margin-left: 4px;
+        color: var(--tm-ink-3);
+        font-size: size(12);
+    }
+
+    &__changes {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 10px 12px;
+        border: 1px solid var(--tm-border-1);
+        border-radius: radius('sm');
+        background: var(--tm-surface-1);
+
+        div {
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 12px;
+
+            @container (max-width: 560px) {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0;
+            }
+        }
+
+        dt {
+            color: var(--tm-ink-3);
+            font-size: size(13);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--tm-ink-1);
+            font-size: size(13);
+            overflow-wrap: anywhere;
+        }
+    }
+}

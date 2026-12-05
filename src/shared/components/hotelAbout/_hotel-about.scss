@@ -1,0 +1,115 @@
+@use '../../styles/utils' as *;
+
+.tm-hotel-about {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--tm-ink-2);
+    font-size: size(15);
+    line-height: 1.6;
+
+    &__lead {
+        margin: 0;
+        color: var(--tm-ink-1);
+        font-size: size(16);
+    }
+
+    &__top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border: 1px solid var(--tm-border-1);
+            border-radius: radius('pill');
+            color: var(--tm-ink-1);
+            font-size: size(13);
+        }
+
+        .tm-icon { color: var(--tm-status-success-ink); }
+    }
+
+    &__facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px 24px;
+        margin: 0;
+
+        div { display: flex; flex-direction: column; gap: 2px; }
+
+        dt {
+            color: var(--tm-ink-3);
+            font-size: size(12);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--tm-ink-1);
+            font-size: size(14);
+        }
+    }
+
+    &__suits {
+        margin: 0;
+        font-size: size(14);
+    }
+
+    &__suits-label {
+        margin-right: 6px;
+        color: var(--tm-ink-3);
+    }
+
+    &__text p {
+        margin: 0 0 8px;
+
+        &:last-child { margin-bottom: 0; }
+    }
+
+    &__all {
+        border-top: 1px solid var(--tm-border-1);
+        padding-top: 12px;
+
+        summary {
+            color: var(--tm-ink-1);
+            font-size: size(14);
+            font-weight: 600;
+            cursor: pointer;
+        }
+    }
+
+    &__groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px 24px;
+        margin-top: 12px;
+
+        h4 {
+            margin: 0 0 6px;
+            color: var(--tm-ink-3);
+            font-size: size(12);
+            font-weight: 500;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: size(14);
+        }
+    }
+
+    &.is-compact {
+        gap: 12px;
+        font-size: size(13);
+
+        .tm-hotel-about__lead { font-size: size(14); }
+        .tm-hotel-about__facts { grid-template-columns: 1fr 1fr; }
+    }
+}

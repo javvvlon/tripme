@@ -1,6 +1,17 @@
 <template>
-    <article class="tm-tour-card" :class="{ 'is-stopped': agentView && tour.isStopped() }">
-        <div class="tm-tour-card__stub">
+    <article class="tm-tour-card" :class="{ 'is-stopped': agentView && tour.isStopped(), 'has-photo': Boolean(cover) }">
+        <component
+            :is="offerLink ? NuxtLinkTag : 'div'"
+            v-if="cover"
+            :to="offerLink ?? undefined"
+            class="tm-tour-card__photo"
+            :tabindex="offerLink ? -1 : undefined"
+            :aria-hidden="offerLink ? 'true' : undefined"
+        >
+            <img :src="cover" :alt="tour.displayName()" loading="lazy" decoding="async">
+            <span v-if="photoCount > 1" class="tm-tour-card__photo-count"><Icon name="image" :size="12" />{{ photoCount }}</span>
+        </component>
+        <div v-else class="tm-tour-card__stub">
             <span class="tm-tour-card__stub-label">
                 <Icon :name="stubIcon" :size="13" />{{ t(product ? `results.product.${product}.start` : 'results.departure') }}
             </span>
@@ -34,6 +45,9 @@
             </h3>
 
             <ul class="tm-tour-card__facts">
+                <li v-if="cover" class="tm-tour-card__fact">
+                    <Icon name="calendar" :size="13" />{{ dates }} · {{ t('search.nights', tour.get('nights')) }}
+                </li>
                 <li v-if="product" class="tm-tour-card__fact tm-tour-card__fact--product">
                     <Icon :name="product === 'hotel' ? 'bed' : 'landmark'" :size="13" />{{ t(`results.product.${product}.label`) }}
                 </li>
@@ -198,6 +212,12 @@ const props = withDefaults(defineProps<ITourCardProps>(), { hot: undefined })
 const emit = defineEmits<ITourCardEmits>()
 
 const { t, locale } = useI18n()
+
+const NuxtLinkTag = resolveComponent('NuxtLink')
+
+const cover = computed(() => props.tour.cover())
+
+const photoCount = computed(() => props.tour.card()?.photos ?? 0)
 
 const meal = computed(() => mealText(t, props.tour.get('mealPlan'), props.tour.get('mealName')))
 

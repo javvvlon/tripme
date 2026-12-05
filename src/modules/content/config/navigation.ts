@@ -1,5 +1,6 @@
 import type { INavNode } from '../../../shared/helpers/navigation'
 import { MARKETING_ROLES } from '../../marketing/contracts/marketing'
+import { HOTEL_ROLES } from '../../hotels/contracts/hotels'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -34,6 +35,10 @@ export const CMS_NAVIGATION: INavNode[] = [
       { key: 'content.sections', labelKey: 'cms.nav.sections', icon: 'home', to: '/app/content/sections' },
       { key: 'content.blog', labelKey: 'cms.nav.blogPage', icon: 'doc', to: '/app/content/blog' },
       { key: 'content.posts', labelKey: 'cms.nav.posts', icon: 'pencil', to: '/app/posts' },
+      {
+        key: 'hotels', labelKey: 'cms.nav.hotels', icon: 'bed', to: '/app/hotels', roles: HOTEL_ROLES,
+        children: [{ key: 'hotels.matching', labelKey: 'cms.nav.hotelMatching', to: '/app/hotels/matching' }],
+      },
       { key: 'content.lists', labelKey: 'cms.nav.lists', icon: 'list', to: '/app/content/lists' },
       { key: 'content.media', labelKey: 'cms.nav.media', icon: 'image', to: '/app/content/media' },
     ],

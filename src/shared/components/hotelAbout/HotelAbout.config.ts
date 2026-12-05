@@ -1,0 +1,30 @@
+/**
+ * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
+ */
+export const AMENITY_GROUP_OF: Record<string, string> = {
+  outdoor_pool: 'water',
+  heated_pool: 'water',
+  indoor_pool: 'water',
+  aquapark: 'water',
+  private_beach: 'water',
+  pier: 'water',
+  beach_sunbeds: 'water',
+  kids_club: 'kids',
+  kids_pool: 'kids',
+  mini_disco: 'kids',
+  kids_menu: 'kids',
+  babysitting: 'kids',
+  cribs: 'kids',
+  spa: 'wellness',
+  hammam: 'wellness',
+  sauna: 'wellness',
+  gym: 'wellness',
+  tennis: 'wellness',
+  golf_nearby: 'wellness',
+  free_wifi: 'service',
+  animation: 'service',
+  a_la_carte: 'service',
+  parking: 'service',
+  accessible_rooms: 'service',
+  pets_allowed: 'service',
+}

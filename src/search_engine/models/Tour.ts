@@ -25,6 +25,16 @@ export interface ISupplierRef {
   name: string
 }
 
+export interface ITourHotel {
+  id: string
+  name: string
+  stars: number | null
+  kind: 'hotel' | 'boutique' | 'apart' | 'villa'
+  resort: string
+  cover: string | null
+  photos: number
+}
+
 export interface ITourRaw {
   id: string
   supplier: ISupplierRef
@@ -58,6 +68,7 @@ export interface ITourRaw {
   bestPrice?: boolean
   product?: TourProduct
   flightIncluded?: boolean
+  hotel?: ITourHotel | null
 }
 
 export type TourProduct = 'hotel' | 'excursion'
@@ -95,10 +106,24 @@ export class Tour extends Model<ITour> {
     return this.get('hotelKey') || this.get('hotelName').trim().toLowerCase()
   }
 
+  public card(): ITourHotel | null {
+    return this.get('hotel') ?? null
+  }
+
+  public cardKey(): string {
+    const card = this.card()
+
+    return card ? `hotel:${card.id}` : this.groupKey()
+  }
+
+  public cover(): string | null {
+    return this.card()?.cover ?? null
+  }
+
   public packageKey(): string {
     const meal = this.get('mealPlan') || this.get('mealCode')?.toUpperCase() || this.get('mealName')?.trim().toLowerCase() || ''
 
-    return [this.groupKey(), this.get('checkIn'), this.get('nights'), roomKey(this.get('roomName')), meal].join('|')
+    return [this.cardKey(), this.get('checkIn'), this.get('nights'), roomKey(this.get('roomName')), meal].join('|')
   }
 
   public isBookable(): boolean {
@@ -129,10 +154,14 @@ export class Tour extends Model<ITour> {
   }
 
   public stars(): number {
-    return this.get('hotelStars') ?? 0
+    return this.card()?.stars ?? this.get('hotelStars') ?? 0
   }
 
   public displayName(): string {
+    const card = this.card()
+
+    if (card?.name) return card.name
+
     const name = this.get('hotelName').replace(/\s*\d\s*\*+\s*\+?\s*$/, '').trim()
 
     if (name !== name.toUpperCase() || !/[A-Z]/.test(name)) return name
@@ -140,8 +169,8 @@ export class Tour extends Model<ITour> {
     return name.toLowerCase().replace(/(^|[\s\-'(&/])(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase())
   }
 
-    public location(): string {
-    return this.get('district') ?? ''
+  public location(): string {
+    return this.card()?.resort || this.get('district') || ''
   }
 
   public hasDetails(): boolean {

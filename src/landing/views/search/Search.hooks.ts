@@ -60,7 +60,7 @@ export const groupByHotel = (tours: Tour[]): IHotelGroup[] => {
   const groups = new Map<string, IHotelGroup>()
 
   for (const tour of tours) {
-    const key = tour.groupKey()
+    const key = tour.cardKey()
     const group = groups.get(key)
 
     if (group) group.others.push(tour)
@@ -367,9 +367,9 @@ export const useSearch = () => {
 
   const isHot = (tour: Tour): boolean => hotIds.value.has(tour.get('id'))
 
-  const hotCount = computed(() => new Set(onDay.value.filter(isHot).map(tour => tour.groupKey())).size)
+  const hotCount = computed(() => new Set(onDay.value.filter(isHot).map(tour => tour.cardKey())).size)
 
-  const hotUseful = computed(() => hotCount.value > 0 && hotCount.value < new Set(onDay.value.map(tour => tour.groupKey())).size)
+  const hotUseful = computed(() => hotCount.value > 0 && hotCount.value < new Set(onDay.value.map(tour => tour.cardKey())).size)
 
   const filtered = computed(() => (hotOnly.value ? onDay.value.filter(isHot) : onDay.value))
 

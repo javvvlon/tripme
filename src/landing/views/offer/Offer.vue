@@ -7,7 +7,8 @@
             <Button v-if="current" size="sm" variant="ghost" icon="link" @click="share">{{ t('offerPage.share') }}</Button>
         </div>
 
-        <div v-if="current && state !== 'gone'" class="tm-offer__gallery" :style="tones" aria-hidden="true">
+        <HotelGallery v-if="current && state !== 'gone' && galleryPhotos.length" :photos="galleryPhotos" :name="current.displayName()" class="tm-offer__photos" />
+        <div v-else-if="current && state !== 'gone'" class="tm-offer__gallery" :style="tones" aria-hidden="true">
             <span class="tm-offer__tile is-main" />
             <span class="tm-offer__tile is-room" />
             <span class="tm-offer__tile is-view" />
@@ -28,6 +29,11 @@
                     <h1 class="tm-offer__title">{{ current.displayName() }}</h1>
                     <p class="tm-offer__route">{{ t('offerPage.route', { from: cityName, to: countryName }) }}</p>
                     <p class="tm-offer__stay">{{ t('offerPage.stay', { dates, nights, guests }) }}</p>
+                </section>
+
+                <section v-if="hotelCard" class="tm-offer__card" :aria-label="t('offerPage.aboutHotel')">
+                    <h2 class="tm-offer__subtitle">{{ t('offerPage.aboutHotel') }}</h2>
+                    <HotelAbout :hotel="hotelCard.about" />
                 </section>
 
                 <section v-if="isPackage" class="tm-offer__card" :aria-label="t('offerPage.flight')">
@@ -199,6 +205,8 @@ import LeadModal from '~/modules/leads/components/leadModal/LeadModal.vue'
 import Button from '~/shared/components/button/Button.vue'
 import Icon from '~/shared/components/icon/Icon.vue'
 import Spinner from '~/shared/components/spinner/Spinner.vue'
+import HotelGallery from '~/shared/components/hotelGallery/HotelGallery.vue'
+import HotelAbout from '~/shared/components/hotelAbout/HotelAbout.vue'
 import { useOfferPage } from './Offer.hooks'
 
 const { t } = useI18n()
@@ -210,6 +218,7 @@ const {
   trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
   detailsLoading, legs, hasFlights, includedItems, noInsurance,
   extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,
+  hotelCard, galleryPhotos,
 } = useOfferPage()
 </script>
 
