@@ -2924,6 +2924,112 @@
         "photoCount": "was {from}, now {to}",
         "photosEdited": "order, captions or sections",
         "pointMoved": "map pin moved"
+      },
+      "import": {
+        "open": "Import",
+        "title": "Import hotels",
+        "leads": {
+          "pick": "Upload JSON with hotel data, for example a Gemini answer. We show what will change first, and nothing is saved until you confirm.",
+          "review": "Tick the rows to import. Click a row to check its data.",
+          "done": "Import finished."
+        },
+        "templateTitle": "Template for Gemini",
+        "templateText": "Rules, fields and a sample answer. Paste the template into Gemini, add the hotel name and upload the answer here.",
+        "copyTemplate": "Copy template",
+        "templateCopied": "Template copied",
+        "copyFailed": "Couldn’t copy the template",
+        "dropTitle": "Drop JSON files here or choose them on your computer",
+        "dropNote": "Several files are fine, up to {max} hotels at a time",
+        "fileInvalid": "Doesn’t look like hotel JSON",
+        "hotels": "no hotels | {n} hotel | {n} hotels | {n} hotels",
+        "removeFile": "Remove file",
+        "pasteLabel": "Or paste JSON",
+        "pasteInvalid": "The JSON can’t be read. Check that the whole answer was copied.",
+        "found": "No hotels found | {n} hotel found | {n} hotels found | {n} hotels found",
+        "check": "Check data",
+        "checking": "Checking…",
+        "confirm": "Import | Import {n} hotel | Import {n} hotels | Import {n} hotels",
+        "importing": "Importing…",
+        "again": "Upload more",
+        "close": "Close",
+        "back": "Another file",
+        "counts": {
+          "create": "New",
+          "update": "Update a card",
+          "invalid": "With errors"
+        },
+        "overwrite": "Overwrite filled fields",
+        "overwriteNote": "No differences from the cards | {n} hotel differs from its card. Unticked, we only fill empty fields. | {n} hotels differ from their cards. Unticked, we only fill empty fields. | {n} hotels differ from their cards. Unticked, we only fill empty fields.",
+        "pickAll": "Select all",
+        "pickRow": "Import {name}",
+        "columns": {
+          "hotel": "Hotel",
+          "action": "What happens",
+          "data": "Data",
+          "notes": "Notes",
+          "more": "Details",
+          "result": "Result"
+        },
+        "noName": "No name",
+        "actions": {
+          "create": "New card",
+          "update": "Updates",
+          "invalid": "Won’t be imported"
+        },
+        "similarHint": "A similar card exists",
+        "fields": "no fields | {n} field | {n} fields | {n} fields",
+        "nothingNew": "Nothing new",
+        "willKeep": "all empty | {n} more field already filled, kept | {n} more fields already filled, kept | {n} more fields already filled, kept",
+        "willOverwrite": "no overwrites | overwrites {n} field | overwrites {n} fields | overwrites {n} fields",
+        "details": "Show data",
+        "similarText": "Looks like our card «{name}», {place}. It may be the same hotel.",
+        "openCard": "Open card",
+        "asNew": "Create new",
+        "asSimilar": "Update the similar one",
+        "keepOld": "kept as is",
+        "nothingNewLong": "The card already has all this data.",
+        "draftNote": "New cards are saved as drafts. Add photos and publish them from the card.",
+        "doneCounts": {
+          "created": "Created",
+          "updated": "Updated",
+          "unchanged": "Unchanged",
+          "failed": "Failed"
+        },
+        "results": {
+          "created": "Created",
+          "updated": "Updated",
+          "unchanged": "Unchanged"
+        },
+        "failures": {
+          "invalid": "Row has errors, skipped",
+          "exists": "This card already exists, skipped",
+          "gone": "Card not found",
+          "conflict": "The card changed during the check: {fields}. Check the file again.",
+          "error": "Couldn’t save"
+        },
+        "errors": {
+          "no_file": "No file received",
+          "bad_json": "The file can’t be read as hotel JSON",
+          "empty": "No hotels in the file",
+          "too_many": "Up to {max} hotels at a time. Split the file.",
+          "expired": "The check expired. Press «Check data» again."
+        },
+        "previewFailed": "Couldn’t check the data",
+        "commitFailed": "Couldn’t import",
+        "notes": {
+          "unknown_fields": "Unknown fields skipped: {list}",
+          "dropped": "{field}: {list} skipped",
+          "invalid": "{field}: invalid value «{list}»",
+          "clipped": "{field}: text is too long, will be trimmed",
+          "photos_ignored": "Photos aren’t imported, add them in the card",
+          "archived": "The card is archived",
+          "not_object": "Row doesn’t look like a hotel",
+          "bad_id": "Invalid id: {list}",
+          "bad_country": "Country not recognised: {list}",
+          "no_name": "No name",
+          "no_country": "No country",
+          "duplicate": "Repeats row {row}"
+        }
       }
     }
   },

@@ -22,10 +22,20 @@
         transition: background .12s, border-color .12s, color .12s;
     }
 
-    input:checked + &__box {
+    input:checked + &__box,
+    &__box.is-mixed {
         background: var(--tm-brand-primary);
         border-color: var(--tm-brand-primary);
         color: var(--tm-common-white);
+    }
+
+    &.is-bare {
+        padding: 0;
+    }
+
+    &.is-disabled {
+        cursor: not-allowed;
+        opacity: .45;
     }
 
     input:focus-visible + &__box {
@@ -34,7 +44,7 @@
     }
 
     &__label { color: var(--tm-ink-2); }
-    &:hover &__label { color: var(--tm-ink-1); }
+    &:hover:not(.is-disabled) &__label { color: var(--tm-ink-1); }
 
     &__count {
         margin-left: auto;

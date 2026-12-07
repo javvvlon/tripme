@@ -2,7 +2,10 @@
     <div class="tm-cms-hotels">
         <div class="tm-cms-hotels__head">
             <SectionHead :level="1" :title="t('cms.hotels.title')" :sub="t('cms.hotels.lead')" />
-            <Button size="md" icon="plus" @click="open">{{ t('cms.hotels.create') }}</Button>
+            <div class="tm-cms-hotels__head-actions">
+                <Button size="md" variant="secondary" icon="upload" @click="importing = true">{{ t('cms.hotels.import.open') }}</Button>
+                <Button size="md" icon="plus" @click="open">{{ t('cms.hotels.create') }}</Button>
+            </div>
         </div>
 
         <section v-if="stats" class="tm-cms-hotels__facts" :aria-label="t('cms.hotels.facts')">
@@ -123,6 +126,8 @@
             <SelectMenu v-model="draft.stars" :options="starOptions" :label="t('cms.hotels.fields.stars')" />
             <Input v-model="draft.resort" :label="t('cms.hotels.fields.resort')" />
         </Modal>
+
+        <HotelImport v-model="importing" :options="importOptions" @done="imported" />
     </div>
 </template>
 
@@ -131,6 +136,7 @@ import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSk
 import Modal from '~/shared/components/modal/Modal.vue'
 import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
+import HotelImport from '~/modules/hotels/components/hotelImport/HotelImport.vue'
 import { formatDate } from '~/shared/helpers/format-date'
 import { useHotels } from './Hotels.hooks'
 import { STAR_OPTIONS } from './Hotels.config'
@@ -142,6 +148,7 @@ const {
     query, country, rows, total, pages, countries, status, stats, options,
     page, perPage, setPage, setPerPage,
     creating, busy, error, draft, canCreate, open, submit, go,
+    importing, importOptions, imported,
 } = useHotels()
 
 const changedAt = (value: string) => formatDate(value, locale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })

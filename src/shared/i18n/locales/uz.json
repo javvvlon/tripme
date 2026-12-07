@@ -2924,6 +2924,112 @@
         "photoCount": "{from} edi, {to} bo‘ldi",
         "photosEdited": "tartib, izohlar yoki bo‘limlar",
         "pointMoved": "xaritadagi nuqta o‘zgardi"
+      },
+      "import": {
+        "open": "Import",
+        "title": "Mehmonxonalarni import qilish",
+        "leads": {
+          "pick": "Mehmonxonalar ma’lumoti bilan JSON yuklang, masalan Gemini javobini. Avval nima o‘zgarishini ko‘rsatamiz. Tasdiqlamaguningizcha hech narsa saqlanmaydi.",
+          "review": "Import qilinadigan qatorlarni belgilang. Ma’lumotni tekshirish uchun qatorni bosing.",
+          "done": "Import tugadi."
+        },
+        "templateTitle": "Gemini uchun shablon",
+        "templateText": "Qoidalar, maydonlar va javob namunasi. Shablonni Gemini’ga qo‘ying, mehmonxona nomini yozing va javobni shu yerga yuklang.",
+        "copyTemplate": "Shablonni nusxalash",
+        "templateCopied": "Shablon nusxalandi",
+        "copyFailed": "Shablonni nusxalab bo‘lmadi",
+        "dropTitle": "JSON fayllarni shu yerga tashlang yoki kompyuterdan tanlang",
+        "dropNote": "Bir nechta fayl mumkin, bir martada {max} tagacha mehmonxona",
+        "fileInvalid": "Mehmonxonalar JSON’iga o‘xshamaydi",
+        "hotels": "mehmonxona yo‘q | {n} ta mehmonxona | {n} ta mehmonxona | {n} ta mehmonxona",
+        "removeFile": "Faylni olib tashlash",
+        "pasteLabel": "Yoki JSON’ni qo‘ying",
+        "pasteInvalid": "JSON o‘qilmadi. Javob to‘liq nusxalanganini tekshiring.",
+        "found": "Mehmonxona topilmadi | {n} ta mehmonxona topildi | {n} ta mehmonxona topildi | {n} ta mehmonxona topildi",
+        "check": "Ma’lumotni tekshirish",
+        "checking": "Tekshiryapmiz…",
+        "confirm": "Import qilish | {n} ta mehmonxonani import qilish | {n} ta mehmonxonani import qilish | {n} ta mehmonxonani import qilish",
+        "importing": "Import qilyapmiz…",
+        "again": "Yana yuklash",
+        "close": "Yopish",
+        "back": "Boshqa fayl",
+        "counts": {
+          "create": "Yangi",
+          "update": "Kartochkani yangilaydi",
+          "invalid": "Xatolar bilan"
+        },
+        "overwrite": "To‘ldirilgan maydonlarni qayta yozish",
+        "overwriteNote": "Kartochkalar bilan farq yo‘q | {n} ta mehmonxonada ma’lumot kartochkadan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz.",
+        "pickAll": "Hammasini tanlash",
+        "pickRow": "{name} import qilinsin",
+        "columns": {
+          "hotel": "Mehmonxona",
+          "action": "Nima bo‘ladi",
+          "data": "Ma’lumot",
+          "notes": "Izohlar",
+          "more": "Batafsil",
+          "result": "Natija"
+        },
+        "noName": "Nomsiz",
+        "actions": {
+          "create": "Yangi kartochka",
+          "update": "Yangilaydi",
+          "invalid": "Import qilinmaydi"
+        },
+        "similarHint": "O‘xshash kartochka bor",
+        "fields": "maydon yo‘q | {n} ta maydon | {n} ta maydon | {n} ta maydon",
+        "nothingNew": "Yangi narsa yo‘q",
+        "willKeep": "hammasi bo‘sh | yana {n} ta maydon to‘ldirilgan, qoldiramiz | yana {n} ta maydon to‘ldirilgan, qoldiramiz | yana {n} ta maydon to‘ldirilgan, qoldiramiz",
+        "willOverwrite": "qayta yozish yo‘q | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi",
+        "details": "Ma’lumotni ko‘rsatish",
+        "similarText": "Bizning «{name}» kartochkamizga o‘xshaydi, {place}. Ehtimol, bu o‘sha mehmonxona.",
+        "openCard": "Kartochkani ochish",
+        "asNew": "Yangisini yaratish",
+        "asSimilar": "O‘xshashini yangilash",
+        "keepOld": "o‘zgarishsiz qoladi",
+        "nothingNewLong": "Kartochkada bu ma’lumotlarning hammasi bor.",
+        "draftNote": "Yangi kartochkalar qoralama sifatida saqlandi. Rasmlarni qo‘shing va kartochkada e’lon qiling.",
+        "doneCounts": {
+          "created": "Yaratildi",
+          "updated": "Yangilandi",
+          "unchanged": "O‘zgarishsiz",
+          "failed": "Xatolar"
+        },
+        "results": {
+          "created": "Yaratildi",
+          "updated": "Yangilandi",
+          "unchanged": "O‘zgarishsiz"
+        },
+        "failures": {
+          "invalid": "Qatorda xatolar bor, o‘tkazib yuborildi",
+          "exists": "Bunday kartochka allaqachon bor, o‘tkazib yuborildi",
+          "gone": "Kartochka topilmadi",
+          "conflict": "Tekshiruv vaqtida kartochka o‘zgartirildi: {fields}. Faylni yana tekshiring.",
+          "error": "Saqlab bo‘lmadi"
+        },
+        "errors": {
+          "no_file": "Fayl kelmadi",
+          "bad_json": "Fayl mehmonxonalar JSON’i sifatida o‘qilmadi",
+          "empty": "Faylda mehmonxona yo‘q",
+          "too_many": "Bir martada {max} tagacha mehmonxona mumkin. Faylni bo‘laklarga ajrating.",
+          "expired": "Tekshiruv eskirdi. «Ma’lumotni tekshirish» tugmasini yana bosing."
+        },
+        "previewFailed": "Ma’lumotni tekshirib bo‘lmadi",
+        "commitFailed": "Import qilib bo‘lmadi",
+        "notes": {
+          "unknown_fields": "Noma’lum maydonlar o‘tkazib yuboriladi: {list}",
+          "dropped": "{field}: {list} o‘tkazib yuboriladi",
+          "invalid": "{field}: noto‘g‘ri qiymat «{list}»",
+          "clipped": "{field}: matn me’yordan uzun, qisqartiramiz",
+          "photos_ignored": "Rasmlar import qilinmaydi, ular kartochkada qo‘shiladi",
+          "archived": "Kartochka arxivda",
+          "not_object": "Qator mehmonxonaga o‘xshamaydi",
+          "bad_id": "Noto‘g‘ri id: {list}",
+          "bad_country": "Davlat aniqlanmadi: {list}",
+          "no_name": "Nomi yo‘q",
+          "no_country": "Davlati yo‘q",
+          "duplicate": "{row}-qatorni takrorlaydi"
+        }
       }
     }
   },

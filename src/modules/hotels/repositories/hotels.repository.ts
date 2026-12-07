@@ -1,10 +1,12 @@
 import { HotelCard, HotelRow, conflictOf, eventOf, publicViewOf, statsOf } from '../models/Hotel'
 import { SupplierHotel } from '../models/SupplierHotel'
-import { HotelCreateIntention, HotelIntention } from '../intentions/hotel'
+import { HotelCreateIntention, HotelImportIntention, HotelIntention } from '../intentions/hotel'
+import { importPreviewOf, importSummaryOf } from '../models/HotelImport'
 import type { IHotelCard, IHotelConflict, IHotelPublicView } from '../models/Hotel'
 import type {
   IAmenityDef, ICountry, IHotelConflictRaw, IHotelDraft, IHotelEvent, IHotelEventRaw, IHotelOptionsRaw, IHotelPage, IHotelPageRaw, IHotelPublicRaw, IHotelRaw, IHotelStats,
-  IHotelStatsRaw, IMatchDetail, IMatchDetailRaw, IMatchPage, IMatchPageRaw, MatchState,
+  IHotelStatsRaw, IImportCommit, IImportPreview, IImportPreviewRaw, IImportSummary, IImportSummaryRaw, IMatchDetail, IMatchDetailRaw, IMatchPage,
+  IMatchPageRaw, MatchState,
 } from '../contracts/hotels'
 import type { AnyObject } from '~/shared/contracts/data'
 import type { IPageQuery } from '~/shared/contracts/pagination'
@@ -112,5 +114,25 @@ export const useHotelsRepository = () => {
   const published = async (id: string, locale: string): Promise<IHotelPublicView> =>
     publicViewOf((await http.call<IHotelPublicRaw>('Hotels', 'hotel', { id })).data, locale)
 
-  return { page, search, stats, options, create, one, update, conflictIn, act, history, upload, unlink, queue, match, link, decide, skip, createFromSupplier, published }
+  const importPreview = async (hotels: unknown[]): Promise<IImportPreview> => {
+    const body = new FormData()
+
+    body.append('file', new Blob([JSON.stringify({ hotels })], { type: 'application/json' }), 'hotels.json')
+
+    return importPreviewOf((await http.call<IImportPreviewRaw>('Hotels', 'importPreview', {}, body)).data)
+  }
+
+  const importCommit = async (input: IImportCommit): Promise<IImportSummary> =>
+    importSummaryOf((await http.call<IImportSummaryRaw>('Hotels', 'importCommit', {}, new HotelImportIntention().toRequest(input) as AnyObject)).data)
+
+  const importFailure = (caught: unknown): { code: string, max?: number } | null => {
+    const data = (caught as { data?: { code?: unknown, max?: unknown } } | null)?.data
+
+    return typeof data?.code === 'string' ? { code: data.code, max: typeof data.max === 'number' ? data.max : undefined } : null
+  }
+
+  return {
+    page, search, stats, options, create, one, update, conflictIn, act, history, upload, unlink, queue, match, link, decide, skip, createFromSupplier, published,
+    importPreview, importCommit, importFailure,
+  }
 }

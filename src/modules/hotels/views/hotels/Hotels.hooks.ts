@@ -79,9 +79,16 @@ export const useHotels = () => {
 
   const go = (id: string) => navigateTo(localePath(`/app/hotels/${id}`))
 
+  const importing = ref(false)
+
+  const importOptions = computed(() => ({ amenities: options.value?.amenities ?? [], countries: options.value?.countries ?? [] }))
+
+  const imported = () => refreshNuxtData(['cms:hotels', 'cms:hotels:stats'])
+
   return {
     query, country, rows, total, pages, countries, status, stats, options,
     page, perPage, setPage, setPerPage,
     creating, busy, error, draft, canCreate, open, submit, go,
+    importing, importOptions, imported,
   }
 }

@@ -1,5 +1,5 @@
 import { HOTEL_LOCALES } from '../contracts/hotels'
-import type { IHotelDraft } from '../contracts/hotels'
+import type { IHotelDraft, IImportCommit } from '../contracts/hotels'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -58,6 +58,16 @@ export class HotelCreateIntention {
       country: draft.country,
       stars: draft.stars,
       resort: draft.resort.trim(),
+    }
+  }
+}
+
+export class HotelImportIntention {
+  toRequest(input: IImportCommit) {
+    return {
+      token: input.token,
+      overwrite: input.overwrite,
+      rows: input.rows.map(row => (row.similar ? { index: row.index, as: 'similar' } : { index: row.index })),
     }
   }
 }

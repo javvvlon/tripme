@@ -1,8 +1,10 @@
 <template>
-    <label class="tm-checkbox">
-        <input v-model="model" type="checkbox" class="sr-only">
-        <span class="tm-checkbox__box"><Icon name="check" :size="13" :stroke="2.6" /></span>
-        <span class="tm-checkbox__label">{{ label }}</span>
+    <label class="tm-checkbox" :class="{ 'is-disabled': disabled, 'is-bare': hideLabel }">
+        <input v-model="model" type="checkbox" class="sr-only" :indeterminate="indeterminate" :disabled="disabled">
+        <span class="tm-checkbox__box" :class="{ 'is-mixed': indeterminate && !model }">
+            <Icon :name="indeterminate && !model ? 'minus' : 'check'" :size="13" :stroke="2.6" />
+        </span>
+        <span class="tm-checkbox__label" :class="{ 'sr-only': hideLabel }">{{ label }}</span>
         <span v-if="count !== undefined" class="tm-checkbox__count">{{ count }}</span>
     </label>
 </template>

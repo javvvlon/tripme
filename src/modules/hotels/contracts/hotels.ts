@@ -441,3 +441,139 @@ export interface IHotelConflictRaw {
   updated_at: string
   card: IHotelRaw
 }
+
+export const IMPORT_MAX_ROWS = 300
+
+export type ImportAction = 'create' | 'update' | 'invalid'
+
+export type ImportResultStatus = 'created' | 'updated' | 'unchanged' | 'failed'
+
+export interface IImportNote {
+  code: string
+  field?: string
+  values?: string[]
+  row?: number
+}
+
+export interface IImportChange {
+  field: string
+  from: unknown
+  to: unknown
+  overwrite: boolean
+}
+
+export interface IImportTargetRaw {
+  id: string
+  name: string
+  stars: number | null
+  resort: string
+  country_label: string
+  status: HotelStatus
+  archived: boolean
+}
+
+export interface IImportSimilarRaw extends IImportTargetRaw {
+  score: number
+  changes: IImportChange[]
+}
+
+export interface IImportRowRaw {
+  index: number
+  name: string
+  stars: number | null
+  kind: HotelKind | null
+  resort: string
+  country: string
+  country_label: string
+  action: ImportAction
+  target: IImportTargetRaw | null
+  similar: IImportSimilarRaw | null
+  changes: IImportChange[]
+  locales: string[]
+  warnings: IImportNote[]
+  errors: IImportNote[]
+}
+
+export interface IImportPreviewRaw {
+  token: string
+  expires_at: string
+  rows: IImportRowRaw[]
+}
+
+export interface IImportResultRaw {
+  index: number
+  status: ImportResultStatus
+  hotel_id: string | null
+  name: string
+  code?: string
+  fields?: string[]
+}
+
+export interface IImportSummaryRaw {
+  results: IImportResultRaw[]
+  created: number
+  updated: number
+  unchanged: number
+  failed: number
+}
+
+export interface IImportTarget {
+  id: string
+  name: string
+  stars: number | null
+  resort: string
+  countryLabel: string
+  status: HotelStatus
+  archived: boolean
+}
+
+export interface IImportSimilar extends IImportTarget {
+  score: number
+  changes: IImportChange[]
+}
+
+export interface IImportRow {
+  index: number
+  name: string
+  stars: number | null
+  kind: HotelKind | null
+  resort: string
+  country: string
+  countryLabel: string
+  action: ImportAction
+  target: IImportTarget | null
+  similar: IImportSimilar | null
+  changes: IImportChange[]
+  locales: string[]
+  warnings: IImportNote[]
+  errors: IImportNote[]
+}
+
+export interface IImportPreview {
+  token: string
+  expiresAt: string
+  rows: IImportRow[]
+}
+
+export interface IImportResult {
+  index: number
+  status: ImportResultStatus
+  hotelId: string | null
+  name: string
+  code: string
+  fields: string[]
+}
+
+export interface IImportSummary {
+  results: IImportResult[]
+  created: number
+  updated: number
+  unchanged: number
+  failed: number
+}
+
+export interface IImportCommit {
+  token: string
+  rows: Array<{ index: number, similar: boolean }>
+  overwrite: boolean
+}

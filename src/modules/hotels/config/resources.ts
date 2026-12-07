@@ -22,6 +22,8 @@ export const resource: IResource = {
     history: { url: 'cms/hotels/:id/history', method: 'GET' },
     upload: { url: 'cms/hotels/:id/upload', method: 'POST' },
     unlink: { url: 'cms/hotels/:id/suppliers/:row/unlink', method: 'POST' },
+    importPreview: { url: 'cms/hotels/import/preview', method: 'POST' },
+    importCommit: { url: 'cms/hotels/import', method: 'POST' },
 
     queue: { url: 'cms/hotels/matching', method: 'GET', params: ['state', 'q', 'country', 'page', 'per_page'] },
     match: { url: 'cms/hotels/matching/:id', method: 'GET' },
