@@ -57,6 +57,7 @@ export interface IOfferCheck {
   state: OfferState
   previous: number | null
   checkedAt: string | null
+  replaced: boolean
 }
 
 export interface IOfferFlight {
@@ -103,6 +104,7 @@ interface IOfferCheckRaw {
   state: OfferState
   previous: number | null
   checkedAt: string | null
+  replaced?: boolean
 }
 
 interface ISearchResponseRaw {
@@ -248,6 +250,7 @@ export const useToursRepository = () => {
       state: raw.state,
       previous: raw.previous ?? null,
       checkedAt: raw.checkedAt ?? null,
+      replaced: raw.replaced === true,
     }
   }
 

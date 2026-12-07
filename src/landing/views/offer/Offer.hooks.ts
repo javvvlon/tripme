@@ -141,6 +141,12 @@ export const useOfferPage = () => {
   const price = computed(() => (current.value ? tourPrice.main(current.value) : ''))
   const oldPrice = computed(() =>
     state.value === 'changed' && data.value?.previous && selectedId.value === offerId ? tourPrice.sum(data.value.previous) : '')
+  const replaced = computed(() => Boolean(data.value?.replaced) && selectedId.value === offerId)
+  const replacedNote = computed(() => {
+    if (!replaced.value) return ''
+
+    return oldPrice.value ? t('offerPage.replaced') : t('offerPage.replacedSame')
+  })
   const perPerson = computed(() => {
     const tour = current.value
     const people = tour ? tour.get('adults') + tour.get('children') : 0
@@ -336,7 +342,7 @@ export const useOfferPage = () => {
   return {
     data, loading, refresh, state, current, rooms, meals, choose, isPackage,
     tones, cityName, countryName, guests, nights, dates, departure, returning,
-    price, oldPrice, perPerson, checkedTime, searchLink, back, share,
+    price, oldPrice, replaced, replacedNote, perPerson, checkedTime, searchLink, back, share,
     trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
     detailsLoading, legs, hasFlights, includedItems, noInsurance,
     extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,

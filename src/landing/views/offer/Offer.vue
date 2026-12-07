@@ -128,7 +128,8 @@
             </div>
 
             <aside class="tm-offer__price" :aria-label="t('offerPage.cta')">
-                <p v-if="oldPrice" class="tm-offer__changed">{{ t('offerPage.changed') }}</p>
+                <p v-if="replacedNote" class="tm-offer__changed">{{ replacedNote }}</p>
+                <p v-else-if="oldPrice" class="tm-offer__changed">{{ t('offerPage.changed') }}</p>
                 <span class="tm-offer__price-label">{{ t('offerPage.total', { nights, guests }) }}</span>
                 <span v-if="oldPrice" class="tm-offer__price-old">{{ oldPrice }}</span>
                 <strong class="tm-offer__price-value">{{ price }}</strong>
@@ -164,7 +165,8 @@
             <div class="tm-offer__dock">
                 <span class="tm-offer__dock-price">
                     <strong>{{ price }}</strong>
-                    <small v-if="oldPrice" class="is-changed">{{ t('offerPage.changedShort') }}</small>
+                    <small v-if="replaced" class="is-changed">{{ t('offerPage.replacedShort') }}</small>
+                    <small v-else-if="oldPrice" class="is-changed">{{ t('offerPage.changedShort') }}</small>
                     <small v-else>{{ nights }}, {{ guests }}</small>
                 </span>
                 <ClientOnly>
@@ -214,7 +216,7 @@ const { t } = useI18n()
 const {
   loading, refresh, state, current, rooms, meals, choose, isPackage,
   tones, cityName, countryName, guests, nights, dates, departure, returning,
-  price, oldPrice, perPerson, checkedTime, searchLink, back, share,
+  price, oldPrice, replaced, replacedNote, perPerson, checkedTime, searchLink, back, share,
   trip, summary, asking, sending, sent, request, done, mealLabel, isStaff,
   detailsLoading, legs, hasFlights, includedItems, noInsurance,
   extras, picked, toggleExtra, extrasPrice, extraDate, extraPrice, shownExtras, allExtras,
