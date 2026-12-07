@@ -29,6 +29,8 @@ const KNOWN: Array<[RegExp, string]> = [
   [/^A closed order cannot take new services$/i, 'cms.errors.guards.orderClosed'],
   [/^Pick a tour for the lead before creating an order$/i, 'cms.leads.orderNeedsTour'],
   [/^Restore the lead before creating an order$/i, 'cms.archive.restoreFirst'],
+  [/^Only archived records can be deleted$/i, 'cms.archive.delete.notArchived'],
+  [/^Records with payments cannot be deleted$/i, 'cms.archive.delete.hasPayments'],
   [/^The service cannot end before it starts$/i, 'cms.errors.guards.serviceDates'],
   [/^Only a manager records money paid to suppliers$/i, 'cms.errors.guards.supplierPaymentForbidden'],
   [/^A payment cannot be dated in the future$/i, 'cms.errors.guards.futurePayment'],

@@ -46,5 +46,9 @@ export const useTasksRepository = () => {
 
   const restore = async (id: string): Promise<ITask> => (await http.call<ITask>('Tasks', 'restore', { id })).data
 
-  return { list, summary, one, create, update, comment, archive, restore }
+  const remove = async (id: string): Promise<void> => {
+    await http.call('Tasks', 'remove', { id })
+  }
+
+  return { list, summary, one, create, update, comment, archive, restore, remove }
 }

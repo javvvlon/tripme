@@ -43,6 +43,7 @@
                         </button>
                         <span v-else class="tm-cms-leads__sort">{{ t(column.label) }}</span>
                     </th>
+                    <th v-if="archived" scope="col" class="is-remove"><span class="sr-only">{{ t('cms.archive.delete.action') }}</span></th>
                 </tr>
             </thead>
 
@@ -104,6 +105,10 @@
                             <span class="tm-cms-leads__owner-name">{{ lead.manager_id === me ? t('cms.ownership.you') : lead.manager_name || '—' }}</span>
                         </span>
                     </td>
+
+                    <td v-if="archived" class="is-remove" @click.stop>
+                        <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === lead.uuid" @click="removeLead(lead)" />
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -124,6 +129,7 @@ import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import ManualLeadModal from '~/modules/leads/components/manualLeadModal/ManualLeadModal.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
 import Tabs from '~/shared/components/tabs/Tabs.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import { useLeads } from './Leads.hooks'
 import { COLUMNS } from './Leads.config'
 import type { ILeadRaw, LeadStatus } from '~/modules/leads/contracts/leads'
@@ -134,7 +140,7 @@ const localePath = useLocalePath()
 const creating = ref(false)
 
 const {
-    leads, status, archived, query, sort, direction,
+    leads, status, archived, query, sort, direction, removing, removeLead,
     elevated, me, tab, tabs, person, personOptions, taking, takeLead,
     rowOptions, counts, sortBy, change, refresh,
     page, pages, total, perPage, setPage, setPerPage,

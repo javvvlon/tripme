@@ -135,8 +135,6 @@ import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
 import { useWebPush } from '~/modules/messages/hooks/use-web-push'
 import { BRAND_NAME } from '~/shared/config/brand'
 import { useLeadsRepository } from '~/modules/leads/repositories'
-import { useHotelsRepository } from '~/modules/hotels/repositories'
-import { HOTEL_ROLES } from '~/modules/hotels/contracts/hotels'
 import { AI_NODE, CMS_NAVIGATION, OPEN_GROUPS } from '~/modules/content/config/navigation'
 import { findNavTrail } from '~/shared/helpers/navigation'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
@@ -228,7 +226,6 @@ const toggleCollapsed = () => {
 }
 
 const { page: leadsPage } = useLeadsRepository()
-const { stats: hotelStats } = useHotelsRepository()
 
 const newLeads = ref(0)
 const unreadMessages = ref(0)
@@ -243,12 +240,9 @@ onMounted(() => {
   watch(() => user.value?.get('id') ?? '', (id) => { if (id) void webPush.start(id) }, { immediate: true })
 })
 
-const pendingHotels = ref(0)
-
 const badgeOf = (node: INavNode): number | null => {
   if (node.key === 'leads' && newLeads.value) return newLeads.value
   if (node.key === 'messages' && unreadMessages.value) return unreadMessages.value
-  if (node.key === 'hotels' && pendingHotels.value) return pendingHotels.value
 
   return null
 }
@@ -264,10 +258,6 @@ const countNewLeads = async () => {
   }
 
   unreadMessages.value = await inboxUnread().catch(() => 0)
-
-  pendingHotels.value = HOTEL_ROLES.includes(role.value as typeof HOTEL_ROLES[number])
-    ? await hotelStats().then(stats => stats.pending).catch(() => pendingHotels.value)
-    : 0
 }
 
 watch(() => route.path, () => void countNewLeads())

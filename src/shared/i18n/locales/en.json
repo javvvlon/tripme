@@ -1887,9 +1887,26 @@
         "restored": "Restored from the archive"
       },
       "leadsTitle": "Lead archive",
-      "leadsLead": "Leads taken out of work. Open one to restore it.",
+      "leadsLead": "Leads taken out of work. Open one to restore it, or delete it for good.",
       "ordersTitle": "Order archive",
-      "ordersLead": "Orders taken out of work. Open one to restore it."
+      "ordersLead": "Orders taken out of work. Open one to restore it, or delete it for good.",
+      "delete": {
+        "action": "Delete forever",
+        "title": "Delete forever?",
+        "confirm": "Delete",
+        "done": "Deleted",
+        "notArchived": "Only archived records can be deleted",
+        "hasPayments": "Can’t delete: the order has payments",
+        "texts": {
+          "lead": "The lead, its orders, documents and history will be deleted for good. A lead with paid orders can’t be deleted.",
+          "order": "The order, its services, documents and history will be deleted for good. An order with payments can’t be deleted.",
+          "task": "The task, its archived subtasks and comments will be deleted for good.",
+          "note": "The note and its read receipts will be deleted for good.",
+          "selection": "The selection will be deleted for good.",
+          "staff": "The employee’s account and login will be deleted. Their tasks, notes and history stay, signed as a deleted employee.",
+          "hotel": "The card and its history will be deleted. Linked operator hotels go back to the matching queue."
+        }
+      }
     },
     "more": "More actions",
     "work": {

@@ -19,6 +19,7 @@ export const resource: IResource = {
     unpublish: { url: 'cms/hotels/:id/unpublish', method: 'POST' },
     archive: { url: 'cms/hotels/:id/archive', method: 'POST' },
     restore: { url: 'cms/hotels/:id/restore', method: 'POST' },
+    remove: { url: 'cms/hotels/:id', method: 'DELETE' },
     history: { url: 'cms/hotels/:id/history', method: 'GET' },
     upload: { url: 'cms/hotels/:id/upload', method: 'POST' },
     unlink: { url: 'cms/hotels/:id/suppliers/:row/unlink', method: 'POST' },

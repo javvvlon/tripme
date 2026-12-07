@@ -36,6 +36,7 @@
                     <th scope="col" class="is-price"><span class="tm-cms-orders__head">{{ t('cms.orders.columns.sum') }}</span></th>
                     <th scope="col" class="is-status"><span class="tm-cms-orders__head">{{ t('cms.orders.columns.status') }}</span></th>
                     <th scope="col" class="is-owner"><span class="tm-cms-orders__head">{{ t('cms.ownership.column') }}</span></th>
+                    <th v-if="archived" scope="col" class="is-remove"><span class="sr-only">{{ t('cms.archive.delete.action') }}</span></th>
                 </tr>
             </thead>
 
@@ -85,6 +86,10 @@
                         </span>
                         <span v-else class="tm-cms-orders__line is-faint">{{ t('cms.orders.queues.none') }}</span>
                     </td>
+
+                    <td v-if="archived" class="is-remove" @click.stop>
+                        <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === order.uuid" @click="removeOrder(order)" />
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -103,6 +108,7 @@ import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
 import Tabs from '~/shared/components/tabs/Tabs.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import { useOrders } from './Orders.hooks'
 import type { IOrderRaw } from '~/modules/leads/contracts/leads'
 
@@ -110,7 +116,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const {
-  orders, status, query, filter, filterOptions, counts, archived,
+  orders, status, query, filter, filterOptions, counts, archived, removing, removeOrder,
   elevated, me, tab, tabs, person, personOptions,
   page, pages, total, perPage, setPage, setPerPage,
 } = useOrders()

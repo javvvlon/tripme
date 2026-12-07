@@ -40,10 +40,10 @@
                 <span class="is-state">{{ t('cms.tasks.notes.columns.status') }}</span>
             </div>
 
+            <div v-for="note in notes" :key="note.uuid" class="tm-register__item">
             <NuxtLink
-                v-for="note in notes" :key="note.uuid"
                 :to="localePath(`/app/tasks/notes/${note.uuid}`)"
-                class="tm-register__row" :class="[`is-${note.kind}`, { 'is-faded': note.archived_at || note.superseded_by, 'is-mine': note.acks?.mine === 'pending' }]"
+                class="tm-register__row" :class="[`is-${note.kind}`, { 'is-faded': note.archived_at || note.superseded_by, 'is-mine': note.acks?.mine === 'pending', 'is-removable': removable(note) }]"
             >
                 <span class="tm-register__rule" aria-hidden="true" />
                 <span class="tm-register__key">{{ note.key }}</span>
@@ -68,6 +68,13 @@
                     <span v-else class="tm-register__dash">—</span>
                 </span>
             </NuxtLink>
+            <DeleteButton
+                v-if="removable(note)"
+                :label="t('cms.archive.delete.action')" :busy="removing === note.uuid"
+                class="tm-register__remove"
+                @click="removeNote(note)"
+            />
+            </div>
         </div>
     </div>
 </template>
@@ -77,6 +84,7 @@ import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSk
 import TaskAvatar from '~/modules/tasks/components/taskAvatar/TaskAvatar.vue'
 import Tooltip from '~/shared/components/tooltip/Tooltip.vue'
 import NoteStamp from '~/modules/tasks/components/noteStamp/NoteStamp.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import { noteTone, registerDate } from '~/modules/tasks/helpers'
 import { useNoteComposer } from '~/modules/tasks/hooks/use-note-composer'
 import { useNotes } from './Notes.hooks'
@@ -86,7 +94,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { start } = useNoteComposer()
 
-const { FILTERS, filter, query, search, notes, status } = useNotes()
+const { FILTERS, filter, query, search, notes, status, removing, removable, removeNote } = useNotes()
 
 const filterItems = computed(() => FILTERS.map(value => ({ value, label: t(`cms.tasks.notes.filters.${value}`) })))
 

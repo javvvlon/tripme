@@ -11,7 +11,8 @@ const FILTERS: NoteFilter[] = ['all', 'note', 'decision', 'directive', 'archive'
 export const useNotes = () => {
   const route = useRoute()
   const router = useRouter()
-  const { list } = useNotesRepository()
+  const { list, remove: deleteNote } = useNotesRepository()
+  const { removing, remove } = useArchiveRemoval()
 
   const filter = computed<NoteFilter>({
     get: () => {
@@ -32,11 +33,17 @@ export const useNotes = () => {
     timer = setTimeout(() => { search.value = value.trim() }, SEARCH_DELAY_MS)
   })
 
-  const { data: notes, status } = useAsyncData(
+  const { data: notes, status, refresh } = useAsyncData(
     'notes:list',
     () => list(filter.value, search.value),
     { default: () => [] as INote[], watch: [filter, search] },
   )
 
-  return { FILTERS, filter, query, search, notes, status }
+  const removable = (note: INote): boolean => filter.value === 'archive' && Boolean(note.archived_at)
+
+  const removeNote = async (note: INote) => {
+    if (await remove('note', note.uuid, `${note.key} · ${note.title}`, () => deleteNote(note.uuid))) await refresh()
+  }
+
+  return { FILTERS, filter, query, search, notes, status, removing, removable, removeNote }
 }

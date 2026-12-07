@@ -8,7 +8,8 @@ import type { IOrderRaw, ManagerFilter } from '~/modules/leads/contracts/leads'
  */
 export const useOrders = () => {
   const { t } = useI18n()
-  const { ordersPage } = useLeadsRepository()
+  const { ordersPage, removeOrder: deleteOrder } = useLeadsRepository()
+  const { removing, remove } = useArchiveRemoval()
   const { managerFilter, elevated, me, people } = useManagers('orders')
   const { page, perPage, pageQuery, setPage, setPerPage, toFirst } = usePageQuery()
 
@@ -84,8 +85,14 @@ export const useOrders = () => {
     if (timer) clearTimeout(timer)
   })
 
+  const removeOrder = async (order: IOrderRaw) => {
+    const subject = [order.traveller_name, order.ref].filter(Boolean).join(' · ')
+
+    if (await remove('order', order.uuid, subject, () => deleteOrder(order.uuid))) await refresh()
+  }
+
   return {
-    orders, status, error, query, filter, filterOptions, counts, refresh, archived,
+    orders, status, error, query, filter, filterOptions, counts, refresh, archived, removing, removeOrder,
     elevated, me, tab, tabs, person, personOptions,
     page, pages, total, perPage, setPage, setPerPage,
   }

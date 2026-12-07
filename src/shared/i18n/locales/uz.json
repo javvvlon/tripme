@@ -1887,9 +1887,26 @@
         "restored": "Arxivdan tiklandi"
       },
       "leadsTitle": "Lidlar arxivi",
-      "leadsLead": "Ishdan olingan lidlar. Tiklash uchun lidni oching.",
+      "leadsLead": "Ishdan olingan lidlar. Tiklash uchun lidni oching yoki butunlay o‘chiring.",
       "ordersTitle": "Buyurtmalar arxivi",
-      "ordersLead": "Ishdan olingan buyurtmalar. Tiklash uchun buyurtmani oching."
+      "ordersLead": "Ishdan olingan buyurtmalar. Tiklash uchun buyurtmani oching yoki butunlay o‘chiring.",
+      "delete": {
+        "action": "Butunlay o‘chirish",
+        "title": "Butunlay o‘chirilsinmi?",
+        "confirm": "O‘chirish",
+        "done": "O‘chirildi",
+        "notArchived": "Faqat arxivdan o‘chirish mumkin",
+        "hasPayments": "O‘chirib bo‘lmaydi: buyurtma bo‘yicha to‘lovlar bor",
+        "texts": {
+          "lead": "Lid, uning buyurtmalari, hujjatlari va tarixi qayta tiklanmaydigan tarzda o‘chiriladi. Buyurtmalarda to‘lov bo‘lsa, o‘chirib bo‘lmaydi.",
+          "order": "Buyurtma, uning xizmatlari, hujjatlari va tarixi qayta tiklanmaydigan tarzda o‘chiriladi. To‘lovi bor buyurtmani o‘chirib bo‘lmaydi.",
+          "task": "Vazifa, arxivdagi kichik vazifalari va izohlari qayta tiklanmaydigan tarzda o‘chiriladi.",
+          "note": "Eslatma va o‘qilganlik belgilari qayta tiklanmaydigan tarzda o‘chiriladi.",
+          "selection": "Tanlov qayta tiklanmaydigan tarzda o‘chiriladi.",
+          "staff": "Xodimning akkaunti va kirishi o‘chiriladi. Uning vazifalari, eslatmalari va tarixi «Удалённый сотрудник» nomi bilan qoladi.",
+          "hotel": "Kartochka va uning tarixi o‘chiriladi. Bog‘langan operator mehmonxonalari moslashtirish navbatiga qaytadi."
+        }
+      }
     },
     "more": "Boshqa amallar",
     "work": {

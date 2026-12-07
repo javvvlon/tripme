@@ -21,6 +21,7 @@ export const resource: IResource = {
     patchLead: { url: 'cms/leads/:id', method: 'PATCH' },
     archiveLead: { url: 'cms/leads/:id/archive', method: 'POST' },
     restoreLead: { url: 'cms/leads/:id/restore', method: 'POST' },
+    deleteLead: { url: 'cms/leads/:id', method: 'DELETE' },
 
     orders: { url: 'cms/orders', method: 'GET', params: ['q', 'status', 'manager', 'page', 'per_page', 'archived'] },
     leadOrders: { url: 'cms/leads/:id/orders', method: 'GET' },
@@ -48,5 +49,6 @@ export const resource: IResource = {
     archiveOrder: { url: 'cms/orders/:id/archive', method: 'POST' },
     orderTravellers: { url: 'cms/orders/:id/travellers', method: 'GET' },
     restoreOrder: { url: 'cms/orders/:id/restore', method: 'POST' },
+    deleteOrder: { url: 'cms/orders/:id', method: 'DELETE' },
   },
 }

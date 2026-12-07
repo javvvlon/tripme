@@ -1,5 +1,5 @@
 import { useHotelsRepository } from '~/modules/hotels/repositories'
-import type { ICountry, IHotelPage, IHotelStats } from '~/modules/hotels/contracts/hotels'
+import type { ICountry, IHotelPage, IHotelRow, IHotelStats } from '~/modules/hotels/contracts/hotels'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -85,10 +85,19 @@ export const useHotels = () => {
 
   const imported = () => refreshNuxtData(['cms:hotels', 'cms:hotels:stats'])
 
+  const { removing, remove } = useArchiveRemoval()
+
+  const hasArchived = computed(() => rows.value.some(row => row.archivedAt))
+
+  const removeHotel = async (row: IHotelRow) => {
+    if (await remove('hotel', row.id, row.name, () => repository.remove(row.id))) await imported()
+  }
+
   return {
     query, country, rows, total, pages, countries, status, stats, options,
     page, perPage, setPage, setPerPage,
     creating, busy, error, draft, canCreate, open, submit, go,
     importing, importOptions, imported,
+    removing, hasArchived, removeHotel,
   }
 }

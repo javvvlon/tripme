@@ -9,7 +9,8 @@ import type { ILeadRaw, LeadSort, LeadStatus, ManagerFilter, SortDirection } fro
 export const useLeads = () => {
   const { t } = useI18n()
   const { fail, failed, saved } = useToast()
-  const { page: leadsPage, setStatus, take } = useLeadsRepository()
+  const { page: leadsPage, setStatus, take, removeLead: deleteLead } = useLeadsRepository()
+  const { removing, remove } = useArchiveRemoval()
   const { managerFilter, elevated, me, people } = useManagers('leads')
   const { page, perPage, pageQuery, setPage, setPerPage, toFirst } = usePageQuery()
 
@@ -128,8 +129,14 @@ export const useLeads = () => {
     if (timer) clearTimeout(timer)
   })
 
+  const removeLead = async (lead: ILeadRaw) => {
+    const subject = [[lead.first_name, lead.last_name].filter(Boolean).join(' '), lead.ref].filter(Boolean).join(' · ')
+
+    if (await remove('lead', lead.uuid, subject, () => deleteLead(lead.uuid))) await refresh()
+  }
+
   return {
-    leads, status, error, query, sort, direction, archived,
+    leads, status, error, query, sort, direction, archived, removing, removeLead,
     elevated, me, tab, tabs, person, personOptions, taking, takeLead,
     rowOptions, counts, sortBy, change, refresh,
     page, pages, total, perPage, setPage, setPerPage,

@@ -11,6 +11,7 @@ export const useTeam = () => {
   const { failed, saved } = useToast()
   const { user } = useAuthSession()
   const repository = useTeamRepository()
+  const { remove: removeForGood } = useArchiveRemoval()
 
   const allowed = computed(() => user.value?.get('role') === 'ADMIN')
   const me = computed(() => user.value?.get('id') ?? '')
@@ -189,8 +190,15 @@ export const useTeam = () => {
     }
   }
 
+  async function removeMember(member: ITeamMember) {
+    if (await removeForGood('staff', member.uuid, nameOf(member), () => repository.remove(member.uuid))) await refresh()
+  }
+
   const menuFor = (member: ITeamMember) => (member.archived_at
-    ? [{ key: 'restore', label: t('cms.team.actions.restore'), icon: 'undo' }]
+    ? [
+        { key: 'restore', label: t('cms.team.actions.restore'), icon: 'undo' },
+        { key: 'delete', label: t('cms.archive.delete.action'), icon: 'trash', danger: true },
+      ]
     : [
         { key: 'reset', label: t('cms.team.actions.reset'), icon: 'shield' },
         { key: 'archive', label: t('cms.team.actions.archive'), icon: 'folder', danger: true },
@@ -200,6 +208,7 @@ export const useTeam = () => {
     if (key === 'reset') openReset(member)
     else if (key === 'archive') openArchive(member)
     else if (key === 'restore') void restore(member)
+    else if (key === 'delete') void removeMember(member)
   }
 
   return {

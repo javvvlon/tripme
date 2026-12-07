@@ -12,6 +12,7 @@ export const resource: IResource = {
     resetPassword: { url: 'team/:id/password', method: 'POST' },
     archiveMember: { url: 'team/:id/archive', method: 'POST' },
     restoreMember: { url: 'team/:id/restore', method: 'POST' },
+    removeMember: { url: 'team/:id', method: 'DELETE' },
     myWork: { url: 'me/work', method: 'GET' },
   },
 }

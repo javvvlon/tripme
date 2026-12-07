@@ -28,7 +28,11 @@ export const useTeamRepository = () => {
   const restore = async (id: string): Promise<ITeamMember> =>
     (await http.call<ITeamMember>('Team', 'restoreMember', { id })).data
 
+  const remove = async (id: string): Promise<void> => {
+    await http.call('Team', 'removeMember', { id })
+  }
+
   const myWork = async (): Promise<IMyWork> => (await http.call<IMyWork>('Team', 'myWork')).data
 
-  return { members, create, resetPassword, archive, restore, myWork }
+  return { members, create, resetPassword, archive, restore, remove, myWork }
 }

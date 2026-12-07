@@ -174,6 +174,10 @@ export const useLeadsRepository = () => {
 
   const restore = async (id: string): Promise<ILeadRaw> => (await http.call<ILeadRaw>('Leads', 'restoreLead', { id })).data
 
+  const removeLead = async (id: string): Promise<void> => {
+    await http.call('Leads', 'deleteLead', { id })
+  }
+
   const orders = async (query: { q?: string, status?: string, manager?: ManagerFilter } = {}): Promise<IOrderRaw[]> => {
     const params: Record<string, string> = {}
 
@@ -352,10 +356,14 @@ export const useLeadsRepository = () => {
 
   const restoreOrder = async (id: string): Promise<IOrderRaw> => (await http.call<IOrderRaw>('Leads', 'restoreOrder', { id })).data
 
+  const removeOrder = async (id: string): Promise<void> => {
+    await http.call('Leads', 'deleteOrder', { id })
+  }
+
   return {
-    submit, all, page, one, history, take, newRequest, related, aiSearch, staff, create, patch, setStatus, archive, restore,
+    submit, all, page, one, history, take, newRequest, related, aiSearch, staff, create, patch, setStatus, archive, restore, removeLead,
     signing, saveSigningTravellers, saveSigningTerms, sendSigning, remindSigning, withdrawSigning,
-    orders, ordersPage, ordersFor, createOrder, order, orderHistory, patchOrder, archiveOrder, restoreOrder, orderTravellers,
+    orders, ordersPage, ordersFor, createOrder, order, orderHistory, patchOrder, archiveOrder, restoreOrder, removeOrder, orderTravellers,
     orderDocuments, generateDocument, attachDocument, removeDocument, documentUrl, uploadContract, confirmItem,
     addItem, updateItem, removeItem, issueItem,
   }

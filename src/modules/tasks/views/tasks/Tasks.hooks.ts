@@ -14,7 +14,8 @@ export const useTasks = () => {
   const route = useRoute()
   const router = useRouter()
   const { failed } = useToast()
-  const { list, update } = useTasksRepository()
+  const { list, update, remove: deleteTask } = useTasksRepository()
+  const { removing, remove } = useArchiveRemoval()
   const { elevated, me, people } = useManagers()
 
   const write = (patch: Record<string, string | undefined>) => {
@@ -47,7 +48,7 @@ export const useTasks = () => {
     timer = setTimeout(() => { search.value = value.trim() }, SEARCH_DELAY_MS)
   })
 
-  const { data: tasks, status } = useAsyncData(
+  const { data: tasks, status, refresh } = useAsyncData(
     'cms:tasks',
     () => list({ q: search.value, mine: view.value === 'mine', archived: view.value === 'archive', top: !search.value }),
     { default: () => [] as ITask[], watch: [search, view] },
@@ -98,5 +99,9 @@ export const useTasks = () => {
     }
   }
 
-  return { view, query, tasks, visible, status, columns, team, selected, lateOnly, toggle, filtered, clear, move, elevated, UNASSIGNED }
+  const removeTask = async (task: ITask) => {
+    if (await remove('task', task.uuid, `${task.key} · ${task.title}`, () => deleteTask(task.uuid))) await refresh()
+  }
+
+  return { view, query, tasks, visible, status, columns, team, selected, lateOnly, toggle, filtered, clear, move, elevated, UNASSIGNED, removing, removeTask }
 }

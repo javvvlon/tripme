@@ -128,6 +128,15 @@
         background: #FFFFFF;
     }
 
+    &__item { position: relative; }
+
+    &__remove {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+    }
+
     &__row {
         --tm-kind: #525252;
 
@@ -167,6 +176,8 @@
         &.is-faded .tm-register__key { color: #737373; }
 
         &.is-mine { background: #FFF8F7; }
+
+        &.is-removable { padding-right: 56px; }
     }
 
     &__rule {

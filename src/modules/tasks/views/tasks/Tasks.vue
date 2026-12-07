@@ -95,6 +95,7 @@
                             <th scope="col" class="is-priority">{{ t('cms.tasks.columns.priority') }}</th>
                             <th scope="col" class="is-due">{{ t('cms.tasks.columns.due') }}</th>
                             <th scope="col" class="is-updated">{{ t('cms.tasks.columns.updated') }}</th>
+                            <th v-if="view === 'archive'" scope="col" class="is-remove"><span class="sr-only">{{ t('cms.archive.delete.action') }}</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -120,6 +121,9 @@
                             </td>
                             <td class="is-due" :class="{ 'is-late': task.overdue }">{{ task.due_on ? dueLabel(task.due_on, locale) : '—' }}</td>
                             <td class="is-updated">{{ shortDate(task.updated_at) }}</td>
+                            <td v-if="view === 'archive'" class="is-remove" @click.stop>
+                                <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === task.uuid" @click="removeTask(task)" />
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -134,6 +138,7 @@ import TaskCard from '~/modules/tasks/components/taskCard/TaskCard.vue'
 import TaskAvatar from '~/modules/tasks/components/taskAvatar/TaskAvatar.vue'
 import PriorityIcon from '~/modules/tasks/components/priorityIcon/PriorityIcon.vue'
 import StatusLozenge from '~/modules/tasks/components/statusLozenge/StatusLozenge.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import { dueLabel } from '~/modules/tasks/helpers'
 import { useTaskComposer } from '~/modules/tasks/hooks/use-task-composer'
 import { useTasks } from './Tasks.hooks'
@@ -143,7 +148,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { start } = useTaskComposer()
 
-const { view, query, tasks, visible, status, columns, team, selected, lateOnly, toggle, filtered, clear, move, elevated, UNASSIGNED } = useTasks()
+const { view, query, tasks, visible, status, columns, team, selected, lateOnly, toggle, filtered, clear, move, elevated, UNASSIGNED, removing, removeTask } = useTasks()
 
 const { data: summary } = useNuxtData<ITaskSummary>('tasks:summary')
 

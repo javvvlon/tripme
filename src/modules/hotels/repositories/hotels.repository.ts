@@ -73,6 +73,10 @@ export const useHotelsRepository = () => {
   const act = async (action: 'publish' | 'unpublish' | 'archive' | 'restore', id: string): Promise<IHotelCard> =>
     card((await http.call<IHotelRaw>('Hotels', action, { id }, {})).data)
 
+  const remove = async (id: string): Promise<void> => {
+    await http.call('Hotels', 'remove', { id })
+  }
+
   const history = async (id: string): Promise<IHotelEvent[]> =>
     (await http.call<IHotelEventRaw[]>('Hotels', 'history', { id })).data.map(eventOf)
 
@@ -132,7 +136,7 @@ export const useHotelsRepository = () => {
   }
 
   return {
-    page, search, stats, options, create, one, update, conflictIn, act, history, upload, unlink, queue, match, link, decide, skip, createFromSupplier, published,
+    page, search, stats, options, create, one, update, conflictIn, act, remove, history, upload, unlink, queue, match, link, decide, skip, createFromSupplier, published,
     importPreview, importCommit, importFailure,
   }
 }

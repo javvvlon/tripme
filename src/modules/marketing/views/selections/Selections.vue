@@ -34,6 +34,7 @@
                         <th scope="col" class="is-num is-leads">{{ t('cms.marketing.columns.leads') }}</th>
                         <th scope="col" class="is-author">{{ t('cms.marketing.columns.author') }}</th>
                         <th scope="col" class="is-date">{{ t('cms.marketing.columns.created') }}</th>
+                        <th v-if="scope === 'archived'" scope="col" class="is-remove"><span class="sr-only">{{ t('cms.archive.delete.action') }}</span></th>
                     </tr>
                 </thead>
 
@@ -58,6 +59,9 @@
                         </td>
                         <td class="tm-cms-ads__truncate">{{ row.author || '—' }}</td>
                         <td class="is-muted">{{ when(row.created_at) }}</td>
+                        <td v-if="scope === 'archived'" class="is-remove" @click.stop>
+                            <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === row.id" @click="removeSelection(row)" />
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -76,6 +80,7 @@
 import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSkeleton.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
 import Tabs from '~/shared/components/tabs/Tabs.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import MarketingSettings from '~/modules/marketing/components/marketingSettings/MarketingSettings.vue'
 import { useMarketingRepository } from '~/modules/marketing/repositories'
 import type { IMarketingSettings } from '~/modules/marketing/contracts/marketing'
@@ -84,7 +89,7 @@ import { useSelections } from './Selections.hooks'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-const { rows, status, query, scope, tabs, counts, page, pages, total, perPage, setPage, setPerPage } = useSelections()
+const { rows, status, query, scope, tabs, counts, page, pages, total, perPage, setPage, setPerPage, removing, removeSelection } = useSelections()
 
 const money = (value: { amount: number, currency: string }) => formatMoney({ amount: value.amount, currency: value.currency as 'USD' }, locale.value)
 

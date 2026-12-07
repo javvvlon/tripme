@@ -73,6 +73,7 @@
         .is-price { width: 160px; text-align: right; }
         .is-status { width: 150px; }
         .is-owner { width: 200px; }
+        .is-remove { width: 56px; padding-left: 0; text-align: right; }
     }
 
     &__head {
@@ -290,6 +291,7 @@
             .is-price { grid-column: 2; text-align: right; }
             .is-status { grid-column: 1; }
             .is-owner { grid-column: 2; display: flex; justify-content: flex-end; }
+            .is-remove { grid-column: 1 / -1; justify-self: end; }
         }
     }
 }

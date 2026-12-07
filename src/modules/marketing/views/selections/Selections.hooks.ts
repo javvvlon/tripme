@@ -6,7 +6,8 @@ import type { ISelectionRow } from '~/modules/marketing/contracts/marketing'
  */
 export const useSelections = () => {
   const { t } = useI18n()
-  const { list } = useMarketingRepository()
+  const { list, remove: deleteSelection } = useMarketingRepository()
+  const { removing, remove } = useArchiveRemoval()
   const { page, perPage, pageQuery, setPage, setPerPage, toFirst } = usePageQuery()
 
   const query = ref('')
@@ -23,7 +24,7 @@ export const useSelections = () => {
 
   watch([debounced, scope], toFirst)
 
-  const { data, status } = useAsyncData(
+  const { data, status, refresh } = useAsyncData(
     'cms:marketing',
     () => list({
       page: pageQuery.value.page,
@@ -46,5 +47,9 @@ export const useSelections = () => {
 
   onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
 
-  return { rows, status, query, scope, tabs, counts, page, pages, total, perPage, setPage, setPerPage }
+  const removeSelection = async (row: ISelectionRow) => {
+    if (await remove('selection', row.id, [row.title, row.code].filter(Boolean).join(' · '), () => deleteSelection(row.id))) await refresh()
+  }
+
+  return { rows, status, query, scope, tabs, counts, page, pages, total, perPage, setPage, setPerPage, removing, removeSelection }
 }

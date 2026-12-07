@@ -42,6 +42,10 @@ export const useMarketingRepository = () => {
   const restore = async (id: string): Promise<ISelection> =>
     (await http.call<ISelection>('Marketing', 'restore', { id }, {})).data
 
+  const remove = async (id: string): Promise<void> => {
+    await http.call('Marketing', 'remove', { id })
+  }
+
   const publish = async (id: string, draft: IPublishDraft): Promise<ISelection> => {
     const form = new FormData()
 
@@ -87,5 +91,5 @@ export const useMarketingRepository = () => {
   const botUnlink = async (): Promise<IBotStatus> =>
     (await http.call<IBotStatus>('Marketing', 'botUnlink', {}, {})).data
 
-  return { shared, list, create, one, patch, recheck, write, paint, background, archive, restore, publish, settings, saveSettings, designTemplates, templates, saveTemplate, archiveTemplate, bot, botLink, botUnlink }
+  return { shared, list, create, one, patch, recheck, write, paint, background, archive, restore, remove, publish, settings, saveSettings, designTemplates, templates, saveTemplate, archiveTemplate, bot, botLink, botUnlink }
 }

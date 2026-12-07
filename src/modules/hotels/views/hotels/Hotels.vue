@@ -58,6 +58,7 @@
                     <th scope="col" class="is-num"><span class="tm-cms-hotels__th">{{ t('cms.hotels.columns.operators') }}</span></th>
                     <th scope="col" class="is-status"><span class="tm-cms-hotels__th">{{ t('cms.hotels.columns.status') }}</span></th>
                     <th scope="col" class="is-owner"><span class="tm-cms-hotels__th">{{ t('cms.hotels.columns.updated') }}</span></th>
+                    <th v-if="hasArchived" scope="col" class="is-remove"><span class="sr-only">{{ t('cms.archive.delete.action') }}</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -102,6 +103,9 @@
                             <span class="tm-cms-hotels__muted">{{ changedAt(row.updatedAt) }}</span>
                         </span>
                     </td>
+                    <td v-if="hasArchived" class="is-remove" @click.stop @keydown.enter.stop>
+                        <DeleteButton v-if="row.archivedAt" :label="t('cms.archive.delete.action')" :busy="removing === row.id" @click="removeHotel(row)" />
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -136,6 +140,7 @@ import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSk
 import Modal from '~/shared/components/modal/Modal.vue'
 import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
+import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import HotelImport from '~/modules/hotels/components/hotelImport/HotelImport.vue'
 import { formatDate } from '~/shared/helpers/format-date'
 import { useHotels } from './Hotels.hooks'
@@ -149,6 +154,7 @@ const {
     page, perPage, setPage, setPerPage,
     creating, busy, error, draft, canCreate, open, submit, go,
     importing, importOptions, imported,
+    removing, hasArchived, removeHotel,
 } = useHotels()
 
 const changedAt = (value: string) => formatDate(value, locale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })

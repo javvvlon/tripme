@@ -18,6 +18,7 @@ export const resource: IResource = {
     background: { url: 'cms/marketing/selections/:id/background', method: 'PATCH' },
     archive: { url: 'cms/marketing/selections/:id/archive', method: 'POST' },
     restore: { url: 'cms/marketing/selections/:id/restore', method: 'POST' },
+    remove: { url: 'cms/marketing/selections/:id', method: 'DELETE' },
     publish: { url: 'cms/marketing/selections/:id/publish', method: 'POST' },
     designTemplates: { url: 'cms/marketing/selections/:id/templates', method: 'POST' },
     templates: { url: 'cms/marketing/templates', method: 'GET' },

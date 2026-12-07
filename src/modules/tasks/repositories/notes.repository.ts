@@ -42,5 +42,9 @@ export const useNotesRepository = () => {
 
   const restore = async (id: string): Promise<INoteDetail> => (await http.call<INoteDetail>('Tasks', 'restoreNote', { id })).data
 
-  return { list, pending, one, create, update, acknowledge, archive, restore }
+  const remove = async (id: string): Promise<void> => {
+    await http.call('Tasks', 'removeNote', { id })
+  }
+
+  return { list, pending, one, create, update, acknowledge, archive, restore, remove }
 }
