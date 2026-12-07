@@ -15,7 +15,7 @@ export const usePhoneFailureText = () => {
       case PhoneLoginFailure.InvalidPhone: return t('auth.phoneLogin.errors.invalidPhone')
       case PhoneLoginFailure.PhoneNotUz: return t('auth.phoneLogin.errors.phoneNotUz')
       case PhoneLoginFailure.TooManyRequests:
-        return failure.get('retryAfter') && wait > 0
+        return failure.get('retryAfter') && wait > 0 && wait < 3600
           ? t('auth.phoneLogin.errors.tooManyRequests', { time: formatCountdown(wait) })
           : t('auth.phoneLogin.errors.tooManyRequestsLater')
       case PhoneLoginFailure.SmsUnavailable:
