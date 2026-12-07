@@ -27,6 +27,7 @@ export class SupplierHotel extends Model<ISupplierHotel> {
       hotelId: raw.hotel_id,
       demand: raw.demand,
       lastSeenAt: raw.last_seen_at,
+      catalogOnly: Boolean(raw.catalog_only),
       best: raw.best ? { ...briefOf(raw.best), score: raw.best.score, exact: raw.best.exact } : null,
       hotel: raw.hotel ? { ...briefOf(raw.hotel), reasons: raw.hotel.reasons ?? [] } : null,
     }
@@ -38,6 +39,7 @@ export class SupplierHotel extends Model<ISupplierHotel> {
       total: raw.total,
       pages: raw.pages,
       countries: raw.countries,
+      lookup: raw.lookup ?? null,
     }
   }
 

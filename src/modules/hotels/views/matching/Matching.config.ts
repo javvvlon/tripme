@@ -8,6 +8,8 @@ export const STATE_TABS: MatchState[] = ['pending', 'auto', 'confirmed', 'not_ho
 
 export const SEARCH_DEBOUNCE_MS = 300
 
+export const LOOKUP_MIN_CHARS = 3
+
 export const percentOf = (score: number | null | undefined): number => Math.round(Math.max(0, Math.min(1, score ?? 0)) * 100)
 
 export const sumsOf = (amount: number | null): string => (amount === null ? '' : formatNumber(amount, 'ru', { maximumFractionDigits: 0 }))

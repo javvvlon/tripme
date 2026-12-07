@@ -2896,7 +2896,15 @@
           "distance": "Distance",
           "meters": "{n} m",
           "km": "{n} km"
-        }
+        },
+        "lookup": {
+          "searching": "Searching operator catalogs…",
+          "pickCountry": "Pick a country to search operator catalogs too",
+          "added": "New hotels from operator catalogs: {n}",
+          "none": "No new hotels in operator catalogs",
+          "partial": "{answered} of {total} operators answered"
+        },
+        "catalogOnly": "Not yet, found in the catalog"
       },
       "history": {
         "hint": "Who changed the card and its links to operator hotels, and when.",

@@ -295,6 +295,7 @@ export interface ISupplierHotelRaw {
   lat: number | null
   lng: number | null
   sample: ISupplierSampleRaw
+  catalog_only?: boolean
   state: MatchState
   score: number | null
   hotel_id: string | null
@@ -306,6 +307,13 @@ export interface ISupplierHotelRaw {
   hotel?: (IHotelBriefRaw & { lat?: number | null, lng?: number | null, score?: number, reasons?: IMatchReason[] }) | null
 }
 
+export interface IHotelLookup {
+  operators: number
+  answered: number
+  found: number
+  added: number
+}
+
 export interface IMatchPageRaw {
   items: ISupplierHotelRaw[]
   total: number
@@ -313,6 +321,7 @@ export interface IMatchPageRaw {
   per_page: number
   pages: number
   countries: ICountry[]
+  lookup?: IHotelLookup | null
 }
 
 export interface IMatchCandidateRaw extends IHotelBriefRaw {
@@ -349,6 +358,7 @@ export interface ISupplierHotel {
   hotelId: string | null
   demand: number
   lastSeenAt: string
+  catalogOnly: boolean
   best: (IHotelBrief & { score: number, exact: boolean }) | null
   hotel: (IHotelBrief & { reasons: IMatchReason[] }) | null
 }
@@ -370,6 +380,7 @@ export interface IMatchPage {
   total: number
   pages: number
   countries: ICountry[]
+  lookup: IHotelLookup | null
 }
 
 export interface IHotelPublicRaw {

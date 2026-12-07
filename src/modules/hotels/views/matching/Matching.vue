@@ -27,6 +27,7 @@
                     <SelectMenu v-model="country" :options="countryOptions" class="tm-hotel-matching__country" />
                 </div>
                 <p class="tm-hotel-matching__count">{{ t('cms.hotels.matching.total', { n: total }) }}</p>
+                <p v-show="lookupNote" class="tm-hotel-matching__lookup" aria-live="polite">{{ lookupNote }}</p>
 
                 <EditorSkeleton v-if="status === 'pending' && !rows.length" variant="rows" />
                 <p v-else-if="!rows.length" class="tm-hotel-matching__empty">
@@ -102,7 +103,7 @@
                             </div>
                             <div>
                                 <dt>{{ t('cms.hotels.matching.lastSeen') }}</dt>
-                                <dd>{{ seenAt(detail.lastSeenAt) }}</dd>
+                                <dd :class="{ 'is-note': detail.catalogOnly }">{{ detail.catalogOnly ? t('cms.hotels.matching.catalogOnly') : seenAt(detail.lastSeenAt) }}</dd>
                             </div>
                         </dl>
 
@@ -257,7 +258,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const {
-    state, query, country, rows, total, pages, countries, status,
+    state, query, country, rows, total, pages, countries, status, lookupNote,
     page, perPage, setPage, setPerPage,
     selectedId, select, detail, detailLoading, busy,
     link, confirm, reject, notHotel, restoreRow, skip, unlinkConfirmed, create,

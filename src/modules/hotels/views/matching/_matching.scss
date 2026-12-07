@@ -167,6 +167,13 @@
         font-size: size(12);
     }
 
+    &__lookup {
+        margin: -4px 0 0;
+        padding: 0 4px;
+        color: var(--tm-ink-2);
+        font-size: size(12);
+    }
+
     &__empty,
     &__placeholder {
         margin: 0;
@@ -371,6 +378,12 @@
             margin: 0;
             color: var(--tm-ink-1);
             font-size: size(15);
+
+            &.is-note {
+                font-family: inherit;
+                color: var(--tm-ink-2);
+                font-size: size(14);
+            }
         }
     }
 

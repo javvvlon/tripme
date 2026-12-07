@@ -1,6 +1,6 @@
 import { useHotelsRepository } from '~/modules/hotels/repositories'
-import type { IHotelRow, IMatchDetail, IMatchPage, MatchState } from '~/modules/hotels/contracts/hotels'
-import { SEARCH_DEBOUNCE_MS } from './Matching.config'
+import type { IHotelLookup, IHotelRow, IMatchDetail, IMatchPage, MatchState } from '~/modules/hotels/contracts/hotels'
+import { LOOKUP_MIN_CHARS, SEARCH_DEBOUNCE_MS } from './Matching.config'
 
 type MatchAction = 'link' | 'create' | 'confirm' | 'reject' | 'notHotel' | 'restoreRow' | 'skip'
 
@@ -51,6 +51,25 @@ export const useMatching = () => {
   const total = computed(() => data.value?.total ?? 0)
   const pages = computed(() => data.value?.pages ?? 1)
   const countries = computed(() => data.value?.countries ?? [])
+
+  const lookup = ref<IHotelLookup | null>(null)
+
+  watch([debounced, country], () => { lookup.value = null })
+  watch(data, (next) => {
+    if (next?.lookup) lookup.value = next.lookup
+  })
+
+  const lookupNote = computed(() => {
+    if (debounced.value.length < LOOKUP_MIN_CHARS) return ''
+    if (!country.value) return t('cms.hotels.matching.lookup.pickCountry')
+    if (status.value === 'pending' && !lookup.value) return t('cms.hotels.matching.lookup.searching')
+    if (!lookup.value) return ''
+
+    const { added, answered, operators } = lookup.value
+    const found = added ? t('cms.hotels.matching.lookup.added', { n: added }) : t('cms.hotels.matching.lookup.none')
+
+    return answered < operators ? `${found} · ${t('cms.hotels.matching.lookup.partial', { answered, total: operators })}` : found
+  })
 
   const selectedId = ref<string | null>(typeof route.query.row === 'string' ? route.query.row : null)
   const detail = ref<IMatchDetail | null>(null)
@@ -225,7 +244,7 @@ export const useMatching = () => {
   const editorOf = (hotelId: string) => localePath(`/app/hotels/${hotelId}`)
 
   return {
-    state, query, country, rows, total, pages, countries, status,
+    state, query, country, rows, total, pages, countries, status, lookupNote,
     page, perPage, setPage, setPerPage,
     selectedId, select, detail, detailLoading, busy,
     link, confirm, reject, notHotel, restoreRow, skip, unlinkConfirmed, create,

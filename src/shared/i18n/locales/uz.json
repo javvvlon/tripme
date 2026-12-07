@@ -2896,7 +2896,15 @@
           "distance": "Masofa",
           "meters": "{n} m",
           "km": "{n} km"
-        }
+        },
+        "lookup": {
+          "searching": "Operator kataloglarida qidirilmoqda…",
+          "pickCountry": "Operator kataloglarida ham qidirish uchun davlatni tanlang",
+          "added": "Operator kataloglaridan yangi mehmonxonalar: {n}",
+          "none": "Operator kataloglarida yangi mehmonxona yo‘q",
+          "partial": "{total} ta operatordan {answered} tasi javob berdi"
+        },
+        "catalogOnly": "Hali bo‘lmagan, katalogdan topilgan"
       },
       "history": {
         "hint": "Kartochkani va uning operator mehmonxonalariga bog‘lanishini kim va qachon o‘zgartirgan.",
