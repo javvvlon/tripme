@@ -59,7 +59,7 @@ const EXAMPLE = {
       beach_type: 'sand',
       beach_m: 50,
       territory_ha: 12,
-      amenities: { outdoor_pool: 3, aquapark: 1, kids_club: '4-12', spa: true, free_wifi: true, a_la_carte: 2 },
+      amenities: { outdoor_pool: 3, aquapark: 8, kids_club: '4-12', spa: true, free_wifi: true, a_la_carte: 2 },
       top_amenities: ['aquapark', 'kids_club', 'spa'],
       texts: {
         ru: { short: 'Одна-две фразы о главном в отеле.', about: 'Подробное описание: территория, номера, питание, пляж, развлечения.' },
@@ -68,6 +68,12 @@ const EXAMPLE = {
       },
     },
   ],
+}
+
+const COUNT_HINTS: Record<string, string> = {
+  outdoor_pool: 'число открытых бассейнов',
+  aquapark: 'число водных горок',
+  a_la_carte: 'число ресторанов à la carte',
 }
 
 export function geminiTemplate(options: IHotelImportOptions): string {
@@ -83,7 +89,7 @@ export function geminiTemplate(options: IHotelImportOptions): string {
     '- Только проверенные факты: официальный сайт отеля и крупные сайты бронирования. Если факт не нашёл, не добавляй поле.',
     '- Фото не нужны.',
     '- Не упоминай цены, туроператоров, скидки и рейтинги сайтов.',
-    '- Тексты на трёх языках: ru, uz (латиница: o‘ и g‘ через ‘, в остальных словах ’), en. short: одна-две фразы, до 160 знаков. about: 3–5 абзацев, до 3000 знаков.',
+    '- Тексты на трёх языках: ru, uz (латиница: o‘ и g‘ через ‘, знак тутук через ’, например ma’lumot), en. short: одна-две фразы, до 160 знаков. about: 3–5 абзацев, до 3000 знаков.',
     '- Несколько отелей: несколько объектов в массиве hotels.',
     '',
     'Поля:',
@@ -103,7 +109,7 @@ export function geminiTemplate(options: IHotelImportOptions): string {
     '- beach_line: "1", "2", "3" или "none"; beach_type: sand, pebble, sand_pebble, platform или pontoon',
     '- beach_m: до пляжа, метров; territory_ha: территория, гектаров',
     `- amenities: объект с ключами ${options.amenities.map(item => item.key).join(', ')}.`,
-    `  Для ${counts.join(', ')}: количество. Для ${texts.join(', ')}: возраст, например "4-12". Для остальных: true. Чего нет, не указывай.`,
+    `  Числа: ${counts.map(key => COUNT_HINTS[key] ? `${key} — ${COUNT_HINTS[key]}` : key).join(', ')}. Для ${texts.join(', ')}: возраст, например "4-12". Для остальных: true. Чего нет, не указывай.`,
     '- top_amenities: до 6 ключей из amenities, самое заметное в отеле',
     '',
     'Образец:',
