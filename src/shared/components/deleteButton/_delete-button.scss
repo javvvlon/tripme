@@ -11,7 +11,7 @@
     color: var(--tm-ink-4);
     cursor: pointer;
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, .is-blocked) {
         background: var(--tm-status-danger-soft);
         color: var(--tm-status-danger);
     }
@@ -22,4 +22,9 @@
     }
 
     &:disabled { cursor: default; }
+
+    &.is-blocked {
+        opacity: .45;
+        cursor: not-allowed;
+    }
 }

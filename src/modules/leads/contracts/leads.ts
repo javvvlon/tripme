@@ -120,6 +120,8 @@ export interface ILeadSearchPlan {
 export interface ILeadRaw {
   uuid: string
   archived_at?: string | null
+  /** Only on the archive lists: money was recorded, so it can't be deleted. */
+  has_payments?: boolean
   order_id: number
   ref: string
   first_response_at: string | null
@@ -183,6 +185,8 @@ export const emptyManualDraft = (): ILeadManualDraft => ({
 export interface IOrderRaw {
   uuid: string
   archived_at?: string | null
+  /** Only on the archive lists: money was recorded, so it can't be deleted. */
+  has_payments?: boolean
   client_id?: string | null
   order_no: number
   ref: string

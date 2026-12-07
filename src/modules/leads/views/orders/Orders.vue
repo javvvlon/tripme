@@ -88,7 +88,11 @@
                     </td>
 
                     <td v-if="archived" class="is-remove" @click.stop>
-                        <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === order.uuid" @click="removeOrder(order)" />
+                        <DeleteButton
+                            :label="t('cms.archive.delete.action')" :busy="removing === order.uuid"
+                            :blocked="order.has_payments ? t('cms.archive.delete.hasPayments') : undefined"
+                            @click="removeOrder(order)"
+                        />
                     </td>
                 </tr>
             </tbody>

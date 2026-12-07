@@ -1,11 +1,13 @@
 <template>
-    <Tooltip :text="label" align="end">
+    <Tooltip :text="blocked || label" align="end">
         <button
             type="button" class="tm-delete-button"
-            :aria-label="label"
+            :class="{ 'is-blocked': blocked }"
+            :aria-label="blocked ? `${label}. ${blocked}` : label"
             :aria-busy="busy || undefined"
+            :aria-disabled="blocked ? 'true' : undefined"
             :disabled="busy"
-            @click.stop="emit('click')"
+            @click.stop="!blocked && emit('click')"
             @keydown.enter.stop
         >
             <Spinner v-if="busy" :size="14" />

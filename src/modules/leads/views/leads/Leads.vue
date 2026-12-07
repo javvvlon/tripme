@@ -107,7 +107,11 @@
                     </td>
 
                     <td v-if="archived" class="is-remove" @click.stop>
-                        <DeleteButton :label="t('cms.archive.delete.action')" :busy="removing === lead.uuid" @click="removeLead(lead)" />
+                        <DeleteButton
+                            :label="t('cms.archive.delete.action')" :busy="removing === lead.uuid"
+                            :blocked="lead.has_payments ? t('cms.archive.delete.hasPayments') : undefined"
+                            @click="removeLead(lead)"
+                        />
                     </td>
                 </tr>
             </tbody>
