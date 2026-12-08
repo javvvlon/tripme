@@ -1,4 +1,5 @@
 import { contactRedirect } from '../../src/shared/config/contact-aliases'
+import { legalRedirect } from '../../src/shared/config/legal-aliases'
 import { LOCALE_COOKIE } from '../../src/shared/components/langSwitcher/LangSwitcher.config'
 
 /**
@@ -8,7 +9,8 @@ export default defineEventHandler((event) => {
   if (event.method !== 'GET' && event.method !== 'HEAD') return
 
   const [path = '/', query] = event.path.split('?')
-  const target = contactRedirect(path, getCookie(event, LOCALE_COOKIE))
+  const preferred = getCookie(event, LOCALE_COOKIE)
+  const target = contactRedirect(path, preferred) ?? legalRedirect(path, preferred)
 
   if (target) return sendRedirect(event, query ? `${target}?${query}` : target, 301)
 })

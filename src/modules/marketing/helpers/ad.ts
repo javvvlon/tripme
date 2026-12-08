@@ -1,6 +1,6 @@
 import { mealText } from '~/shared/helpers/meal'
 import { tourFromTrip } from '~/modules/leads/helpers/quote'
-import { daysUntil, isHotDeparture, tashkentToday } from '~/shared/helpers/hot'
+import { daysUntil, isSoonDeparture, tashkentToday } from '~/shared/helpers/hot'
 import { sceneOf } from './banner/scenes'
 import type { SceneKind } from './banner/scenes'
 import type { Translate } from '~/modules/leads/helpers/quote'
@@ -111,9 +111,15 @@ export function daysOf(isos: string[], language: AdLanguage): string {
     .replace(/\./g, '')
 }
 
-export function isHot(tours: IAdTour[], today = tashkentToday()): boolean {
-  return tours.length > 0 && tours.every(tour =>
-    isHotDeparture(tour.check_in, tour.check_state === 'gone' || tour.availability === 'stopped', today))
+const stopped = (tour: IAdTour): boolean => tour.check_state === 'gone' || tour.availability === 'stopped'
+
+/** «Горящий тур» only when the operator flagged every tour; the API sets `hot` from its data (STD-PLT-005 §4.3). */
+export function isHot(tours: IAdTour[]): boolean {
+  return tours.length > 0 && tours.every(tour => tour.hot === true && !stopped(tour))
+}
+
+export function leavesSoon(tours: IAdTour[], today = tashkentToday()): boolean {
+  return tours.length > 0 && tours.every(tour => isSoonDeparture(tour.check_in, stopped(tour), today))
 }
 
 const sorted = (tours: IAdTour[]): IAdTour[] => [...tours].sort((a, b) => a.price_amount - b.price_amount)
@@ -183,10 +189,11 @@ export function adText(selection: ISelection, language: AdLanguage, t: Translate
 
   const left = firstDay ? daysUntil(firstDay, tashkentToday()) : -1
   const hot = isHot(tours)
-  const departureHero = !hot ? '' : left === 0
+  const near = leavesSoon(tours)
+  const departureHero = !near ? '' : left === 0
     ? t('marketing.hot.today')
     : left === 1 ? t('marketing.hot.tomorrow') : t('marketing.hot.inDays', { n: left }, left)
-  const soon = !hot ? '' : left === 0
+  const soon = !near ? '' : left === 0
     ? t('marketing.hot.soonToday')
     : left === 1 ? t('marketing.hot.soonTomorrow') : t('marketing.hot.soonIn', { n: left }, left)
 

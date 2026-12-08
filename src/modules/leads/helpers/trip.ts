@@ -26,6 +26,7 @@ export const tripFromTour = (tour: Tour, route?: ITripRoute): ILeadTrip => ({
   refundable: tour.get('refundable'),
   programme: tour.get('programme'),
   fare: tour.get('fare'),
+  old_price: tour.get('oldPrice') ?? null,
   price_amount: tour.get('price').amount,
   price_currency: tour.get('price').currency,
   price_uzs: tour.get('uzs')?.amount ?? null,

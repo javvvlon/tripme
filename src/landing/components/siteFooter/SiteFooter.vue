@@ -80,7 +80,7 @@
                     </component>
                 </nav>
 
-                <section class="tm-site-footer__payments">
+                <section v-if="acquiringApproved" class="tm-site-footer__payments">
                     <h2 class="tm-site-footer__heading">{{ t('footer.payments.title') }}</h2>
                     <p class="tm-site-footer__note">{{ t('footer.payments.note') }}</p>
 
@@ -140,6 +140,9 @@ const localePath = useLocalePath()
 const routeExists = useRouteExists()
 
 const year = new Date().getFullYear()
+
+/** Card logos and the bank-page note stay out of the DOM until acquiring is approved (FSD-00.08, BR-00.08.01). */
+const acquiringApproved = useRuntimeConfig().public.acquiringApproved === true
 
 const socials = computed(() => FOOTER_SOCIALS.filter(social => social.href))
 
