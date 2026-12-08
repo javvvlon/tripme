@@ -1556,6 +1556,7 @@
     "points": {
       "title": "TripMe points",
       "lead": "Roʻyxatdan oʻtgan mijozlar uchun sayohat ballari va chegirma darajalari.",
+      "off": "Ballar dasturi uni ishga tushirish haqidagi buyruqqacha oʻchirilgan. Buyurtmalar uchun ball berilmaydi, qoʻlda tuzatish mumkin emas, mijozlar bu boʻlimni koʻrmaydi.",
       "loadFailed": "Ballar sozlamalarini yuklab boʻlmadi.",
       "tiers": {
         "title": "Darajalar",

@@ -138,6 +138,7 @@ import { useLeadsRepository } from '~/modules/leads/repositories'
 import { AI_NODE, CMS_NAVIGATION, OPEN_GROUPS } from '~/modules/content/config/navigation'
 import { findNavTrail } from '~/shared/helpers/navigation'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { usePointsSwitch } from '~/modules/points/hooks/use-points-switch'
 import type { INavNode } from '~/shared/helpers/navigation'
 
 const { t, locale } = useI18n()
@@ -161,7 +162,11 @@ const isChildActive = (child: INavNode) => route.path === localePath(child.to ??
 
 const subActive = (node: INavNode) => (node.children ?? []).some(isChildActive)
 
-const allowed = (node: INavNode) => !node.roles || node.roles.includes(role.value)
+const pointsOn = usePointsSwitch()
+
+const switchedOn = (node: INavNode) => node.feature !== 'points' || pointsOn.value
+
+const allowed = (node: INavNode) => (!node.roles || node.roles.includes(role.value)) && switchedOn(node)
 
 const groups = computed(() => CMS_NAVIGATION.filter(entry => !entry.admin && allowed(entry)))
 

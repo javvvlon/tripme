@@ -25,6 +25,8 @@ export const usePoints = () => {
 
   const tiers = computed(() => data.value?.tiers ?? [])
 
+  const enabled = computed(() => data.value?.enabled !== false)
+
   const rates = reactive<Record<PointsCurrency, string>>({ USD: '', EUR: '', UZS: '' })
 
   watch(data, (next) => {
@@ -111,7 +113,7 @@ export const usePoints = () => {
   }
 
   return {
-    status, tiers, canManage,
+    status, tiers, canManage, enabled,
     rates, savingRates, submitRates,
     editing, draft, savingTier, edit, cancel, submitTier, remove,
   }

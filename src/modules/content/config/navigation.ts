@@ -56,7 +56,7 @@ export const CMS_NAVIGATION: INavNode[] = [
     labelKey: 'cms.nav.groups.settings',
     children: [
       { key: 'operators', labelKey: 'cms.nav.operators', icon: 'globe', to: '/app/operators' },
-      { key: 'points', labelKey: 'cms.nav.points', icon: 'medal', to: '/app/points' },
+      { key: 'points', labelKey: 'cms.nav.points', icon: 'medal', to: '/app/points', feature: 'points' },
     ],
   },
   {

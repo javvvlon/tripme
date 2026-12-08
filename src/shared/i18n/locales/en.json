@@ -1556,6 +1556,7 @@
     "points": {
       "title": "TripMe points",
       "lead": "Trip points and discount tiers for registered customers.",
+      "off": "The points programme is switched off until the order to launch it. Orders earn no points, manual adjustments are unavailable, and clients don’t see the section.",
       "loadFailed": "Could not load the points settings.",
       "tiers": {
         "title": "Tiers",

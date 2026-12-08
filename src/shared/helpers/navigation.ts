@@ -12,6 +12,8 @@ export interface INavNode {
   admin?: boolean
   roles?: readonly string[]
   ai?: boolean
+  /** Shown only while this switch is on. */
+  feature?: 'points'
 }
 
 export function findNavTrail(

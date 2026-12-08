@@ -15,5 +15,6 @@ export const resource: IResource = {
     customer: { url: 'cms/points/customers/:id', method: 'GET' },
     adjust: { url: 'cms/points/customers/:id/adjust', method: 'POST' },
     mine: { url: 'account/points', method: 'GET' },
+    status: { url: 'points/status', method: 'GET' },
   },
 }

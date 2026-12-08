@@ -5,6 +5,10 @@
         <EditorSkeleton v-if="status === 'pending'" variant="rows" />
 
         <template v-else>
+            <p v-if="!enabled" class="tm-cms-points__off">
+                <Icon name="pause" :size="16" />{{ t('cms.points.off') }}
+            </p>
+
             <section class="tm-cms-points__card">
                 <div class="tm-cms-points__card-head">
                     <div>
@@ -108,7 +112,7 @@ import { usePoints } from './Points.hooks'
 const { t, locale } = useI18n()
 
 const {
-    status, tiers, canManage,
+    status, tiers, canManage, enabled,
     rates, savingRates, submitRates,
     editing, draft, savingTier, edit, cancel, submitTier, remove,
 } = usePoints()

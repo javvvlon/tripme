@@ -18,7 +18,7 @@
 
                     <nav class="tm-account__nav" :aria-label="t('account.title')">
                         <NuxtLink
-                            v-for="item in ACCOUNT_NAVIGATION" :key="item.key"
+                            v-for="item in navigation" :key="item.key"
                             :to="localePath(item.to)"
                             class="tm-account__link"
                             :class="{ 'is-active': isActive(item) }"
@@ -58,6 +58,7 @@ import ModalHost from '~/shared/components/modalHost/ModalHost.vue'
 import ToastHost from '~/shared/components/toastHost/ToastHost.vue'
 import { ACCOUNT_NAVIGATION } from '~/modules/account/config/navigation'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { usePointsSwitch } from '~/modules/points/hooks/use-points-switch'
 import { useMessagesRepository } from '~/modules/messages/repositories'
 import { useMessageStream } from '~/modules/messages/hooks/use-message-stream'
 import { useWebPush } from '~/modules/messages/hooks/use-web-push'
@@ -68,6 +69,10 @@ const route = useRoute()
 const localePath = useLocalePath()
 
 const { user, logout } = useAuthSession()
+
+const pointsOn = usePointsSwitch()
+
+const navigation = computed(() => ACCOUNT_NAVIGATION.filter(item => item.feature !== 'points' || pointsOn.value))
 
 const { mineUnread } = useMessagesRepository()
 const unread = useState<number>('account:unread-messages', () => 0)

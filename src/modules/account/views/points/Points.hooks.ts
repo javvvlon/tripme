@@ -15,6 +15,12 @@ export const useMyPoints = () => {
     if (failure) loadFailed(t('account.points.loadFailed'))
   })
 
+  const localePath = useLocalePath()
+
+  watch(data, (points) => {
+    if (points && points.enabled === false) void navigateTo(localePath('/account'), { replace: true })
+  }, { immediate: true })
+
   const progress = computed(() => {
     const summary = data.value?.summary
 

@@ -62,5 +62,11 @@ export const usePointsRepository = () => {
     return response.data
   }
 
-  return { overview, saveRates, createTier, patchTier, removeTier, customer, adjust, mine }
+  const status = async (): Promise<boolean> => {
+    const response = await http.call<{ enabled: boolean }>('Points', 'status')
+
+    return response.data.enabled === true
+  }
+
+  return { overview, saveRates, createTier, patchTier, removeTier, customer, adjust, mine, status }
 }

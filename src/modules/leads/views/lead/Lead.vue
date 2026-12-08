@@ -166,7 +166,7 @@
             </div>
 
             <div v-show="tab === 'request'" class="tm-cms-lead__pane">
-                <CustomerPoints v-if="lead.user_id" :user-id="lead.user_id" class="tm-cms-lead__points" />
+                <CustomerPoints v-if="lead.user_id && pointsOn" :user-id="lead.user_id" class="tm-cms-lead__points" />
 
                 <form class="tm-cms-lead__pane" novalidate @submit.prevent="submit">
                     <section class="tm-cms-lead__group">
@@ -378,6 +378,7 @@ import { useEsimMode } from '~/modules/esim/hooks/use-esim-mode'
 import type { ServiceChoice } from '~/modules/leads/components/serviceMenu/ServiceMenu.d'
 import { formatDateRange, formatMoney } from '~/shared/utils/format'
 import CustomerPoints from '~/modules/points/components/customerPoints/CustomerPoints.vue'
+import { usePointsSwitch } from '~/modules/points/hooks/use-points-switch'
 import LeadOwner from '~/modules/leads/components/leadOwner/LeadOwner.vue'
 import ChatButton from '~/modules/messages/components/chatButton/ChatButton.vue'
 import MoreMenu from '~/shared/components/moreMenu/MoreMenu.vue'
@@ -414,6 +415,8 @@ const clientName = computed(() => [lead.value?.first_name, lead.value?.last_name
 const isEsim = computed(() => lead.value?.trip.product === 'esim')
 
 const { data: esimCountries } = useEsimCountries()
+
+const pointsOn = usePointsSwitch()
 
 const { affiliate: esimAffiliate } = useEsimMode()
 

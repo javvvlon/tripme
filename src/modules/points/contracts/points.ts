@@ -40,17 +40,20 @@ export interface IPointsTransaction {
 }
 
 export interface IPointsOverview {
+  enabled: boolean
   tiers: IPointsTier[]
   rates: PointsRates
 }
 
 export interface ICustomerPoints {
+  enabled: boolean
   user: { id: string, name: string, email: string }
   summary: IPointsSummary
   history: IPointsTransaction[]
 }
 
 export interface IMyPoints {
+  enabled: boolean
   summary: IPointsSummary
   history: IPointsTransaction[]
   tiers: IPointsTier[]
