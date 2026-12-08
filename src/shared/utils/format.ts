@@ -1,4 +1,5 @@
 import type { Money } from '~/search_engine/contracts/search'
+import { dateFormatter } from '~/shared/helpers/format-date'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -42,7 +43,7 @@ export function formatDayRange(fromISO: string, toISO = '', locale = 'ru'): stri
   const from = new Date(`${fromISO}T00:00:00`)
   if (Number.isNaN(from.getTime())) return ''
 
-  const format = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
+  const format = dateFormatter(locale, { day: 'numeric', month: 'short' })
   const to = toISO && toISO > fromISO ? new Date(`${toISO}T00:00:00`) : null
 
   return to ? format.formatRange(from, to) : format.format(from)

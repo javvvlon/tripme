@@ -19,13 +19,13 @@ export const FAVICON_VERSION = '1.0'
 
 export const OFFICE_VISIT_ADDRESS: Record<TLocale, string> = {
   ru: 'Республика Узбекистан, г. Фергана, ул. Б. Маргилоний, д. 129',
-  uz: "O'zbekiston Respublikasi, Farg'ona shahri, B. Marg'iloniy ko'chasi, 129-uy",
+  uz: "Oʻzbekiston Respublikasi, Fargʻona shahri, B. Margʻiloniy koʻchasi, 129-uy",
   en: "129 B. Marg'iloniy Street, Fergana, Republic of Uzbekistan",
 }
 
 export const LEGAL_ADDRESS: Record<TLocale, string> = {
   ru: 'Республика Узбекистан, Ферганская область, г. Фергана, Ибрат МФЙ, ул. Б. Маргилоний, д. 129, кв. 1',
-  uz: 'O‘zbekiston Respublikasi, Farg‘ona viloyati, Farg‘ona sh., Ibrat MFY, B. Marg‘iloniy ko‘chasi, 129-uy, 1-xonadon',
+  uz: 'Oʻzbekiston Respublikasi, Fargʻona viloyati, Fargʻona sh., Ibrat MFY, B. Margʻiloniy koʻchasi, 129-uy, 1-xonadon',
   en: 'Apt. 1, 129 B. Marg‘iloniy Street, Ibrat MFY, Fergana, Fergana Region, Republic of Uzbekistan',
 }
 

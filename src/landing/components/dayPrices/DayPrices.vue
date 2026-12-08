@@ -38,6 +38,7 @@
 import { useTourPrice } from '~/shared/composables/useTourPrice'
 import { addDays, fromIso } from '~/shared/helpers/dates'
 import type { IDayCell, IDayPricesProps } from './DayPrices.d'
+import { dateFormatter } from '~/shared/helpers/format-date'
 
 const props = defineProps<IDayPricesProps>()
 
@@ -61,8 +62,8 @@ const cheapest = computed(() => {
 })
 
 const cells = computed<IDayCell[]>(() => {
-    const weekday = new Intl.DateTimeFormat(locale.value, { weekday: 'short' })
-    const label = new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short' })
+    const weekday = dateFormatter(locale.value, { weekday: 'short' })
+    const label = dateFormatter(locale.value, { day: 'numeric', month: 'short' })
     const list: IDayCell[] = []
 
     for (let iso = props.from; iso <= props.to; iso = addDays(iso, 1)) {

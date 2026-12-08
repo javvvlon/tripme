@@ -69,7 +69,7 @@ export default defineNuxtConfig({
     strategy: 'prefix',
     locales: [
       { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
-      { code: 'uz', language: 'uz-UZ', name: 'O‘zbekcha', file: 'uz.json' },
+      { code: 'uz', language: 'uz-UZ', name: 'Oʻzbekcha', file: 'uz.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
     ],
     detectBrowserLanguage: {

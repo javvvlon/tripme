@@ -206,6 +206,7 @@ import { useQuote } from '~/modules/leads/hooks/use-quote'
 import { addDays, fromIso } from '~/shared/helpers/dates'
 import type { ILeadTrip } from '~/modules/leads/contracts/leads'
 import type { ITourCardEmits, ITourCardExpose, ITourCardProps } from './TourCard.d'
+import { dateFormatter } from '~/shared/helpers/format-date'
 
 const props = withDefaults(defineProps<ITourCardProps>(), { hot: undefined })
 
@@ -297,7 +298,7 @@ const guests = computed(() => {
 const checkIn = computed(() => {
   const at = fromIso(props.tour.get('checkIn'))
   const part = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale.value, options).format(at)
+    dateFormatter(locale.value, options).format(at)
 
   return {
     day: part({ day: 'numeric' }),

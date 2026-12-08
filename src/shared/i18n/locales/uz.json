@@ -1,20 +1,20 @@
 {
   "common": {
     "language": "Interfeys tili",
-    "breadcrumbs": "Navigatsiya yo‘li",
+    "breadcrumbs": "Navigatsiya yoʻli",
     "rating": "{max} dan {value}",
     "ratingWithReviews": "{max} dan {value}, {reviews} ta sharh",
-    "reviews": "sharhlar yo‘q | {n} ta sharh | {n} ta sharh | {n} ta sharh",
+    "reviews": "sharhlar yoʻq | {n} ta sharh | {n} ta sharh | {n} ta sharh",
     "priceFrom": "{price} dan",
-    "showOnMap": "Xaritada ko‘rsatish",
+    "showOnMap": "Xaritada koʻrsatish",
     "readMore": "Batafsil",
-    "showPassword": "Parolni ko‘rsatish",
+    "showPassword": "Parolni koʻrsatish",
     "hidePassword": "Parolni yashirish",
     "account": "Profil",
     "logout": "Chiqish",
-    "workspace": "Ish o‘rni",
+    "workspace": "Ish oʻrni",
     "loading": "Yuklanmoqda…",
-    "seeAll": "Barchasini ko‘rish",
+    "seeAll": "Barchasini koʻrish",
     "close": "Yopish",
     "cancel": "Bekor qilish",
     "save": "Saqlash",
@@ -28,7 +28,7 @@
     "home": "TripMe — asosiy sahifaga",
     "main": "Asosiy navigatsiya",
     "menu": "Menyu",
-    "account": "Shaxsiy kabinet",
+    "account": "Shaxsiy hisob",
     "about": "Biz haqimizda",
     "calendar": "Arzon narxlar taqvimi",
     "news": "Yangiliklar",
@@ -36,7 +36,7 @@
     "contacts": "Aloqa",
     "sitemap": "Sayt xaritasi",
     "homeShort": "Bosh sahifa",
-    "blog": "Blog"
+    "blog": "Jurnal"
   },
   "search": {
     "modeLabel": "Nimani qidirmoqchisiz",
@@ -53,7 +53,7 @@
     "datePlaceholder": "Sanalarni tanlang",
     "duration": "Muddat",
     "who": "Kim boradi",
-    "submit": "Turlarni qidirish",
+    "submit": "Tur qidirish",
     "clearField": "Tozalash: {field}",
     "nights": "0 kecha | {n} kecha | {n} kecha | {n} kecha",
     "adults": "0 katta yosh | {n} katta yosh | {n} katta yosh | {n} katta yosh",
@@ -65,12 +65,12 @@
       "duration": "Davomiyligi",
       "earlier": "Oldingi oy",
       "later": "Keyingi oy",
-      "pickStart": "Jo‘nash kunini tanlang",
-      "pickEnd": "Oraliq bo‘yicha qidirish uchun oxirgi jo‘nash kunini belgilang — {latest} dan kechiktirmay",
-      "rangeChosen": "{range}: {count} ta jo‘nash kuni — eng arzonlarini ko‘rsatamiz | {range}: {count} ta jo‘nash kuni — eng arzonlarini ko‘rsatamiz | {range}: {count} ta jo‘nash kuni — eng arzonlarini ko‘rsatamiz | {range}: {count} ta jo‘nash kuni — eng arzonlarini ko‘rsatamiz",
+      "pickStart": "Joʻnash kunini tanlang",
+      "pickEnd": "Oraliq boʻyicha qidirish uchun oxirgi joʻnash kunini belgilang — {latest} dan kechiktirmay",
+      "rangeChosen": "{range}: {count} ta joʻnash kuni — eng arzonlarini koʻrsatamiz | {range}: {count} ta joʻnash kuni — eng arzonlarini koʻrsatamiz | {range}: {count} ta joʻnash kuni — eng arzonlarini koʻrsatamiz | {range}: {count} ta joʻnash kuni — eng arzonlarini koʻrsatamiz",
       "flex": "±{days} kun",
-      "flexHint": "Qo'shni uchish kunlaridagi narxlarni ham ko'rsatamiz",
-      "flexChosen": "Uchish {day} ±2 kun: {range} — eng arzonlarini ko'rsatamiz",
+      "flexHint": "Qoʻshni uchish kunlaridagi narxlarni ham koʻrsatamiz",
+      "flexChosen": "Uchish {day} ±2 kun: {range} — eng arzonlarini koʻrsatamiz",
       "hotels": "Joylashish sanalari",
       "excursions": "Boshlanish sanalari"
     },
@@ -79,15 +79,15 @@
       "adultsHint": "12 yoshdan katta",
       "kids": "Bolalar",
       "kidsHint": "0 — {max} yosh",
-      "agesLead": "Jo‘nash sanasidagi bolalar yoshi",
+      "agesLead": "Joʻnash sanasidagi bolalar yoshi",
       "child": "{n}-bola",
       "infant": "bir yoshgacha",
       "years": "{n} yosh",
-      "more": "Qo‘shish: {what}",
+      "more": "Qoʻshish: {what}",
       "less": "Ayirish: {what}"
     },
     "sheetDone": "Tayyor",
-    "edit": "O‘zgartirish",
+    "edit": "Oʻzgartirish",
     "summaryEmpty": "Qayerga uchamiz?",
     "nightsRange": "{from}–{to} kecha",
     "showcase": {
@@ -116,11 +116,11 @@
     },
     "popular": {
       "title": "Ommabop turlar va maxsus takliflar",
-      "all": "Barcha yo‘nalishlar"
+      "all": "Barcha yoʻnalishlar"
     },
     "seo": {
       "title": "TripMe — Toshkentdan turlar, mehmonxonalar va ekskursiyalar",
-      "description": "O‘zbekistondan Turkiya, Misr, BAA, Tailand va Maldiv orollariga turlar. Narx butun paket uchun: parvoz, mehmonxona va transfer. TripMe menejeri tanlab, bron qilib beradi.",
+      "description": "Oʻzbekistondan Turkiya, Misr, BAA, Tailand va Maldiv orollariga turlar. Narx butun paket uchun: parvoz, mehmonxona va transfer. TripMe menejeri tanlab, bron qilib beradi.",
       "ogTitle": "TripMe — Toshkentdan turlar",
       "ogDescription": "Parvoz, mehmonxona va transfer bitta narxda. TripMe menejeri tanlab, bron qilib beradi."
     },
@@ -130,25 +130,25 @@
       "hotels": "Mehmonxonalar",
       "excursions": "Ekskursiyalar",
       "esim": "eSIM",
-      "loading": "Yo‘nalishlar yuklanmoqda…",
+      "loading": "Yoʻnalishlar yuklanmoqda…",
       "unavailable": "Hozircha mavjud emas"
     }
   },
   "footer": {
     "countries": "Davlatlar",
-    "directions": "Yo‘nalishlar",
+    "directions": "Yoʻnalishlar",
     "social": "Ijtimoiy tarmoqlar",
     "legal": "Huquqiy ma’lumot",
     "copyright": "© {year} TripMe. Barcha huquqlar himoyalangan.",
     "sitemap": "Sayt xaritasi",
     "allCountries": "Barcha davlatlar",
-    "allDirections": "Barcha yo‘nalishlar",
+    "allDirections": "Barcha yoʻnalishlar",
     "company": "Kompaniya",
     "about": "Kompaniya haqida",
-    "blog": "Blog",
-    "contacts": "Kontaktlar",
-    "contactUs": "Biz bilan bog‘laning",
-    "hours": "Du–Sha, 09:00 — 18:00",
+    "blog": "Jurnal",
+    "contacts": "Aloqa",
+    "contactUs": "Biz bilan bogʻlaning",
+    "hours": "Du–Sh, 09:00 — 18:00",
     "entity": "",
     "socials": {
       "telegram": "Telegram",
@@ -156,10 +156,10 @@
       "facebook": "Facebook"
     },
     "payments": {
-      "title": "To‘lov va xavfsizlik",
-      "note": "To‘lov bankning himoyalangan sahifasida, 3D Secure qo‘llab-quvvatlanadi. Biz qabul qilamiz:"
+      "title": "Toʻlov va xavfsizlik",
+      "note": "Toʻlov bankning himoyalangan sahifasida, 3D Secure qoʻllab-quvvatlanadi. Biz qabul qilamiz:"
     },
-    "agentStatus": "«TRIPME» MChJ — turagent. Turistik xizmatlarni shartnomada ko‘rsatilgan hamkor turoperatorlar ko‘rsatadi. Saytdagi narxlar ma’lumot uchun; to‘lov to‘lov kunidagi turoperator kursi bo‘yicha so‘mda amalga oshiriladi.",
+    "agentStatus": "«TRIPME» MChJ — turagent. Turistik xizmatlarni shartnomada koʻrsatilgan hamkor turoperatorlar koʻrsatadi. Saytdagi narxlar ma’lumot uchun; toʻlov toʻlov kunidagi turoperator kursi boʻyicha soʻmda amalga oshiriladi.",
     "tagline": "Turlarni solishtiring. Tanlov aniq."
   },
   "country": {
@@ -173,10 +173,10 @@
     "azerbaijan": "Ozarbayjon",
     "india": "Hindiston",
     "indonesia": "Indoneziya",
-    "kazakhstan": "Qozog‘iston",
+    "kazakhstan": "Qozogʻiston",
     "china": "Xitoy",
     "russia": "Rossiya",
-    "uzbekistan": "O‘zbekiston",
+    "uzbekistan": "Oʻzbekiston",
     "armenia": "Armaniston",
     "velikobritaniya": "Buyuk Britaniya",
     "vengriya": "Vengriya",
@@ -208,7 +208,7 @@
     "shymkent": "Chimkent",
     "samarkand": "Samarqand",
     "male": "Male",
-    "hurghada": "Xurg‘ada",
+    "hurghada": "Xurgʻada",
     "sharm": "Sharm ash-Shayx",
     "phuket": "Phuket",
     "bangkok": "Bangkok",
@@ -223,12 +223,12 @@
     "baku": "Boku",
     "bukhara": "Buxoro",
     "urgench": "Urganch",
-    "fergana": "Farg‘ona"
+    "fergana": "Fargʻona"
   },
   "route": {
     "tashkentAntalya": "Toshkent — Antaliya",
     "tashkentDubai": "Toshkent — Dubay",
-    "tashkentHurghada": "Toshkent — Xurg‘ada",
+    "tashkentHurghada": "Toshkent — Xurgʻada",
     "tashkentIstanbul": "Toshkent → Istanbul",
     "tashkentPhuket": "Toshkent — Phuket",
     "tashkentMoscow": "Toshkent → Moskva",
@@ -241,7 +241,7 @@
   },
   "filters": {
     "title": "Filtrlar",
-    "hotelName": "Mehmonxona nomi bo‘yicha qidirish",
+    "hotelName": "Mehmonxona nomi boʻyicha qidirish",
     "stars": "Mehmonxona yulduzlari",
     "price": "Tur narxi",
     "rating": "Mehmonxona reytingi",
@@ -251,15 +251,15 @@
     "any": "Har qanday",
     "priceFrom": "dan",
     "priceTo": "gacha",
-    "priceUnit": "so‘m",
+    "priceUnit": "soʻm",
     "reset": "Filtrlarni tozalash ({count})",
     "districts": "Tuman",
     "suppliers": "Turoperator",
     "suppliersNote": "Belgi olib tashlansa, operatorga umuman murojaat qilinmaydi.",
     "resetShort": "Tozalash ({count})",
     "nothing": "Hech narsa topilmadi",
-    "showAll": "Hammasini ko'rsatish ({count})",
-    "showLess": "Yig'ish",
+    "showAll": "Hammasini koʻrsatish ({count})",
+    "showLess": "Yigʻish",
     "districtSearch": "Tumanni topish",
     "active": "Tanlangan filtrlar",
     "removeOne": "«{name}» filtrini olib tashlash",
@@ -268,21 +268,21 @@
       "RO": "Ovqatsiz (RO)",
       "BB": "Faqat nonushta (BB)",
       "HB": "Yarim pansion (HB)",
-      "FB": "To'liq pansion (FB)",
+      "FB": "Toʻliq pansion (FB)",
       "FBT": "Sanatoriy: ovqat + davolanish (FBT)",
       "AI": "Hammasi kiritilgan (AI)",
       "UAI": "Ultra hammasi kiritilgan (UAI)",
-      "PROGRAM": "Tur dasturi bo'yicha"
+      "PROGRAM": "Tur dasturi boʻyicha"
     },
     "hotels": "Mehmonxona",
     "hotelSearch": "Mehmonxona nomi",
-    "hotelNothing": "Bunday mehmonxona operatorlarda yo‘q"
+    "hotelNothing": "Bunday mehmonxona operatorlarda yoʻq"
   },
   "results": {
     "headline": "Turlar {destination}, {dates}, {price}dan",
     "route": "{from} dan {to} ga",
     "allTours": "Barcha turlar",
-    "anywhere": "barcha yo‘nalishlar",
+    "anywhere": "barcha yoʻnalishlar",
     "sort": "Saralash",
     "sortPopular": "Avval ommabop",
     "sortPriceAsc": "Avval arzon",
@@ -290,38 +290,38 @@
     "sortRating": "Avval yuqori reytingli",
     "priceFor": "{nights}, {guests} uchun narx",
     "loading": "Turlar qidirilmoqda…",
-    "empty": "Hech narsa topilmadi. Sanalarni o‘zgartiring yoki filtrlarni kamaytiring.",
+    "empty": "Hech narsa topilmadi. Sanalarni oʻzgartiring yoki filtrlarni kamaytiring.",
     "seoTitle": "Turlar — {destination} · TripMe",
-    "seoDescription": "TripMe’da O‘zbekistondan turlar, mehmonxonalar va ekskursiyalar: butun paket narxi va uchish sanalari.",
+    "seoDescription": "TripMe’da Oʻzbekistondan turlar, mehmonxonalar va ekskursiyalar: butun paket narxi va uchish sanalari.",
     "nonRefundable": "Qaytarilmaydigan",
     "prompt": "Qayerga uchamiz?",
-    "chooseRoute": "Uchish shahri, yo‘nalish va sanani tanlang — turlarni tanlab beramiz.",
-    "loadMore": "Yana ko‘rsatish",
+    "chooseRoute": "Uchish shahri, yoʻnalish va sanani tanlang — turlarni tanlab beramiz.",
+    "loadMore": "Yana koʻrsatish",
     "loadingMore": "Yana yuklanmoqda…",
-    "end": "So‘rovingiz bo‘yicha barchasi {total} ta taklif",
-    "loadMoreFailed": "Yana yuklab bo‘lmadi. Qayta urinib ko‘ring.",
+    "end": "Soʻrovingiz boʻyicha barchasi {total} ta taklif",
+    "loadMoreFailed": "Yana yuklab boʻlmadi. Qayta urinib koʻring.",
     "bookAtOperator": "Bronlashga",
     "aboutHotel": "Mehmonxona haqida",
     "programme": "Dastur",
     "fare": "Tarif",
     "filters": "Filtrlar",
     "settling": "Eng yaqin uchish sanasi tanlanmoqda…",
-    "progress": "Takliflar yig‘ilmoqda: {done} / {total}",
+    "progress": "Takliflar yigʻilmoqda: {done} / {total}",
     "progressWaiting": "Hali kutyapmiz: {names}",
     "progressDone": "Qidiruv yakunlandi",
-    "daysTitle": "Jo‘nash kuni bo‘yicha narxlar",
+    "daysTitle": "Joʻnash kuni boʻyicha narxlar",
     "daysAll": "Barcha sanalar",
     "daysCheapest": "Eng arzon",
-    "dayEmpty": "tur yo‘q",
+    "dayEmpty": "tur yoʻq",
     "priceFrom": "{price}dan",
-    "departure": "Jo‘nash",
+    "departure": "Joʻnash",
     "returnOn": "qaytish {date}",
     "perPerson": "≈ kishi boshiga {price}",
-    "showMore": "Yana {count} ta ko‘rsatish",
-    "dayFiltered": "Faqat {date} jo‘nash",
-    "clearDay": "Barcha sanalarni ko‘rsatish",
+    "showMore": "Yana {count} ta koʻrsatish",
+    "dayFiltered": "Faqat {date} joʻnash",
+    "clearDay": "Barcha sanalarni koʻrsatish",
     "operator": "Operator",
-    "failed": "Operatorlar javob bermadi. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
+    "failed": "Operatorlar javob bermadi. Bir daqiqadan soʻng qayta urinib koʻring.",
     "retry": "Qidiruvni takrorlash",
     "sourcePrice": "operatorda {price}",
     "headlineBare": "Turlar {destination}, {dates}",
@@ -331,11 +331,11 @@
       "replace": "Lidda almashtirish",
       "title": "Turni {ref} ga biriktirish"
     },
-    "showTours": "Hech narsa topilmadi | {count} ta turni ko'rsatish | {count} ta turni ko'rsatish | {count} ta turni ko'rsatish",
+    "showTours": "Hech narsa topilmadi | {count} ta turni koʻrsatish | {count} ta turni koʻrsatish | {count} ta turni koʻrsatish",
     "group": {
       "more": "Yana {variants}",
       "moreFrom": "Yana {variants} · {operators}",
-      "hide": "Variantlarni yig‘ish",
+      "hide": "Variantlarni yigʻish",
       "variants": "{count} ta variant | {count} ta variant | {count} ta variant | {count} ta variant",
       "operators": "{count} ta operator | {count} ta operator | {count} ta operator | {count} ta operator"
     },
@@ -361,14 +361,14 @@
         "headlineBare": "Mehmonxonalar {destination}, {dates}",
         "crumb": "Mehmonxonalar: {to}",
         "seoTitle": "Mehmonxonalar — {destination} · TripMe",
-        "days": "Kirish kuni bo‘yicha narxlar"
+        "days": "Kirish kuni boʻyicha narxlar"
       },
       "excursions": {
         "headline": "Ekskursion turlar {destination}, {dates}, {price}dan",
         "headlineBare": "Ekskursion turlar {destination}, {dates}",
         "crumb": "Ekskursiyalar: {to}",
         "seoTitle": "Ekskursiyalar — {destination} · TripMe",
-        "days": "Boshlanish kuni bo‘yicha narxlar"
+        "days": "Boshlanish kuni boʻyicha narxlar"
       }
     },
     "product": {
@@ -390,7 +390,7 @@
     }
   },
   "auth": {
-    "mode": "Kirish yoki ro‘yxatdan o‘tish",
+    "mode": "Kirish yoki roʻyxatdan oʻtish",
     "login": "Kirish",
     "firstName": "Ism",
     "lastName": "Familiya",
@@ -399,17 +399,17 @@
     "password": "Parol",
     "sending": "Tekshirilmoqda…",
     "backHome": "Saytga qaytish",
-    "errorCredentials": "Pochta va parolni tekshiring — parol kamida {min} ta belgidan iborat bo‘lsin.",
-    "errorFailed": "Kirib bo‘lmadi. Yana urinib ko‘ring.",
+    "errorCredentials": "Pochta va parolni tekshiring — parol kamida {min} ta belgidan iborat boʻlsin.",
+    "errorFailed": "Kirib boʻlmadi. Yana urinib koʻring.",
     "seoTitle": "Kirish — TripMe",
-    "signupSeoTitle": "Ro‘yxatdan o‘tish — TripMe",
+    "signupSeoTitle": "Roʻyxatdan oʻtish — TripMe",
     "emailPlaceholder": "Pochtani kiriting",
     "passwordPlaceholder": "Parolni kiriting",
     "errors": {
-      "invalidCredentials": "Pochta yoki parol noto‘g‘ri",
-      "failed": "Kirib bo‘lmadi. Yana urinib ko‘ring.",
-      "deactivated": "Akkauntingiz o‘chirilgan. Batafsil ma’lumot uchun administratsiyaga murojaat qiling.",
-      "locked": "Kirish urinishlari juda ko‘p. {n} daqiqadan keyin qayta urinib ko‘ring."
+      "invalidCredentials": "Pochta yoki parol notoʻgʻri",
+      "failed": "Kirib boʻlmadi. Yana urinib koʻring.",
+      "deactivated": "Hisobingiz oʻchirilgan. Batafsil ma’lumot uchun administratsiyaga murojaat qiling.",
+      "locked": "Kirish urinishlari juda koʻp. {n} daqiqadan keyin qayta urinib koʻring."
     },
     "expired": "Sessiya tugadi — qaytadan kiring.",
     "confirmPassword": "Parolni takrorlang",
@@ -419,22 +419,22 @@
       "title": "Yangi parol",
       "lead": "Emailni kiriting — parolni almashtirish uchun kod yuboramiz.",
       "send": "Kod olish",
-      "sent": "Agar {email} bilan akkaunt bo'lsa, unga kod yubordik.",
+      "sent": "Agar {email} bilan hisob boʻlsa, unga kod yubordik.",
       "code": "Xatdagi kod",
       "password": "Yangi parol",
       "passwordHint": "Kamida 8 belgi",
       "save": "Saqlash va kirish",
       "again": "Kodni qayta yuborish",
       "back": "Kirishga qaytish",
-      "failed": "Parolni almashtirib bo'lmadi."
+      "failed": "Parolni almashtirib boʻlmadi."
     },
     "phoneLogin": {
       "phoneTitle": "Kirish",
       "phoneLead": "Kirish kodini SMS orqali yuboramiz.",
-      "signupTitle": "Ro‘yxatdan o‘tish",
+      "signupTitle": "Roʻyxatdan oʻtish",
       "signupLead": "Hisob ochish uchun kodni SMS orqali yuboramiz.",
-      "noAccount": "Hisobingiz yo‘qmi?",
-      "toSignup": "Ro‘yxatdan o‘tish",
+      "noAccount": "Hisobingiz yoʻqmi?",
+      "toSignup": "Roʻyxatdan oʻtish",
       "haveAccount": "Hisobingiz bormi?",
       "toLogin": "Kirish",
       "phoneLabel": "Telefon raqami",
@@ -444,80 +444,80 @@
       "emailTitle": "Pochta orqali kirish",
       "codeTitle": "SMS-kod",
       "codeSent": "Kodni {phone} raqamiga yubordik.",
-      "changePhone": "Raqamni o‘zgartirish",
+      "changePhone": "Raqamni oʻzgartirish",
       "codeLabel": "SMS-kod",
       "resendIn": "Kodni qayta yuborish: {time}",
       "resend": "Kodni qayta yuborish",
       "confirm": "Tasdiqlash",
       "codeNote": "Kodni hech kimga, hatto menejerga ham aytmang.",
       "aboutTitle": "Sizga qanday murojaat qilaylik?",
-      "aboutLead": "Ismingizni menejeringiz ko‘radi. Pochta cheklar va sayohat hujjatlari uchun kerak bo‘ladi.",
-      "aboutLeadShort": "Ismingizni menejeringiz ko‘radi.",
+      "aboutLead": "Ismingizni menejeringiz koʻradi. Pochta cheklar va sayohat hujjatlari uchun kerak boʻladi.",
+      "aboutLeadShort": "Ismingizni menejeringiz koʻradi.",
       "emailOptional": "Majburiy emas",
       "continue": "Davom etish",
-      "closedNote": "SMS orqali kirish hozircha ishlamaydi. Akkauntingiz bo‘lsa, pochta va parol bilan kiring.",
-      "emailNote": "Akkauntingiz pochtasi va paroli bilan kiring.",
+      "closedNote": "SMS orqali kirish hozircha ishlamaydi. Hisobingiz boʻlsa, pochta va parol bilan kiring.",
+      "emailNote": "Hisobingiz pochtasi va paroli bilan kiring.",
       "errors": {
-        "phone": "Raqamni to‘liq kiriting.",
+        "phone": "Raqamni toʻliq kiriting.",
         "invalidPhone": "Telefon raqamini tekshiring.",
-        "tooManyRequests": "So‘rovlar juda ko‘p. {time} dan keyin qayta urinib ko‘ring.",
-        "tooManyRequestsLater": "So‘rovlar juda ko‘p. Keyinroq urinib ko‘ring.",
-        "smsUnavailable": "SMS yuborib bo‘lmadi. Bir necha daqiqadan keyin urinib ko‘ring.",
-        "sendFailed": "Kodni yuborib bo‘lmadi. Yana urinib ko‘ring.",
-        "invalidCode": "Kod noto‘g‘ri. Qolgan urinishlar: {n}.",
-        "invalidCodeLast": "Kod noto‘g‘ri. Yangi kod so‘rang.",
-        "invalidCodeGeneric": "Kod noto‘g‘ri. SMSni tekshirib, qayta kiriting.",
-        "consentRequired": "Siz birinchi marta kiryapsiz. Akkaunt yaratish uchun roziligingizni belgilang.",
-        "codeExpired": "Kodning amal qilish muddati tugadi. Yangi kod so‘rang.",
-        "tooManyAttempts": "Urinishlar juda ko‘p. Yangi kod so‘rang.",
-        "locked": "Noto‘g‘ri urinishlar juda ko‘p. {time} dan keyin qayta urinib ko‘ring.",
-        "verifyFailed": "Kodni tekshirib bo‘lmadi. Yana urinib ko‘ring.",
-        "emailTaken": "Bu pochta boshqa akkauntga bog‘langan.",
-        "saveFailed": "Ma’lumotlarni saqlab bo‘lmadi. Yana urinib ko‘ring.",
-        "phoneNotUz": "Faqat O‘zbekiston raqamlari (+998) orqali kirish mumkin.",
-        "phoneAmbiguous": "Bu raqam bir nechta akkauntda ko‘rsatilgan. TripMe ga murojaat qiling, kirishga yordam beramiz.",
-        "testNumber": "Bu raqam bilan kirib bo‘lmaydi.",
-        "emailLoginDisabled": "Pochta va parol orqali kirish o‘chirilgan. Telefon raqami orqali kiring.",
-        "smsUnavailableEmail": "SMS yuborib bo‘lmadi. Keyinroq urinib ko‘ring yoki pochta orqali kiring."
+        "tooManyRequests": "Soʻrovlar juda koʻp. {time} dan keyin qayta urinib koʻring.",
+        "tooManyRequestsLater": "Soʻrovlar juda koʻp. Keyinroq urinib koʻring.",
+        "smsUnavailable": "SMS yuborib boʻlmadi. Bir necha daqiqadan keyin urinib koʻring.",
+        "sendFailed": "Kodni yuborib boʻlmadi. Yana urinib koʻring.",
+        "invalidCode": "Kod notoʻgʻri. Qolgan urinishlar: {n}.",
+        "invalidCodeLast": "Kod notoʻgʻri. Yangi kod soʻrang.",
+        "invalidCodeGeneric": "Kod notoʻgʻri. SMSni tekshirib, qayta kiriting.",
+        "consentRequired": "Siz birinchi marta kiryapsiz. Hisob yaratish uchun roziligingizni belgilang.",
+        "codeExpired": "Kodning amal qilish muddati tugadi. Yangi kod soʻrang.",
+        "tooManyAttempts": "Urinishlar juda koʻp. Yangi kod soʻrang.",
+        "locked": "Notoʻgʻri urinishlar juda koʻp. {time} dan keyin qayta urinib koʻring.",
+        "verifyFailed": "Kodni tekshirib boʻlmadi. Yana urinib koʻring.",
+        "emailTaken": "Bu pochta boshqa hisobga bogʻlangan.",
+        "saveFailed": "Ma’lumotlarni saqlab boʻlmadi. Yana urinib koʻring.",
+        "phoneNotUz": "Faqat Oʻzbekiston raqamlari (+998) orqali kirish mumkin.",
+        "phoneAmbiguous": "Bu raqam bir nechta hisobda koʻrsatilgan. TripMe ga murojaat qiling, kirishga yordam beramiz.",
+        "testNumber": "Bu raqam bilan kirib boʻlmaydi.",
+        "emailLoginDisabled": "Pochta va parol orqali kirish oʻchirilgan. Telefon raqami orqali kiring.",
+        "smsUnavailableEmail": "SMS yuborib boʻlmadi. Keyinroq urinib koʻring yoki pochta orqali kiring."
       },
-      "unavailable": "Kirish vaqtincha ishlamayapti. Birozdan keyin urinib ko‘ring."
+      "unavailable": "Kirish vaqtincha ishlamayapti. Birozdan keyin urinib koʻring."
     }
   },
   "dashboard": {
     "title": "Agent kabineti",
-    "text": "Bo‘lim ishlab chiqilmoqda. Bu yerda mijoz kartalari, qidiruv tarixi va tayyor takliflar bo‘ladi."
+    "text": "Boʻlim ishlab chiqilmoqda. Bu yerda mijoz kartalari, qidiruv tarixi va tayyor takliflar boʻladi."
   },
   "availability": {
     "available": "Bron qilish mumkin",
-    "on_request": "So‘rov bo‘yicha",
-    "stopped": "Sotuv to‘xtatilgan",
+    "on_request": "Soʻrov boʻyicha",
+    "stopped": "Sotuv toʻxtatilgan",
     "unknown": "Aniqlanmoqda"
   },
   "validation": {
-    "required": "Ushbu maydonni to'ldiring",
-    "email": "To'g'ri elektron pochta manzilini kiriting",
-    "phone": "To'g'ri telefon raqamini kiriting",
+    "required": "Ushbu maydonni toʻldiring",
+    "email": "Toʻgʻri elektron pochta manzilini kiriting",
+    "phone": "Toʻgʻri telefon raqamini kiriting",
     "minLength": "Kamida {n} ta belgi",
-    "maxLength": "Ko'pi bilan {n} ta belgi",
+    "maxLength": "Koʻpi bilan {n} ta belgi",
     "sameAs": "Qiymatlar mos kelmadi",
-    "pattern": "Format noto'g'ri",
+    "pattern": "Format notoʻgʻri",
     "fileType": "Faqat {kinds} mumkin",
     "fileSize": "Fayl {max} MB dan katta",
-    "fileDimensions": "{maxWidth}×{maxHeight}px dan katta bo‘lmasin — bu {width}×{height}px",
+    "fileDimensions": "{maxWidth}×{maxHeight}px dan katta boʻlmasin — bu {width}×{height}px",
     "consent": "Shaxsiy ma’lumotlarni qayta ishlashga rozilik kerak"
   },
   "cms": {
     "nav": {
-      "label": "Sayt bo‘limlari",
+      "label": "Sayt boʻlimlari",
       "sections": "Asosiy",
-      "lists": "Ro‘yxatlar",
+      "lists": "Roʻyxatlar",
       "posts": "Maqolalar",
       "leads": "Lidlar",
       "orders": "Buyurtmalar",
       "operators": "Turoperatorlar",
       "points": "TripMe points",
       "analytics": "Analitika",
-      "blogPage": "Blog",
+      "blogPage": "Jurnal",
       "openSite": "Saytni ochish",
       "groups": {
         "work": "Ish",
@@ -534,7 +534,7 @@
       "work": "Mening ishim",
       "team": "Jamoa",
       "media": "Mediateka",
-      "selections": "To‘plamlar",
+      "selections": "Toʻplamlar",
       "tripmeAi": "TripMe AI",
       "hotels": "Mehmonxonalar",
       "hotelMatching": "Moslashtirish"
@@ -550,8 +550,8 @@
     "saving": "Saqlanmoqda…",
     "saved": "Saqlandi",
     "errors": {
-      "load": "Kontentni yuklab bo‘lmadi. Sahifani yangilang.",
-      "save": "Saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+      "load": "Kontentni yuklab boʻlmadi. Sahifani yangilang.",
+      "save": "Saqlab boʻlmadi. Qayta urinib koʻring.",
       "titleMissing": "Sarlavhani barcha tillarda toʻldiring — kerakli ilova ochildi.",
       "imageRejected": "Rasm tekshiruvdan oʻtmadi — almashtiring yoki olib tashlang.",
       "guards": {
@@ -563,16 +563,16 @@
         "orderMissing": "Buyurtma topilmadi — oʻchirilgan boʻlishi mumkin.",
         "firstNameRequired": "Mijoz ismini kiriting.",
         "phoneRequired": "Telefon raqamini kiriting.",
-        "pointsBelowZero": "Balans manfiy bo‘la olmaydi.",
-        "tierName": "Darajaning nomi bo‘lishi kerak.",
-        "tierThreshold": "Chegara — nol yoki undan ko‘p ball.",
+        "pointsBelowZero": "Balans manfiy boʻla olmaydi.",
+        "tierName": "Darajaning nomi boʻlishi kerak.",
+        "tierThreshold": "Chegara — nol yoki undan koʻp ball.",
         "tierDiscount": "Chegirma — 0 dan 100 foizgacha.",
         "pointsRate": "Kurs — valyuta birligi uchun ballar soni.",
         "tierMissing": "Daraja topilmadi.",
         "customerMissing": "Mijoz topilmadi.",
         "cancelReason": "Buyurtmani bekor qilish sababini kiriting.",
-        "passportExpired": "Pasport sayohat tugashidan oldin muddati tugaydi — buyurtmani tasdiqlab bo‘lmaydi.",
-        "passportShort": "Pasport sayohat tugaganidan keyin yana 6 oy amal qilishi kerak — buyurtmani tasdiqlab bo‘lmaydi.",
+        "passportExpired": "Pasport sayohat tugashidan oldin muddati tugaydi — buyurtmani tasdiqlab boʻlmaydi.",
+        "passportShort": "Pasport sayohat tugaganidan keyin yana 6 oy amal qilishi kerak — buyurtmani tasdiqlab boʻlmaydi.",
         "confirmationIncomplete": "Buyurtmani hozircha tasdiqlab boʻlmaydi — shartlar bajarilmagan.",
         "receiptRequired": "Mijoz pullari uchun chek ilova qiling.",
         "reverseForbidden": "Toʻlovni faqat rahbar storno qila oladi.",
@@ -582,63 +582,63 @@
         "amountPositive": "Summa noldan katta boʻlishi kerak.",
         "rateMissing": "Soʻmga kursni kiriting.",
         "supplierRefRequired": "Yetkazib beruvchidagi bron raqamini kiriting.",
-        "depositPercent": "Depozit 30 dan 100 gacha butun foiz bo‘lishi kerak.",
+        "depositPercent": "Depozit 30 dan 100 gacha butun foiz boʻlishi kerak.",
         "receiptLocked": "Toʻlov chekini oʻchirib boʻlmaydi — toʻlovni storno qiling.",
         "serviceCancelled": "Bekor qilingan xizmatni tasdiqlab boʻlmaydi.",
-        "serviceIssued": "Rasmiylashtirilgan xizmatni o'zgartirib bo'lmaydi",
-        "packageLocked": "Turpaket buyurtma ma'lumotlari orqali o'zgaradi",
-        "orderClosed": "Yopilgan buyurtmaga xizmat qo'shib bo'lmaydi",
+        "serviceIssued": "Rasmiylashtirilgan xizmatni oʻzgartirib boʻlmaydi",
+        "packageLocked": "Turpaket buyurtma ma'lumotlari orqali oʻzgaradi",
+        "orderClosed": "Yopilgan buyurtmaga xizmat qoʻshib boʻlmaydi",
         "serviceDates": "Tugash sanasi boshlanishidan oldin",
-        "requestUnsecured": "Hozircha turoperatorga so‘rov yuborib bo‘lmaydi: imzolangan shartnoma va kamida 30% oldindan to‘lov (chek bilan) kerak."
+        "requestUnsecured": "Hozircha turoperatorga soʻrov yuborib boʻlmaydi: imzolangan shartnoma va kamida 30% oldindan toʻlov (chek bilan) kerak."
       }
     },
     "upload": {
       "choose": "Yuklash uchun bosing",
       "orDrop": "yoki faylni tashlang",
       "replace": "Almashtirish",
-      "remove": "O‘chirish",
+      "remove": "Oʻchirish",
       "library": "Galereyadan",
       "missing": "Fayl mavjud emas — rasmni qayta yuklang yoki galereyadan tanlang."
     },
     "banner": {
       "title": "Banner",
-      "lead": "Banner bosh sahifaning yuqori qismida ko‘rsatiladi.",
+      "lead": "Banner bosh sahifaning yuqori qismida koʻrsatiladi.",
       "languageTabs": "Kontent tili",
       "fields": {
         "title": "Sarlavha",
         "titlePlaceholder": "Sarlavhani kiriting",
         "image": "Rasm",
         "imageHint": "PNG yoki JPG (maks. {width}×{height}px), hajmi {size} MB gacha",
-        "subtitle": "Qo‘shimcha sarlavha",
+        "subtitle": "Qoʻshimcha sarlavha",
         "subtitlePlaceholder": "Sarlavha ostidagi matn",
-        "subtitleHint": "Bo‘sh — dizayndagi matn ko‘rinadi.",
+        "subtitleHint": "Boʻsh — dizayndagi matn koʻrinadi.",
         "inherited": "Oʻz rasmi yoʻq — saytda {locale} tilidagi rasm koʻrsatiladi. Banner rasmsiz qolishi uchun uni oʻsha yerda oʻchiring."
       }
     },
     "dashboard": {
       "title": "Salom, {name}",
-      "lead": "Sayt mazmuni shu yerdan o‘zgartiriladi.",
-      "editable": "Nimalarni o‘zgartirish mumkin",
+      "lead": "Sayt mazmuni shu yerdan oʻzgartiriladi.",
+      "editable": "Nimalarni oʻzgartirish mumkin",
       "soon": "Tez orada"
     },
     "loading": "Yuklanmoqda…",
     "back": "Orqaga",
     "lists": {
-      "title": "Ro‘yxatlar",
-      "lead": "Bo‘limlar uchun elementlar to‘plami: kartochkalar, afzalliklar, savol-javoblar.",
-      "create": "Yangi ro‘yxat",
+      "title": "Roʻyxatlar",
+      "lead": "Boʻlimlar uchun elementlar toʻplami: kartochkalar, afzalliklar, savol-javoblar.",
+      "create": "Yangi roʻyxat",
       "untitled": "Nomsiz",
-      "empty": "Hozircha ro‘yxatlar yo‘q.",
+      "empty": "Hozircha roʻyxatlar yoʻq.",
       "items": "elementlar: {count}",
-      "delete": "Ro‘yxatni o‘chirish",
-      "editorLead": "Elementlar shu tartibda ko‘rsatiladi.",
-      "name": "Ro‘yxat nomi",
+      "delete": "Roʻyxatni oʻchirish",
+      "editorLead": "Elementlar shu tartibda koʻrsatiladi.",
+      "name": "Roʻyxat nomi",
       "namePlaceholder": "Masalan, Pre-Sale",
-      "nameHint": "Faqat muharrirlarga ko‘rinadi — mehmon bo‘lim sarlavhasini o‘qiydi.",
-      "nameRequired": "Ro‘yxat nomini kiriting",
-      "titleRequired": "Har bir elementda kamida bitta tilda sarlavha bo‘lishi kerak",
-      "addItem": "Element qo‘shish",
-      "removeItem": "Elementni o‘chirish",
+      "nameHint": "Faqat muharrirlarga koʻrinadi — mehmon boʻlim sarlavhasini oʻqiydi.",
+      "nameRequired": "Roʻyxat nomini kiriting",
+      "titleRequired": "Har bir elementda kamida bitta tilda sarlavha boʻlishi kerak",
+      "addItem": "Element qoʻshish",
+      "removeItem": "Elementni oʻchirish",
       "moveUp": "Yuqoriga",
       "moveDown": "Pastga",
       "itemTitle": "Sarlavha",
@@ -646,33 +646,33 @@
       "itemDescription": "Tavsif",
       "itemDescriptionPlaceholder": "Qisqa izoh",
       "itemLink": "Havola",
-      "itemLinkHint": "Sayt ichidagi yo‘l. Bo‘sh — kartochka bosilmaydi.",
+      "itemLinkHint": "Sayt ichidagi yoʻl. Boʻsh — kartochka bosilmaydi.",
       "itemImage": "Rasm",
-      "itemImageHint": "PNG, JPG yoki WebP, 8 MB gacha. Bo‘sh — placeholder ko‘rinadi.",
+      "itemImageHint": "PNG, JPG yoki WebP, 8 MB gacha. Boʻsh — placeholder koʻrinadi.",
       "badgeLabel": "Beyj",
       "badgeType": "Beyj turi",
       "badgePlaceholder": "Masalan, Hit",
-      "badgeHint": "Kartochkadagi matn. Bo‘sh — beyj bo‘lmaydi.",
+      "badgeHint": "Kartochkadagi matn. Boʻsh — beyj boʻlmaydi.",
       "badgeNone": "Beyjsiz",
-      "badgeNeedsLabel": "Beyj turi tanlangan, lekin matn yo‘q — bu tilda beyj ko‘rinmaydi.",
+      "badgeNeedsLabel": "Beyj turi tanlangan, lekin matn yoʻq — bu tilda beyj koʻrinmaydi.",
       "badgeTypes": {
         "primary": "Asosiy",
         "secondary": "Ikkilamchi",
         "sale": "Chegirma"
       },
       "uploading": "Rasm yuklanmoqda…",
-      "uploadFailed": "Rasmni yuklab bo‘lmadi",
+      "uploadFailed": "Rasmni yuklab boʻlmadi",
       "confirmDelete": {
         "title": "Roʻyxat oʻchirilsinmi?",
         "lead": "Roʻyxat u ishlatilgan boʻlimlardan yoʻqoladi."
       },
-      "kind": "Ro‘yxat turi",
-      "chooseKind": "Yangi ro‘yxat",
-      "chooseKindLead": "Bu ro‘yxat qaysi bo‘lim uchun? Element maydonlari turiga bog‘liq.",
+      "kind": "Roʻyxat turi",
+      "chooseKind": "Yangi roʻyxat",
+      "chooseKindLead": "Bu roʻyxat qaysi boʻlim uchun? Element maydonlari turiga bogʻliq.",
       "createConfirm": "Yaratish",
-      "kindLocked": "Ro‘yxat bo‘limda ishlatilmoqda — avval u yerda almashtiring, keyin turini o‘zgartiring.",
+      "kindLocked": "Roʻyxat boʻlimda ishlatilmoqda — avval u yerda almashtiring, keyin turini oʻzgartiring.",
       "question": "Savol",
-      "questionPlaceholder": "Masalan, Turni qanday to‘lash mumkin?",
+      "questionPlaceholder": "Masalan, Turni qanday toʻlash mumkin?",
       "answer": "Javob",
       "answerPlaceholder": "Qisqa va tushunarli javob",
       "settings": "Roʻyxat sozlamalari",
@@ -688,69 +688,69 @@
       "ratingLabel": "Baho",
       "rating": "5 dan {n}",
       "reviewPhoto": "Rasm",
-      "reviewPhotoHint": "Kvadrat rasm. Bo‘sh — bosh harflar ko‘rinadi."
+      "reviewPhotoHint": "Kvadrat rasm. Boʻsh — bosh harflar koʻrinadi."
     },
     "sections": {
-      "empty": "Hozircha bo‘lim yo‘q — birinchisini qo‘shing.",
-      "removedNote": "«{title}» bo‘limi o‘chirildi.",
+      "empty": "Hozircha boʻlim yoʻq — birinchisini qoʻshing.",
+      "removedNote": "«{title}» boʻlimi oʻchirildi.",
       "undo": "Qaytarish",
       "shown": "Saytda",
       "hidden": "Yashirin",
-      "drag": "Tartibni o‘zgartirish uchun torting",
+      "drag": "Tartibni oʻzgartirish uchun torting",
       "source": "Kartochkalar manbasi",
       "heading": "Sarlavha",
-      "list": "Ro‘yxat",
-      "listPlaceholder": "Ro‘yxatni tanlang",
-      "noLists": "«{kind}» turidagi ro‘yxat yo‘q — yarating.",
-      "editList": "Ro‘yxatni ochish",
-      "createList": "Ro‘yxat yaratish",
-      "noList": "ro‘yxat tanlanmagan",
+      "list": "Roʻyxat",
+      "listPlaceholder": "Roʻyxatni tanlang",
+      "noLists": "«{kind}» turidagi roʻyxat yoʻq — yarating.",
+      "editList": "Roʻyxatni ochish",
+      "createList": "Roʻyxat yaratish",
+      "noList": "roʻyxat tanlanmagan",
       "articles": "Maqolalar",
-      "articlesLatest": "So‘nggi chop etilganlar",
-      "postsHint": "Hech narsa tanlanmagan — so‘nggi maqolalar ko‘rsatiladi.",
+      "articlesLatest": "Soʻnggi chop etilganlar",
+      "postsHint": "Hech narsa tanlanmagan — soʻnggi maqolalar koʻrsatiladi.",
       "layout": "Joylashuv",
       "noLayout": "joylashuvsiz",
-      "overflow": "Ro‘yxatda {items} ta element bor, joylashuv esa {capacity} tasini sig‘diradi — qolganlari ko‘rinmaydi.",
-      "link": "«Hammasini ko‘rish» havolasi",
-      "linkHint": "Bo‘sh — havola bo‘lmaydi.",
+      "overflow": "Roʻyxatda {items} ta element bor, joylashuv esa {capacity} tasini sigʻdiradi — qolganlari koʻrinmaydi.",
+      "link": "«Hammasini koʻrish» havolasi",
+      "linkHint": "Boʻsh — havola boʻlmaydi.",
       "anchor": "Langar",
-      "anchorHint": "Bo‘limga havola uchun: /#langar. hot langari faqat «Qaynoq yo‘nalishlar»da: «Chegirmali» tezkor havolasi unga olib boradi.",
-      "anchorContact": "«Kontaktlar» blokining doimiy langari: /#contact.",
+      "anchorHint": "Boʻlimga havola uchun: /#langar. hot langari faqat «Qaynoq yoʻnalishlar»da: «Chegirmali» tezkor havolasi unga olib boradi.",
+      "anchorContact": "«Aloqa» blokining doimiy langari: /#contact.",
       "problems": {
-        "title": "Sarlavha yo‘q",
-        "list": "Ro‘yxat tanlanmagan",
+        "title": "Sarlavha yoʻq",
+        "list": "Roʻyxat tanlanmagan",
         "layout": "Joylashuv tanlanmagan",
         "anchor": "«{anchor}» langari band",
         "body": "Matn yoʻq",
         "single": "Sahifada bunday blok faqat bitta boʻlishi mumkin",
-        "anchorContact": "«contact» langari «Kontaktlar» blokiga biriktirilgan",
-        "anchorHot": "«hot» langari faqat «Qaynoq yo‘nalishlar» uchun"
+        "anchorContact": "«contact» langari «Aloqa» blokiga biriktirilgan",
+        "anchorHot": "«hot» langari faqat «Qaynoq yoʻnalishlar» uchun"
       },
       "discard": "Bekor qilish",
       "leave": {
         "title": "Saqlamasdan chiqasizmi?",
-        "lead": "Bo‘limlardagi o‘zgarishlar yo‘qoladi.",
+        "lead": "Boʻlimlardagi oʻzgarishlar yoʻqoladi.",
         "confirm": "Chiqish"
       },
       "layouts": {
-        "custom": "O‘z to‘ri",
-        "title": "O‘z joylashuvi",
+        "custom": "Oʻz toʻri",
+        "title": "Oʻz joylashuvi",
         "submit": "Yaratish",
-        "lead": "12 ustunli to‘r. Ustunlar «_» bilan, ustun ichidagi kataklar «.» bilan ajratiladi.",
+        "lead": "12 ustunli toʻr. Ustunlar «_» bilan, ustun ichidagi kataklar «.» bilan ajratiladi.",
         "name": "Nomi",
-        "namePlaceholder": "Masalan, Oltita to‘rda",
-        "grid": "To‘r",
+        "namePlaceholder": "Masalan, Oltita toʻrda",
+        "grid": "Toʻr",
         "gridHint": "4_4_4 — qatorda uchta · 8_4 — keng va tor · 8_4.4.4 — katta va uchta kichik · 4_4_4_4_4_4 — oltita",
         "created": "Joylashuv yaratildi",
-        "failed": "Joylashuvni yaratib bo‘lmadi."
+        "failed": "Joylashuvni yaratib boʻlmadi."
       },
       "headingOptional": "Sarlavha (ixtiyoriy)",
       "subtitle": "Kichik sarlavha",
       "subtitlePlaceholder": "Sarlavha ostidagi bir-ikki qator",
       "headingPlaceholders": {
-        "hero": "Masalan, TripMe blogi",
+        "hero": "Masalan, TripMe jurnali",
         "featured": "Masalan, Hafta maqolasi",
-        "cards": "Masalan, Qaynoq yo‘nalishlar",
+        "cards": "Masalan, Qaynoq yoʻnalishlar",
         "features": "Masalan, Nega TripMe",
         "faq": "Masalan, Savol-javoblar",
         "feed": "Masalan, Barcha maqolalar",
@@ -767,14 +767,14 @@
       "imageHint": "Ixtiyoriy. Keng rasm, PNG, JPG yoki WebP, 8 MB gacha — matn ustiga tushadi.",
       "featuredPost": "Maqola",
       "featuredLatest": "Eng yangisi",
-      "featuredHint": "«Eng yangisi» yangi maqola chiqqanda o‘zi almashadi.",
+      "featuredHint": "«Eng yangisi» yangi maqola chiqqanda oʻzi almashadi.",
       "pageSize": "Birdaniga maqolalar",
-      "pageSizeHint": "Qolganlari «Yana ko‘rsatish» tugmasi orqali.",
+      "pageSizeHint": "Qolganlari «Yana koʻrsatish» tugmasi orqali.",
       "excludeFeatured": "Asosiy maqolani lentada takrorlamaslik",
       "feedSummary": "{n} tadan",
       "anchorHintBlog": "Blokka havola uchun: /blog#nom. Lotin harflari, raqamlar va chiziqchalar.",
       "language": "Til",
-      "notFilled": "To‘ldirilmagan",
+      "notFilled": "Toʻldirilmagan",
       "featuredAuto": "Avtomatik",
       "featuredPick": "Maqolani tanlash",
       "eyebrow": "Belgi",
@@ -790,7 +790,7 @@
         "tone": "Rang",
         "imageSide": "Rasm",
         "listSize": "Roʻyxatdagi maqolalar",
-        "accent": "Sarlavhadagi urg‘u"
+        "accent": "Sarlavhadagi urgʻu"
       },
       "optionValues": {
         "style": {
@@ -819,12 +819,12 @@
         "quote": "Masalan, Soʻnggi yillardagi eng yaxshi taʼtil — hammasi mayda-chuydasigacha oʻylangan."
       },
       "accent": {
-        "label": "Sarlavhadagi urg‘u",
-        "title": "Sarlavhadagi urg‘u",
+        "label": "Sarlavhadagi urgʻu",
+        "title": "Sarlavhadagi urgʻu",
         "all": "Barcha variantlar",
         "values": {
           "pill": "Plashka",
-          "none": "Urg‘usiz",
+          "none": "Urgʻusiz",
           "color": "Rang",
           "underline": "Tagiga chiziq",
           "marker": "Marker",
@@ -832,14 +832,14 @@
           "frame": "Ramka",
           "gold": "Grafit"
         },
-        "words": "Urg‘u uchun so‘zlar",
-        "wordTip": "So‘zni bosing. Shift — ketma-ket bir nechtasini tanlash."
+        "words": "Urgʻu uchun soʻzlar",
+        "wordTip": "Soʻzni bosing. Shift — ketma-ket bir nechtasini tanlash."
       },
       "imageLight": "Yorug‘ mavzu uchun rasm",
-      "imageDark": "Qorong‘i mavzu uchun rasm",
-      "imageDarkHint": "Ixtiyoriy. Tanlanmasa, qorong‘i mavzuda yorug‘ mavzu rasmi ko‘rsatiladi.",
+      "imageDark": "Qorongʻi mavzu uchun rasm",
+      "imageDarkHint": "Ixtiyoriy. Tanlanmasa, qorongʻi mavzuda yorug‘ mavzu rasmi koʻrsatiladi.",
       "overlay": "Rasm qoraytirilishi: {n}%",
-      "overlayDark": "Qorong‘i mavzuda qoraytirish: {n}%"
+      "overlayDark": "Qorongʻi mavzuda qoraytirish: {n}%"
     },
     "builder": {
       "unsaved": "Saqlanmagan oʻzgarishlar bor",
@@ -877,13 +877,13 @@
         "step4": "Deyarli tayyor…"
       },
       "themes": {
-        "light": "Ko‘rib chiqish: yorug‘ mavzu",
-        "dark": "Ko‘rib chiqish: qorong‘i mavzu"
+        "light": "Koʻrib chiqish: yorug‘ mavzu",
+        "dark": "Koʻrib chiqish: qorongʻi mavzu"
       }
     },
     "posts": {
       "title": "Maqolalar",
-      "lead": "Blog materiallari: yaratish, tahrirlash va chop etish.",
+      "lead": "Jurnal materiallari: yaratish, tahrirlash va chop etish.",
       "create": "Yangi maqola",
       "createConfirm": "Yaratish",
       "newTitle": "Yangi maqola",
@@ -895,7 +895,7 @@
       "published": "Chop etilgan",
       "draft": "Qoralama",
       "publishedLabel": "Maqolani chop etish",
-      "delete": "Maqolani o'chirish",
+      "delete": "Maqolani oʻchirish",
       "errors": {
         "needsRussian": "Chop etish uchun ruscha sarlavha kerak."
       },
@@ -940,13 +940,13 @@
         "author": "Muallif",
         "status": "Holat",
         "published": "Chop etilgan",
-        "updated": "O‘zgartirilgan",
+        "updated": "Oʻzgartirilgan",
         "languages": "Tillar"
       },
       "legal": "Huquqiy sahifa",
       "withTour": "Tur bilan",
-      "translated": "Sarlavha to‘ldirilgan",
-      "notTranslated": "Tarjima yo‘q",
+      "translated": "Sarlavha toʻldirilgan",
+      "notTranslated": "Tarjima yoʻq",
       "filters": {
         "all": "Barcha maqolalar",
         "published": "Chop etilganlar",
@@ -958,20 +958,20 @@
         "open": "Muharrirda ochish",
         "can": {
           "article": {
-            "title": "Blog uchun maqola",
-            "text": "Mavzuni yozing — blog tuzilmasi bo‘yicha uch tilda qoralama yozaman",
+            "title": "Jurnal uchun maqola",
+            "text": "Mavzuni yozing — jurnal tuzilmasi boʻyicha uch tilda qoralama yozaman",
             "prompt": "Maqola yozing: "
           },
           "ideas": {
-            "title": "Mavzu g‘oyalari",
-            "text": "Blogda hali yo‘q mavzularni taklif qilaman",
-            "prompt": "Yaqin bir oy uchun blogga 5 ta mavzu taklif qiling"
+            "title": "Mavzu gʻoyalari",
+            "text": "Jurnalda hali yoʻq mavzularni taklif qilaman",
+            "prompt": "Yaqin bir oy uchun jurnalga 5 ta mavzu taklif qiling"
           }
         },
-        "createdText": "Maqola qoralamasi tayyor. Faktlarni tekshiring, muqova qo‘shing va muharrirda e’lon qiling.",
-        "revisedText": "Qoralamani so‘rovingiz bo‘yicha yangiladim. O‘zgarishlarni muharrirda tekshiring.",
-        "emptyText": "Javob berib bo‘lmadi. So‘rovni boshqacha yozib ko‘ring.",
-        "missingImages": "Mediatekada mos rasm topilmadi: {n}. Ularni muharrirda qo‘shing.",
+        "createdText": "Maqola qoralamasi tayyor. Faktlarni tekshiring, muqova qoʻshing va muharrirda e’lon qiling.",
+        "revisedText": "Qoralamani soʻrovingiz boʻyicha yangiladim. Oʻzgarishlarni muharrirda tekshiring.",
+        "emptyText": "Javob berib boʻlmadi. Soʻrovni boshqacha yozib koʻring.",
+        "missingImages": "Mediatekada mos rasm topilmadi: {n}. Ularni muharrirda qoʻshing.",
         "withImages": "matndagi rasmlar: {n}"
       }
     },
@@ -1079,25 +1079,25 @@
         "replace": "Xizmatni almashtirish",
         "assigned": "Tur lidga biriktirildi",
         "confirmTitle": "Liddagi xizmat almashtirilsinmi?",
-        "confirmText": "Hozir lidda «{hotel}». Yangi xizmat uning o‘rnini egallaydi, yaratilgan buyurtmalar o‘zgarmaydi.",
+        "confirmText": "Hozir lidda «{hotel}». Yangi xizmat uning oʻrnini egallaydi, yaratilgan buyurtmalar oʻzgarmaydi.",
         "confirm": "Almashtirish",
         "clear": "Xizmatni olib tashlash",
         "clearTitle": "Xizmat liddan olib tashlansinmi?",
-        "clearText": "«{hotel}» liddan olib tashlanadi. Yaratilgan buyurtmalar o‘zgarmaydi.",
+        "clearText": "«{hotel}» liddan olib tashlanadi. Yaratilgan buyurtmalar oʻzgarmaydi.",
         "clearConfirm": "Olib tashlash",
         "cleared": "Xizmat liddan olib tashlandi",
-        "add": "Xizmat qo‘shish",
-        "tourHint": "To‘liq qidiruvda tanlash",
+        "add": "Xizmat qoʻshish",
+        "tourHint": "Toʻliq qidiruvda tanlash",
         "esimHint": "Mamlakat va tarif",
-        "assignedEsim": "eSIM lidga qo‘shildi"
+        "assignedEsim": "eSIM lidga qoʻshildi"
       },
-      "registered": "Ro‘yxatdan o‘tgan mijoz",
+      "registered": "Roʻyxatdan oʻtgan mijoz",
       "consentGiven": "Ma’lumotlarni qayta ishlashga rozilik: {date}",
       "sla": {
         "minutes": "{n} daq",
         "hours": "{h} soat {m} daq",
         "days": "{n} kun",
-        "overdueHint": "{n} daqiqadan ortiq javob yo‘q",
+        "overdueHint": "{n} daqiqadan ortiq javob yoʻq",
         "answered": "Birinchi javob {wait} ichida",
         "waiting": "Javob kutmoqda: {wait}",
         "waitingLate": "Javob kutmoqda: {wait} — me’yor {n} daqiqa"
@@ -1105,12 +1105,12 @@
       "orderNeedsTour": "Avval lid uchun turni tanlang",
       "tabs": {
         "tour": "Xizmat",
-        "request": "Mijoz va so'rov",
+        "request": "Mijoz va soʻrov",
         "orders": "Buyurtmalar",
         "history": "Tarix"
       },
       "queues": {
-        "free": "Bo‘sh",
+        "free": "Boʻsh",
         "mine": "Meniki",
         "all": "Barchasi",
         "allMine": "Barcha mavjud"
@@ -1119,10 +1119,10 @@
         "tour": "Xizmat",
         "noTour": "Xizmat tanlanmagan",
         "site": "saytdan",
-        "manual": "qo‘lda",
+        "manual": "qoʻlda",
         "take": "Olish",
         "guests": "0 mehmon | {n} mehmon | {n} mehmon | {n} mehmon",
-        "noFree": "Bo‘sh lidlar yo‘q — hammasi ishda.",
+        "noFree": "Boʻsh lidlar yoʻq — hammasi ishda.",
         "kinds": {
           "tour": "Tur",
           "hotel": "Mehmonxona",
@@ -1135,32 +1135,32 @@
         "historyPrevious": "Avvalgi: {trip}"
       },
       "next": {
-        "action": "Yangi so‘rov",
+        "action": "Yangi soʻrov",
         "created": "{ref} yaratildi",
         "doneWithOrder": "Sayohat yakunlandi: {order} — {status}.",
         "doneRejected": "Mijoz rad etdi.",
-        "historyNext": "Yangi so‘rov yaratildi ",
-        "historyFrom": "So‘rov asosida yaratildi ",
+        "historyNext": "Yangi soʻrov yaratildi ",
+        "historyFrom": "Soʻrov asosida yaratildi ",
         "quoteAccepted": "Mijoz chatda tanladi: {title}",
         "quoteDeclined": "Mijozga mos kelmadi: {title}"
       },
       "related": {
-        "title": "Mijozning boshqa so‘rovlari",
+        "title": "Mijozning boshqa soʻrovlari",
         "noTour": "Xizmatsiz"
       },
-      "account": "Akkaunt ma’lumotlari",
+      "account": "Hisob ma’lumotlari",
       "esim": {
         "country": "Mamlakat",
         "countryPlaceholder": "Mijoz qayerga boradi",
         "from": "{price} dan",
         "loading": "Tariflar yuklanmoqda…",
-        "noPlans": "Bu mamlakat uchun hozircha tarif yo‘q"
+        "noPlans": "Bu mamlakat uchun hozircha tarif yoʻq"
       },
       "rejectReasons": {
         "expensive": "Qimmat",
         "bought_elsewhere": "Boshqalardan sotib oldi",
         "changed_mind": "Sayohatdan voz kechdi",
-        "unreachable": "Bog‘lanib bo‘lmadi"
+        "unreachable": "Bogʻlanib boʻlmadi"
       },
       "reject": {
         "title": "Rad etish sababi",
@@ -1168,31 +1168,31 @@
         "pick": "Sababni tanlang"
       },
       "ai": {
-        "read": "So'rov bo'yicha turlarni AI bilan tanlash",
-        "reading": "So'rovni o'qiyapman va katalogdan mehmonxonalarni qidiryapman…",
-        "understood": "AI so'rovni shunday tushundi",
+        "read": "Soʻrov boʻyicha turlarni AI bilan tanlash",
+        "reading": "Soʻrovni oʻqiyapman va katalogdan mehmonxonalarni qidiryapman…",
+        "understood": "AI soʻrovni shunday tushundi",
         "find": "Turlarni topish",
         "openSearch": "Qidiruvni ochish",
-        "again": "Qayta o'qish",
+        "again": "Qayta oʻqish",
         "hide": "Yashirish",
-        "anywhere": "yo'nalish aniqlanmadi",
-        "noDestination": "Bu yo'nalish bizning reyslarimizda yo'q, uni qidiruvda tanlang",
+        "anywhere": "yoʻnalish aniqlanmadi",
+        "noDestination": "Bu yoʻnalish bizning reyslarimizda yoʻq, uni qidiruvda tanlang",
         "datesAssumed": "Sanalar aytilmagan, eng yaqin haftani qidiramiz",
-        "agesAssumed": "Bolalar yoshi aytilmagan, 7 yosh qo'yildi. Mijozdan aniqlang",
-        "crowded": "Bunday ko'p mehmon odatda bitta xonaga joylashtirilmaydi. Ehtimol, ikkita xona kerak",
+        "agesAssumed": "Bolalar yoshi aytilmagan, 7 yosh qoʻyildi. Mijozdan aniqlang",
+        "crowded": "Bunday koʻp mehmon odatda bitta xonaga joylashtirilmaydi. Ehtimol, ikkita xona kerak",
         "noHotels": "Mehmonxonalar katalogda topilmadi",
-        "missingHotels": "Katalogda yo'q: {names}",
+        "missingHotels": "Katalogda yoʻq: {names}",
         "budget": {
           "person": "{amount} bir kishi uchun",
           "total": "{amount} hammaga"
         },
         "unavailable": "AI hozir ishlamayapti",
-        "empty": "So'rovda o'qiydigan narsa yo'q",
-        "failed": "AI javob bermadi. Qayta urinib ko'ring",
+        "empty": "Soʻrovda oʻqiydigan narsa yoʻq",
+        "failed": "AI javob bermadi. Qayta urinib koʻring",
         "room": "{n}-xona",
-        "split": "Bunday ko'p mehmon bitta xonaga joylashtirilmaydi. Quyida har bir xona uchun qidiring",
-        "choose": "Mijoz bir nechta yo'nalishni ko'rib chiqmoqda. Har birini alohida qidiring",
-        "resortMissing": "«{resort}» kurorti operatorlar ro'yxatida topilmadi, butun mamlakat bo'yicha qidiramiz"
+        "split": "Bunday koʻp mehmon bitta xonaga joylashtirilmaydi. Quyida har bir xona uchun qidiring",
+        "choose": "Mijoz bir nechta yoʻnalishni koʻrib chiqmoqda. Har birini alohida qidiring",
+        "resortMissing": "«{resort}» kurorti operatorlar roʻyxatida topilmadi, butun mamlakat boʻyicha qidiramiz"
       }
     },
     "orders": {
@@ -1201,24 +1201,24 @@
       "empty": "Hozircha buyurtmalar yoʻq.",
       "noMatches": "Hech nima topilmadi.",
       "search": "Buyurtmalarni qidirish",
-      "searchPlaceholder": "Sayohatchi, mehmonxona, operator yoki raqam…",
+      "searchPlaceholder": "Sayyoh, mehmonxona, operator yoki raqam…",
       "back": "Orqaga",
       "missing": "Buyurtma topilmadi.",
       "createdOn": "{date} da yaratilgan",
-      "passportShort": "Pasport sayohat tugaganidan keyin {n} oydan kam amal qiladi — buyurtmani tasdiqlab bo‘lmaydi.",
+      "passportShort": "Pasport sayohat tugaganidan keyin {n} oydan kam amal qiladi — buyurtmani tasdiqlab boʻlmaydi.",
       "passportExpired": "Pasport sayohat tugashidan oldin muddati tugaydi.",
       "filters": {
         "all": "Barcha holatlar"
       },
       "sections": {
-        "traveller": "Sayohatchi",
+        "traveller": "Sayyoh",
         "trip": "Tur",
         "booking": "Bron",
         "history": "Holatlar tarixi"
       },
       "columns": {
         "number": "Raqam",
-        "traveller": "Sayohatchi",
+        "traveller": "Sayyoh",
         "trip": "Yoʻnalish",
         "departure": "Uchish · kecha",
         "party": "Mehmonlar",
@@ -1230,7 +1230,7 @@
         "sum": "Summa"
       },
       "fields": {
-        "traveller": "Asosiy sayohatchi FIO",
+        "traveller": "Asosiy sayyoh FIO",
         "passport": "Pasport seriyasi va raqami",
         "passportExpires": "Amal qilish muddati",
         "country": "Davlat",
@@ -1324,27 +1324,27 @@
         "confirm": "Yetkazib beruvchi tasdiqladi — bron raqamini kiriting",
         "refLabel": "Yetkazib beruvchidagi bron №",
         "confirmed": "Xizmat tasdiqlandi",
-        "add": "Xizmat qo'shish",
+        "add": "Xizmat qoʻshish",
         "issue": "Rasmiylashtirish",
-        "edit": "O'zgartirish",
+        "edit": "Oʻzgartirish",
         "remove": "Olib tashlash",
         "issueTitle": "Xizmatni rasmiylashtirish",
         "issueConfirm": "Rasmiylashtirish",
         "issueFile": "Polis, chipta yoki vaucher (ixtiyoriy)",
-        "deleteTitle": "Xizmat o'chirilsinmi?",
-        "deleteText": "«{name}» hali tasdiqlanmagan va buyurtmadan o'chiriladi.",
-        "deleteConfirm": "O'chirish",
+        "deleteTitle": "Xizmat oʻchirilsinmi?",
+        "deleteText": "«{name}» hali tasdiqlanmagan va buyurtmadan oʻchiriladi.",
+        "deleteConfirm": "Oʻchirish",
         "cancelTitle": "Xizmat bekor qilinsinmi?",
         "cancelText": "«{name}» allaqachon tasdiqlangan. U buyurtmada chizilgan holda qoladi va summaga kirmaydi.",
         "cancelConfirm": "Xizmatni bekor qilish",
-        "added": "Xizmat qo'shildi",
+        "added": "Xizmat qoʻshildi",
         "updated": "Xizmat saqlandi",
         "removed": "Xizmat olib tashlandi",
         "issued": "Xizmat rasmiylashtirildi",
         "form": {
           "addTitle": "Yangi xizmat",
           "editTitle": "Xizmat",
-          "add": "Qo'shish",
+          "add": "Qoʻshish",
           "kind": "Xizmat turi",
           "title": "Nomi",
           "supplier": "Yetkazib beruvchi",
@@ -1355,10 +1355,10 @@
           "note": "Izoh",
           "datesWrong": "Tugash sanasi boshlanishidan oldin",
           "examples": {
-            "insurance": "Kafolat sug'urtasi, 2 sayyoh",
+            "insurance": "Kafolat sugʻurtasi, 2 sayyoh",
             "transfer": "Aeroport — mehmonxona — aeroport",
             "flight": "TAS — IST, Uzbekistan Airways",
-            "hotel": "Qo'shimcha tun, Rixos Premium",
+            "hotel": "Qoʻshimcha tun, Rixos Premium",
             "excursion": "Kapadokiya, 1 kun",
             "visa": "Shengen vizasi, 2 sayyoh"
           }
@@ -1395,14 +1395,14 @@
         "goServices": "Xizmatni tasdiqlash",
         "goFinance": "Toʻlovni qabul qilish",
         "goDetails": "Pasportni kiritish",
-        "payment": "To‘lov qabul qilindi",
-        "request": "Turoperatorga so‘rov yuborish",
+        "payment": "Toʻlov qabul qilindi",
+        "request": "Turoperatorga soʻrov yuborish",
         "beforeRequest": "yuborishdan oldin",
-        "requestGate": "So‘rov turoperatorga faqat imzolangan shartnoma va kamida 30% oldindan to‘lov (chek bilan) qabul qilingach yuboriladi. Shu tarzda ta’minlanmagan bronlar yuborilmaydi.",
-        "requestGateFull": "So‘rov yetkazib beruvchiga faqat to‘liq to‘lov (chek bilan) qabul qilingach yuboriladi.",
-        "requestGatePassport": "Pasport qaytgandan keyin yana {n} oy amal qilishi kerak, aks holda so‘rovni yuborib bo‘lmaydi.",
-        "requestBlocked": "Avval shartnoma va kamida 30% oldindan to‘lov",
-        "requestBlockedFull": "Avval to‘liq to‘lov",
+        "requestGate": "Soʻrov turoperatorga faqat imzolangan shartnoma va kamida 30% oldindan toʻlov (chek bilan) qabul qilingach yuboriladi. Shu tarzda ta’minlanmagan bronlar yuborilmaydi.",
+        "requestGateFull": "Soʻrov yetkazib beruvchiga faqat toʻliq toʻlov (chek bilan) qabul qilingach yuboriladi.",
+        "requestGatePassport": "Pasport qaytgandan keyin yana {n} oy amal qilishi kerak, aks holda soʻrovni yuborib boʻlmaydi.",
+        "requestBlocked": "Avval shartnoma va kamida 30% oldindan toʻlov",
+        "requestBlockedFull": "Avval toʻliq toʻlov",
         "goSigning": "Imzoni ochish"
       },
       "tabs": {
@@ -1435,33 +1435,33 @@
         "pdf": "PDF ochish",
         "readyTitle": "Shartnoma yuborishga tayyor",
         "readyText": "Mijoz havolani kabinet va chatda oladi va SMS kod bilan imzolaydi",
-        "notReadyTitle": "Shartnomani hozircha yuborib bo'lmaydi",
-        "saveFirst": "Avval quyidagi o'zgarishlarni saqlang",
+        "notReadyTitle": "Shartnomani hozircha yuborib boʻlmaydi",
+        "saveFirst": "Avval quyidagi oʻzgarishlarni saqlang",
         "send": "Imzoga yuborish",
         "sentToast": "Shartnoma mijozga yuborildi",
         "travellers": "Shartnomadagi sayyohlar",
-        "addTraveller": "Qo'shish",
-        "noTravellers": "Sayyohlarni mijoz profilidan yoki qo'lda qo'shing. Ismlar pasportdagidek lotin harflarida",
+        "addTraveller": "Qoʻshish",
+        "noTravellers": "Sayyohlarni mijoz profilidan yoki qoʻlda qoʻshing. Ismlar pasportdagidek lotin harflarida",
         "lastName": "Familiya",
         "firstName": "Ism",
-        "birthDate": "Tug'ilgan sana",
+        "birthDate": "Tugʻilgan sana",
         "removeTraveller": "Sayyohni olib tashlash",
         "travellersSaved": "Sayyohlar saqlandi",
         "terms": "Mijoz uchun bekor qilish shartlari",
-        "termsPlaceholder": "Turni bekor qilsangiz, faqat bron bo'yicha haqiqiy xarajatlarni ushlab qolamiz: …",
-        "termsNote": "Mijoz bu matnni shartnomada ko'radi. Undagi operator nomi buyurtmani yuborishga yo'l qo'ymaydi",
+        "termsPlaceholder": "Turni bekor qilsangiz, faqat bron boʻyicha haqiqiy xarajatlarni ushlab qolamiz: …",
+        "termsNote": "Mijoz bu matnni shartnomada koʻradi. Undagi operator nomi buyurtmani yuborishga yoʻl qoʻymaydi",
         "termsSaved": "Bekor qilish shartlari saqlandi",
-        "operatorNamed": "Matnda «{term}» bor. Mijoz operator nomlarini ko'rmasligi kerak, uni olib tashlang",
+        "operatorNamed": "Matnda «{term}» bor. Mijoz operator nomlarini koʻrmasligi kerak, uni olib tashlang",
         "source": {
           "order": "Buyurtma uchun alohida tahrir",
           "template": "Operator shablonidan",
-          "none": "Operatorda shablon yo'q"
+          "none": "Operatorda shablon yoʻq"
         },
-        "editTemplate": "shablonni o'zgartirish",
+        "editTemplate": "shablonni oʻzgartirish",
         "versions": "Versiyalar va imzolar",
         "columns": {
           "version": "Versiya",
-          "changes": "Nima o'zgardi",
+          "changes": "Nima oʻzgardi",
           "status": "Holat",
           "when": "Qachon"
         },
@@ -1474,27 +1474,27 @@
           "withdrawn": "Qaytarib olingan"
         },
         "office": "Ofisda imzolash",
-        "officeText": "Mijoz kodni telefoni bilan skanerlaydi, raqami orqali kiradi va imzolaydi. Qog'oz kerak emas",
+        "officeText": "Mijoz kodni telefoni bilan skanerlaydi, raqami orqali kiradi va imzolaydi. Qogʻoz kerak emas",
         "copyLink": "Havolani nusxalash",
         "linkCopied": "Havola nusxalandi",
         "qrLabel": "Imzolash havolasining QR kodi",
-        "paper": "Qog'oz shartnoma",
+        "paper": "Qogʻoz shartnoma",
         "paperText": "SMS orqali imzo ishga tushguncha imzolangan shartnoma skanini yuklash mumkin",
-        "paperAdmin": "Faqat admin uchun: SMS orqali imzo allaqachon ishlaydi. Jurnalda «qog'ozda» belgisi qoladi",
+        "paperAdmin": "Faqat admin uchun: SMS orqali imzo allaqachon ishlaydi. Jurnalda «qogʻozda» belgisi qoladi",
         "paperUpload": "Skanni yuklash",
         "issues": {
           "closed": "Buyurtma yopilgan yoki arxivda",
           "esim": "eSIM uchun imzo kerak emas",
-          "no_phone": "Mijozda telefon yo'q",
-          "no_services": "Xizmatlarni qo'shing",
-          "no_price": "Xizmatlardan birida narx yo'q",
+          "no_phone": "Mijozda telefon yoʻq",
+          "no_services": "Xizmatlarni qoʻshing",
+          "no_price": "Xizmatlardan birida narx yoʻq",
           "no_dates": "Sayohat sanalarini kiriting",
-          "no_travellers": "Sayyohlarni qo'shing",
+          "no_travellers": "Sayyohlarni qoʻshing",
           "traveller_name": "{traveller}: ism va familiya lotincha",
-          "traveller_birth": "{traveller}: tug'ilgan sana",
+          "traveller_birth": "{traveller}: tugʻilgan sana",
           "passport_missing": "{traveller}: pasport raqami va amal qilish muddati",
           "passport_expiry": "{traveller}: pasport qaytgandan keyin 180 kundan kam amal qiladi",
-          "no_terms": "Bekor qilish shartlarini to'ldiring",
+          "no_terms": "Bekor qilish shartlarini toʻldiring",
           "terms_too_long": "Bekor qilish shartlari 4000 belgidan uzun",
           "terms_operator": "Bekor qilish shartlarida operator nomi bor: {term}"
         },
@@ -1511,14 +1511,14 @@
       "keySet": "Kalit saqlangan",
       "keyMissing": "Kalit yoʻq",
       "stored": "•••• saqlangan",
-      "secretHint": "Bo‘sh maydon saqlangan qiymatni o‘zgartirmaydi.",
+      "secretHint": "Boʻsh maydon saqlangan qiymatni oʻzgartirmaydi.",
       "connections": {
         "mirror": "Oyna",
         "api": "API"
       },
       "hints": {
         "mirror": "Turlarni operator saytidan agent kabi qidiramiz",
-        "api": "Kalitlar orqali to‘g‘ridan-to‘g‘ri integratsiya"
+        "api": "Kalitlar orqali toʻgʻridan-toʻgʻri integratsiya"
       },
       "fields": {
         "name": "Nomi",
@@ -1537,38 +1537,38 @@
       "notePlaceholder": "Operator menejeri kontaktlari, shartlar, komissiya…",
       "tips": {
         "siteUrl": "Ma’lumot uchun: operator sayti manzili. Qidiruvga ta’sir qilmaydi.",
-        "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn to‘lov yoqilmaydi.",
-        "cancellationTerms": "Matn mijoz shartnomasiga qo'yiladi. Operator nomisiz: mijoz bu matnni ko'radi"
+        "tin": "9 xonali STIR yoki 14 xonali JSHSHIR. Busiz ushbu operator buyurtmalari uchun onlayn toʻlov yoqilmaydi.",
+        "cancellationTerms": "Matn mijoz shartnomasiga qoʻyiladi. Operator nomisiz: mijoz bu matnni koʻradi"
       },
       "rates": {
         "title": "Hisob-kitob kursi",
-        "lead": "Bu turoperator buyurtmalari bo‘yicha qoldiq uning saytidagi kurs bo‘yicha hisoblanadi, kurs har soatda saqlanadi. Operator valyuta kursini e’lon qilmasa, shartnoma kursi kerak: shunda hisob MB kursi + 2% emas, shu kurs bo‘yicha yuritiladi.",
+        "lead": "Bu turoperator buyurtmalari boʻyicha qoldiq uning saytidagi kurs boʻyicha hisoblanadi, kurs har soatda saqlanadi. Operator valyuta kursini e’lon qilmasa, shartnoma kursi kerak: shunda hisob MB kursi + 2% emas, shu kurs boʻyicha yuritiladi.",
         "site": "Turoperator saytidagi kurs: {rates}. Olingan vaqti: {at}.",
-        "siteMissing": "Turoperator sayti kursni e’lon qilmaydi, hisob shartnoma kursi bo‘yicha, u bo‘lmasa MB kursi + 2% bo‘yicha yuritiladi.",
-        "contract": "Shartnoma kursi, 1 {currency} uchun so‘m",
+        "siteMissing": "Turoperator sayti kursni e’lon qilmaydi, hisob shartnoma kursi boʻyicha, u boʻlmasa MB kursi + 2% boʻyicha yuritiladi.",
+        "contract": "Shartnoma kursi, 1 {currency} uchun soʻm",
         "siteShort": "Saytdagi kurs: {rates}",
         "contractShort": "Shartnoma kursi: {rates}",
-        "none": "Kurs olinmadi, hisob MB kursi + 2% bo‘yicha",
-        "sum": "{value} so‘m"
+        "none": "Kurs olinmadi, hisob MB kursi + 2% boʻyicha",
+        "sum": "{value} soʻm"
       },
-      "cancellationPlaceholder": "Turni bekor qilsangiz, faqat bron bo'yicha haqiqiy xarajatlarni ushlab qolamiz: …"
+      "cancellationPlaceholder": "Turni bekor qilsangiz, faqat bron boʻyicha haqiqiy xarajatlarni ushlab qolamiz: …"
     },
     "points": {
       "title": "TripMe points",
-      "lead": "Ro‘yxatdan o‘tgan mijozlar uchun sayohat ballari va chegirma darajalari.",
-      "loadFailed": "Ballar sozlamalarini yuklab bo‘lmadi.",
+      "lead": "Roʻyxatdan oʻtgan mijozlar uchun sayohat ballari va chegirma darajalari.",
+      "loadFailed": "Ballar sozlamalarini yuklab boʻlmadi.",
       "tiers": {
         "title": "Darajalar",
-        "lead": "Balans chegaraga yetganda mijoz darajaga ega bo‘ladi. Daraja chegirmasini menejer buyurtma narxida qo‘llaydi.",
+        "lead": "Balans chegaraga yetganda mijoz darajaga ega boʻladi. Daraja chegirmasini menejer buyurtma narxida qoʻllaydi.",
         "name": "Nomi",
         "threshold": "Chegara, ball",
         "discount": "Chegirma",
-        "add": "Daraja qo‘shish",
+        "add": "Daraja qoʻshish",
         "create": "Yaratish",
-        "edit": "O‘zgartirish",
-        "empty": "Hozircha darajalar yo‘q.",
-        "confirmDelete": "«{name}» darajasi o‘chirilsinmi?",
-        "deleted": "Daraja o‘chirildi"
+        "edit": "Oʻzgartirish",
+        "empty": "Hozircha darajalar yoʻq.",
+        "confirmDelete": "«{name}» darajasi oʻchirilsinmi?",
+        "deleted": "Daraja oʻchirildi"
       },
       "rates": {
         "title": "Hisoblash",
@@ -1578,24 +1578,24 @@
       },
       "customer": {
         "title": "TripMe points",
-        "loadFailed": "Mijoz ballarini yuklab bo‘lmadi.",
+        "loadFailed": "Mijoz ballarini yuklab boʻlmadi.",
         "missing": "Ballar mavjud emas.",
         "balance": "Balans",
         "tier": "Daraja",
         "discount": "Chegirma",
         "next": "«{tier}» darajasigacha {points} ball qoldi.",
-        "applyHint": "Buyurtma narxiga {percent}% chegirma qo‘llang.",
+        "applyHint": "Buyurtma narxiga {percent}% chegirma qoʻllang.",
         "adjust": "Tuzatish",
         "adjustTitle": "Ballarni tuzatish",
-        "adjustSubmit": "Qo‘llash",
-        "add": "Qo‘shish",
+        "adjustSubmit": "Qoʻllash",
+        "add": "Qoʻshish",
         "take": "Ayirish",
         "amount": "Ball",
         "note": "Sabab",
         "notePlaceholder": "Masalan: sharh uchun bonus",
         "amountRequired": "Ball miqdorini kiriting.",
         "adjusted": "Ballar yangilandi",
-        "adjustFailed": "Ballarni o‘zgartirib bo‘lmadi."
+        "adjustFailed": "Ballarni oʻzgartirib boʻlmadi."
       }
     },
     "analytics": {
@@ -1612,20 +1612,20 @@
       "new": "yangi",
       "kpi": {
         "leads": "Yangi lidlar",
-        "conversion": "To‘lovga konversiya",
-        "paidOrders": "To‘langan buyurtmalar: {n}",
+        "conversion": "Toʻlovga konversiya",
+        "paidOrders": "Toʻlangan buyurtmalar: {n}",
         "revenue": "Tushum",
-        "average": "O‘rtacha chek",
+        "average": "Oʻrtacha chek",
         "response": "Birinchi javob (mediana)",
         "withinSla": "{pct} — {n} daqiqa ichida",
         "conversionShort": "konversiya {pct}"
       },
-      "trendDaily": "Kunlar bo‘yicha lidlar",
-      "trendWeekly": "Haftalar bo‘yicha lidlar",
+      "trendDaily": "Kunlar boʻyicha lidlar",
+      "trendWeekly": "Haftalar boʻyicha lidlar",
       "weekOf": "{date} dan boshlangan hafta",
       "tip": {
         "leads": "Lidlar: {n}",
-        "paid": "To‘langan: {n}",
+        "paid": "Toʻlangan: {n}",
         "revenue": "Tushum: {amount}",
         "orders": "Buyurtmalar: {n}"
       },
@@ -1634,7 +1634,7 @@
         "leads": "Lidlar",
         "answered": "Javob olgan",
         "deal": "Bitim",
-        "paid": "To‘langan",
+        "paid": "Toʻlangan",
         "completed": "Sayohat yakunlangan",
         "fromPrevious": "oldingi qadamdan {pct}",
         "note": "Davrdagi lidlar va ularning har bir qadamga yetganlari. Foiz — davrdagi barcha lidlardan."
@@ -1644,19 +1644,19 @@
         "calm": "Hozir hammasi joyida",
         "unanswered": "{n} daqiqadan ortiq javobsiz",
         "departures": "Yaqin 7 kunda uchish — muammolar bor",
-        "stuck": "Operatorda 48 soatdan ortiq so‘rov",
+        "stuck": "Operatorda 48 soatdan ortiq soʻrov",
         "cancellations": "Davrdagi bekor qilishlar"
       },
       "problems": {
-        "unpaid": "to‘lanmagan",
-        "passport_missing": "pasport yo‘q",
+        "unpaid": "toʻlanmagan",
+        "passport_missing": "pasport yoʻq",
         "passport_short": "pasport < 6 oy",
         "passport_expired": "pasport muddati tugaydi"
       },
       "hours": "{n} soat",
       "mix": {
         "title": "Nima sotilmoqda",
-        "destinations": "Yo‘nalishlar",
+        "destinations": "Yoʻnalishlar",
         "operators": "Turoperatorlar",
         "stars": "Mehmonxona toifasi",
         "hotels": "Top mehmonxonalar"
@@ -1665,12 +1665,12 @@
         "title": "Kanallar",
         "channel": "Kanal",
         "leads": "Lidlar",
-        "paid": "To‘langan",
+        "paid": "Toʻlangan",
         "conversion": "Konversiya"
       },
       "rejections": {
         "title": "Rad etish sabablari",
-        "none": "Davrda rad etishlar yo‘q",
+        "none": "Davrda rad etishlar yoʻq",
         "noReason": "Sababsiz"
       },
       "managers": {
@@ -1679,15 +1679,15 @@
         "leads": "Lidlar",
         "response": "Javob",
         "conversion": "Konversiya",
-        "paid": "To‘langan",
+        "paid": "Toʻlangan",
         "revenue": "Tushum",
         "unassigned": "Tayinlanmagan"
       },
-      "empty": "Bu davr uchun ma’lumot yo‘q",
-      "noSales": "Davrda to‘langan buyurtmalar yo‘q",
-      "unknown": "Ko‘rsatilmagan",
+      "empty": "Bu davr uchun ma’lumot yoʻq",
+      "noSales": "Davrda toʻlangan buyurtmalar yoʻq",
+      "unknown": "Koʻrsatilmagan",
       "noCategory": "Toifasiz",
-      "footnote": "Tushum — davrdagi bekor qilinmagan to‘langan buyurtmalar, O‘zR MB kursi bo‘yicha dollarda; so‘mdagi summa taxminiy. Marja buyurtmalarda tannarx paydo bo‘lganda ko‘rinadi.",
+      "footnote": "Tushum — davrdagi bekor qilinmagan toʻlangan buyurtmalar, OʻzR MB kursi boʻyicha dollarda; soʻmdagi summa taxminiy. Marja buyurtmalarda tannarx paydo boʻlganda koʻrinadi.",
       "views": {
         "overview": "Umumiy",
         "sales": "Savdo",
@@ -1695,13 +1695,13 @@
       },
       "metrics": {
         "leads": "Lidlar",
-        "paid": "To‘lovlar",
+        "paid": "Toʻlovlar",
         "revenue": "Tushum",
-        "paidLong": "To‘langan buyurtmalar"
+        "paidLong": "Toʻlangan buyurtmalar"
       },
-      "metricLabel": "Ko‘rsatkich",
+      "metricLabel": "Koʻrsatkich",
       "mixTabs": {
-        "destinations": "Yo‘nalishlar",
+        "destinations": "Yoʻnalishlar",
         "operators": "Operatorlar",
         "hotels": "Mehmonxonalar",
         "stars": "Toifalar"
@@ -1722,13 +1722,13 @@
         "text": "Matn",
         "spotlight": "Asosiy + roʻyxat",
         "search": "Qidiruv",
-        "contact": "Kontaktlar",
+        "contact": "Aloqa",
         "carousel": "Karusel",
         "reviews": "Sharhlar"
       },
       "sources": {
-        "list": "Ro‘yxat",
-        "posts": "Blog maqolalari",
+        "list": "Roʻyxat",
+        "posts": "Jurnal maqolalari",
         "none": "—"
       }
     },
@@ -1738,12 +1738,12 @@
         "lead": "Butun bosh sahifa: qidiruv, bloklar va kontaktlar — tashrif buyuruvchilar koʻradigan tartibda."
       },
       "blog": {
-        "title": "Blog sahifasi",
-        "lead": "/blog sahifasi qaysi bloklardan va qaysi tartibda yig‘ilgan."
+        "title": "Jurnal sahifasi",
+        "lead": "/blog sahifasi qaysi bloklardan va qaysi tartibda yigʻilgan."
       },
       "seo": {
         "title": "Qidiruv va ijtimoiy tarmoqlarda sahifa",
-        "lead": "Google va havola ko‘rinishi uchun sarlavha va tavsif.",
+        "lead": "Google va havola koʻrinishi uchun sarlavha va tavsif.",
         "metaTitle": "Sarlavha",
         "metaDescription": "Tavsif",
         "length": "{n} / ~{max} belgi"
@@ -1752,18 +1752,18 @@
     "ownership": {
       "column": "Menejer",
       "queue": "Navbat",
-      "queueTitle": "Bo‘sh lid",
+      "queueTitle": "Boʻsh lid",
       "you": "Siz",
       "yours": "Bu lidni siz olib boryapsiz",
-      "queueHint": "Lidni hali hech kim olmagan. Uni oling — u sizniki bo‘ladi va boshqa agentlar uni ko‘rmay qoladi.",
-      "yoursHint": "Lid va uning buyurtmalarini siz va rahbarlar ko‘radi.",
+      "queueHint": "Lidni hali hech kim olmagan. Uni oling — u sizniki boʻladi va boshqa agentlar uni koʻrmay qoladi.",
+      "yoursHint": "Lid va uning buyurtmalarini siz va rahbarlar koʻradi.",
       "theirsHint": "Lidni boshqa menejer olib bormoqda.",
-      "reassignHint": "Xodim ta’tilda bo‘lsa yoki yuklama notekis bo‘lsa, lidni boshqa xodimga o‘tkazing.",
+      "reassignHint": "Xodim ta’tilda boʻlsa yoki yuklama notekis boʻlsa, lidni boshqa xodimga oʻtkazing.",
       "take": "Ishga olish",
       "taken": "Lid endi sizniki",
-      "assign": "O‘tkazish",
+      "assign": "Oʻtkazish",
       "assignPlaceholder": "Xodimni tanlang",
-      "assigned": "Lid o‘tkazildi",
+      "assigned": "Lid oʻtkazildi",
       "roles": {
         "AGENT": "Agent",
         "MANAGER": "Rahbar",
@@ -1780,12 +1780,12 @@
       },
       "history": {
         "title": "Tarix",
-        "empty": "Hozircha hech narsa bo‘lmadi.",
+        "empty": "Hozircha hech narsa boʻlmadi.",
         "created": "Lid yaratildi",
         "createdFor": "Lid yaratildi, {name} olib boradi",
         "taken": "{name} lidni ishga oldi",
-        "assigned": "Lid o‘tkazildi: {from} → {to}",
-        "orderAssigned": "{order} buyurtmasi o‘tkazildi: {to}",
+        "assigned": "Lid oʻtkazildi: {from} → {to}",
+        "orderAssigned": "{order} buyurtmasi oʻtkazildi: {to}",
         "status": "Holat: {from} → {to}",
         "auto": "Avtomatik"
       }
@@ -1796,7 +1796,7 @@
       "total": "Mijoz uchun narx",
       "received": "Mijozdan olindi",
       "balance": "Toʻlanishi qolgan",
-      "rateAt": "turoperator kursi bo‘yicha, {date}",
+      "rateAt": "turoperator kursi boʻyicha, {date}",
       "overpaid": "Ortiqcha toʻlov",
       "suppliers": "Yetkazib beruvchilarga toʻlandi",
       "revenue": "Tushum (kirim − chiqim)",
@@ -1826,7 +1826,7 @@
         "amount": "Summa",
         "currency": "Valyuta",
         "rate": "Soʻmga kurs",
-        "rateHint": "Bugungi turoperator kursi — boshqa kurs qo‘llangan bo‘lsa, o‘zgartiring",
+        "rateHint": "Bugungi turoperator kursi — boshqa kurs qoʻllangan boʻlsa, oʻzgartiring",
         "paidAt": "Toʻlov sanasi",
         "receipt": "Chek yoki kvitansiya",
         "receiptRequired": "Mijoz pullari uchun chek majburiy",
@@ -1857,27 +1857,27 @@
         "overpaid": "Ortiqcha toʻlangan"
       },
       "legacyPaid": "Buyurtma toʻlovlar jurnaligacha toʻlangan va toʻliq toʻlangan hisoblanadi.",
-      "rateAtCbu": "MB kursi + 2% bo‘yicha, {date}",
+      "rateAtCbu": "MB kursi + 2% boʻyicha, {date}",
       "uzumRefund": "Uzum orqali qaytarish",
       "uzumRefundAmount": "Qaytarish summasi",
       "uzumRefundConfirm": "Pulni qaytarish",
       "uzumRefundTitle": "Pulni mijoz kartasiga qaytarasizmi?",
-      "uzumRefundText": "Uzum {amount}ni mijoz to‘lagan kartaga qaytaradi va qaytarish chekini o‘zi beradi. Qaytarishni bekor qilib bo‘lmaydi.",
+      "uzumRefundText": "Uzum {amount}ni mijoz toʻlagan kartaga qaytaradi va qaytarish chekini oʻzi beradi. Qaytarishni bekor qilib boʻlmaydi.",
       "uzumRefundDone": "Qaytarish Uzumga yuborildi",
       "uzumRefundHint": "Summaning bir qismini qaytarish mumkin. Pul mijozga uning kartasi banki belgilagan muddatda tushadi.",
       "cancel": "Bekor qilish",
       "uzumRefunded": "Allaqachon {done} qaytarilgan, yana {left} qaytarish mumkin.",
-      "uzumRefundedFull": "To‘liq qaytarilgan",
+      "uzumRefundedFull": "Toʻliq qaytarilgan",
       "uzumRefundedPart": "{total}dan {done} qaytarilgan",
-      "dueTitle": "Qolganini to‘lash muddati",
-      "dueNone": "ko‘rsatilmagan",
-      "dueDefault": "Sukut bo‘yicha — uchishdan {days} kun oldin. Turoperator tasdig‘iga qarab aniqlang.",
-      "dueOverdue": "muddati o‘tgan",
+      "dueTitle": "Qolganini toʻlash muddati",
+      "dueNone": "koʻrsatilmagan",
+      "dueDefault": "Sukut boʻyicha — uchishdan {days} kun oldin. Turoperator tasdigʻiga qarab aniqlang.",
+      "dueOverdue": "muddati oʻtgan",
       "dueSet": "Muddatni belgilash",
-      "dueEdit": "Muddatni o‘zgartirish",
+      "dueEdit": "Muddatni oʻzgartirish",
       "dueLabel": "Sana",
-      "dueReset": "Sukut bo‘yicha",
-      "rateAtContract": "turoperatorning shartnoma kursi bo‘yicha, {date}"
+      "dueReset": "Sukut boʻyicha",
+      "rateAtContract": "turoperatorning shartnoma kursi boʻyicha, {date}"
     },
     "esim": {
       "title": "eSIM",
@@ -1888,8 +1888,8 @@
         "all": "Barcha holatlar"
       },
       "status": {
-        "awaiting_payment": "To'lov kutilmoqda",
-        "paid": "To'langan",
+        "awaiting_payment": "Toʻlov kutilmoqda",
+        "paid": "Toʻlangan",
         "issued": "Chiqarilgan",
         "issue_failed": "Chiqarilmagan",
         "cancelled": "Bekor qilingan"
@@ -1900,14 +1900,14 @@
         "tariff": "Tarif",
         "price": "Summa",
         "margin": "Marja",
-        "method": "To'lov",
+        "method": "Toʻlov",
         "client": "Mijoz",
         "status": "Holat"
       },
       "retry": "Qayta chiqarish",
       "retried": "eSIM chiqarildi",
       "retryFailed": "Yetkazib beruvchi yana rad etdi",
-      "empty": "Hozircha eSIM xaridlari yo'q.",
+      "empty": "Hozircha eSIM xaridlari yoʻq.",
       "noMatches": "Hech narsa topilmadi."
     },
     "archive": {
@@ -1916,39 +1916,39 @@
       "restore": "Tiklash",
       "badge": "Arxivda",
       "leadTitle": "Lid arxivga yuborilsinmi?",
-      "leadText": "Lid va uning buyurtmalari ishchi ro'yxatlardan yo'qoladi. Tarix, hujjatlar va to'lovlar saqlanadi, lidni tiklash mumkin.",
+      "leadText": "Lid va uning buyurtmalari ishchi roʻyxatlardan yoʻqoladi. Tarix, hujjatlar va toʻlovlar saqlanadi, lidni tiklash mumkin.",
       "orderTitle": "Buyurtma arxivga yuborilsinmi?",
-      "orderText": "Buyurtma ishchi ro'yxatlardan yo'qoladi. Hujjatlar va to'lovlar saqlanadi, buyurtmani tiklash mumkin.",
+      "orderText": "Buyurtma ishchi roʻyxatlardan yoʻqoladi. Hujjatlar va toʻlovlar saqlanadi, buyurtmani tiklash mumkin.",
       "leadDone": "Lid arxivda",
       "orderDone": "Buyurtma arxivda",
       "restored": "Tiklandi",
       "leadSince": "Lid {date} dan arxivda",
       "orderSince": "Buyurtma {date} dan arxivda",
-      "empty": "Arxiv bo'sh.",
+      "empty": "Arxiv boʻsh.",
       "restoreFirst": "Lid arxivda — buyurtma yaratish uchun uni tiklang.",
       "history": {
         "archived": "Arxivga yuborildi",
         "restored": "Arxivdan tiklandi"
       },
       "leadsTitle": "Lidlar arxivi",
-      "leadsLead": "Ishdan olingan lidlar. Tiklash uchun lidni oching yoki butunlay o‘chiring.",
+      "leadsLead": "Ishdan olingan lidlar. Tiklash uchun lidni oching yoki butunlay oʻchiring.",
       "ordersTitle": "Buyurtmalar arxivi",
-      "ordersLead": "Ishdan olingan buyurtmalar. Tiklash uchun buyurtmani oching yoki butunlay o‘chiring.",
+      "ordersLead": "Ishdan olingan buyurtmalar. Tiklash uchun buyurtmani oching yoki butunlay oʻchiring.",
       "delete": {
-        "action": "Butunlay o‘chirish",
-        "title": "Butunlay o‘chirilsinmi?",
-        "confirm": "O‘chirish",
-        "done": "O‘chirildi",
-        "notArchived": "Faqat arxivdan o‘chirish mumkin",
-        "hasPayments": "O‘chirib bo‘lmaydi: buyurtma bo‘yicha to‘lovlar bor",
+        "action": "Butunlay oʻchirish",
+        "title": "Butunlay oʻchirilsinmi?",
+        "confirm": "Oʻchirish",
+        "done": "Oʻchirildi",
+        "notArchived": "Faqat arxivdan oʻchirish mumkin",
+        "hasPayments": "Oʻchirib boʻlmaydi: buyurtma boʻyicha toʻlovlar bor",
         "texts": {
-          "lead": "Lid, uning buyurtmalari, hujjatlari va tarixi qayta tiklanmaydigan tarzda o‘chiriladi. Buyurtmalarda to‘lov bo‘lsa, o‘chirib bo‘lmaydi.",
-          "order": "Buyurtma, uning xizmatlari, hujjatlari va tarixi qayta tiklanmaydigan tarzda o‘chiriladi. To‘lovi bor buyurtmani o‘chirib bo‘lmaydi.",
-          "task": "Vazifa, arxivdagi kichik vazifalari va izohlari qayta tiklanmaydigan tarzda o‘chiriladi.",
-          "note": "Eslatma va o‘qilganlik belgilari qayta tiklanmaydigan tarzda o‘chiriladi.",
-          "selection": "Tanlov qayta tiklanmaydigan tarzda o‘chiriladi.",
-          "staff": "Xodimning akkaunti va kirishi o‘chiriladi. Uning vazifalari, eslatmalari va tarixi «Удалённый сотрудник» nomi bilan qoladi.",
-          "hotel": "Kartochka va uning tarixi o‘chiriladi. Bog‘langan operator mehmonxonalari moslashtirish navbatiga qaytadi."
+          "lead": "Lid, uning buyurtmalari, hujjatlari va tarixi qayta tiklanmaydigan tarzda oʻchiriladi. Buyurtmalarda toʻlov boʻlsa, oʻchirib boʻlmaydi.",
+          "order": "Buyurtma, uning xizmatlari, hujjatlari va tarixi qayta tiklanmaydigan tarzda oʻchiriladi. Toʻlovi bor buyurtmani oʻchirib boʻlmaydi.",
+          "task": "Vazifa, arxivdagi kichik vazifalari va izohlari qayta tiklanmaydigan tarzda oʻchiriladi.",
+          "note": "Eslatma va oʻqilganlik belgilari qayta tiklanmaydigan tarzda oʻchiriladi.",
+          "selection": "Tanlov qayta tiklanmaydigan tarzda oʻchiriladi.",
+          "staff": "Xodimning hisobi va kirishi oʻchiriladi. Uning vazifalari, eslatmalari va tarixi «Удалённый сотрудник» nomi bilan qoladi.",
+          "hotel": "Kartochka va uning tarixi oʻchiriladi. Bogʻlangan operator mehmonxonalari moslashtirish navbatiga qaytadi."
         }
       }
     },
@@ -1962,9 +1962,9 @@
       },
       "allClear": "Hammasi bajarilgan",
       "tiles": {
-        "free_leads": "bo‘sh lid | bo‘sh lid | bo‘sh lid | bo‘sh lid",
+        "free_leads": "boʻsh lid | boʻsh lid | boʻsh lid | boʻsh lid",
         "unanswered_leads": "lidim javob kutmoqda | lidim javob kutmoqda | lidim javob kutmoqda | lidim javob kutmoqda",
-        "unread_messages": "o‘qilmagan xabar | o‘qilmagan xabar | o‘qilmagan xabar | o‘qilmagan xabar",
+        "unread_messages": "oʻqilmagan xabar | oʻqilmagan xabar | oʻqilmagan xabar | oʻqilmagan xabar",
         "requested_orders": "buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda",
         "draft_orders": "buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi",
         "overdue_replies": "mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda"
@@ -1975,29 +1975,29 @@
     },
     "team": {
       "title": "Jamoa",
-      "add": "Xodim qo‘shish",
-      "noAccess": "Bo‘lim faqat administratorlar uchun.",
+      "add": "Xodim qoʻshish",
+      "noAccess": "Boʻlim faqat administratorlar uchun.",
       "tabs": {
         "active": "Ishlayapti",
-        "archived": "O‘chirilgan"
+        "archived": "Oʻchirilgan"
       },
-      "emptyActive": "Hozircha xodimlar yo‘q",
-      "emptyArchived": "O‘chirilganlar yo‘q",
+      "emptyActive": "Hozircha xodimlar yoʻq",
+      "emptyArchived": "Oʻchirilganlar yoʻq",
       "neverSeen": "hali kirmagan",
-      "archivedBadge": "O‘chirilgan",
+      "archivedBadge": "Oʻchirilgan",
       "openLeads": "Ochiq lidlar",
       "openOrders": "Ochiq buyurtmalar",
       "restored": "{name} jamoaga qaytdi",
       "actions": {
         "reset": "Parolni tiklash",
-        "archive": "O‘chirish",
+        "archive": "Oʻchirish",
         "restore": "Tiklash",
-        "phone": "Raqamni o‘zgartirish"
+        "phone": "Raqamni oʻzgartirish"
       },
       "errors": {
         "required": "Email va ismni kiriting",
         "requiredPhone": "Ism va telefon raqamini kiriting",
-        "phoneTaken": "Bu raqam boshqa akkauntda ko‘rsatilgan."
+        "phoneTaken": "Bu raqam boshqa hisobda koʻrsatilgan."
       },
       "create": {
         "title": "Yangi xodim",
@@ -2006,11 +2006,11 @@
         "loginPhone": "Kirish uchun telefon",
         "phoneHint": "Xodim shu raqamga keladigan SMS kodi orqali kiradi.",
         "emailOptional": "Ixtiyoriy",
-        "done": "{name} jamoaga qo‘shildi. {phone} raqamiga SMS kodi orqali kiradi."
+        "done": "{name} jamoaga qoʻshildi. {phone} raqamiga SMS kodi orqali kiradi."
       },
       "reveal": {
         "title": "{name} uchun parol",
-        "once": "Parol bir marta ko‘rsatiladi — uni xodimga bering.",
+        "once": "Parol bir marta koʻrsatiladi — uni xodimga bering.",
         "done": "Tayyor",
         "copy": "Nusxalash",
         "copied": "Nusxalandi"
@@ -2021,30 +2021,30 @@
         "confirm": "Tiklash"
       },
       "archive": {
-        "title": "{name}ni o‘chirasizmi?",
-        "confirm": "O‘chirish",
+        "title": "{name}ni oʻchirasizmi?",
+        "confirm": "Oʻchirish",
         "handTo": "Ishni kimga topshirish",
         "toQueue": "Umumiy navbatga",
-        "done": "{name} o‘chirildi",
+        "done": "{name} oʻchirildi",
         "leads": "0 ta lid | {n} ta lid | {n} ta lid | {n} ta lid",
         "orders": "0 ta buyurtma | {n} ta buyurtma | {n} ta buyurtma | {n} ta buyurtma"
       },
       "phone": {
         "title": "Kirish raqami: {name}",
-        "text": "Xodim shu raqamga keladigan SMS kodi orqali kiradi. Raqam o‘zgarsa, joriy seanslar yakunlanadi.",
+        "text": "Xodim shu raqamga keladigan SMS kodi orqali kiradi. Raqam oʻzgarsa, joriy seanslar yakunlanadi.",
         "confirm": "Saqlash",
         "done": "Raqam saqlandi",
         "unverified": "tasdiqlanmagan",
-        "missing": "raqam yo‘q"
+        "missing": "raqam yoʻq"
       }
     },
     "media": {
       "title": "Mediateka",
       "upload": "Yuklash",
       "uploading": "Yuklanmoqda: {done} / {total}",
-      "drop": "Yuklash uchun qo‘yib yuboring",
+      "drop": "Yuklash uchun qoʻyib yuboring",
       "tooLarge": "{name}: fayl 8 MB dan katta",
-      "badType": "{name}: bu format qo‘llab-quvvatlanmaydi",
+      "badType": "{name}: bu format qoʻllab-quvvatlanmaydi",
       "uploaded": "Yuklandi: {n}",
       "used": "Saytda · {n}",
       "usedIn": "Qayerda ishlatilgan",
@@ -2058,37 +2058,37 @@
       "selectAll": "Hammasini tanlash",
       "clear": "Tanlovni bekor qilish",
       "moveTo": "Papkaga",
-      "moved": "Ko‘chirildi",
-      "remove": "O‘chirish",
-      "removeTitle": "Rasmlarni o‘chirasizmi? | Rasmni o‘chirasizmi? | {n} ta rasmni o‘chirasizmi? | {n} ta rasmni o‘chirasizmi?",
-      "removeLead": "Fayllar ombordan butunlay o‘chiriladi.",
-      "removeUsed": "Ularning bir qismi saytda turibdi — o‘chirilgach, u yerlar bo‘sh qoladi.",
-      "removed": "O‘chirildi",
-      "more": "Yana ko‘rsatish",
+      "moved": "Koʻchirildi",
+      "remove": "Oʻchirish",
+      "removeTitle": "Rasmlarni oʻchirasizmi? | Rasmni oʻchirasizmi? | {n} ta rasmni oʻchirasizmi? | {n} ta rasmni oʻchirasizmi?",
+      "removeLead": "Fayllar ombordan butunlay oʻchiriladi.",
+      "removeUsed": "Ularning bir qismi saytda turibdi — oʻchirilgach, u yerlar boʻsh qoladi.",
+      "removed": "Oʻchirildi",
+      "more": "Yana koʻrsatish",
       "select": "Tanlash",
       "kinds": {
         "post": "Maqola",
-        "list": "Ro‘yxat",
+        "list": "Roʻyxat",
         "section": "Sahifa bloki",
         "banner": "Banner"
       },
       "pages": {
         "home": "Bosh sahifa",
-        "blog": "Blog"
+        "blog": "Jurnal"
       },
       "dimensions": "{w} × {h} px"
     },
     "marketing": {
-      "title": "To‘plamlar",
+      "title": "Toʻplamlar",
       "lead": "Faol: {all}",
-      "search": "To‘plamlarni qidirish",
+      "search": "Toʻplamlarni qidirish",
       "searchPlaceholder": "Nomi, mehmonxona yoki kod",
-      "empty": "Hozircha to‘plamlar yo‘q",
+      "empty": "Hozircha toʻplamlar yoʻq",
       "noMatches": "Hech narsa topilmadi",
       "pickTours": "Turlarni tanlash",
       "archived": "Arxiv",
       "columns": {
-        "title": "To‘plam",
+        "title": "Toʻplam",
         "tours": "Turlar",
         "from": "Narx",
         "dates": "Sanalar",
@@ -2097,16 +2097,16 @@
         "created": "Yaratilgan"
       },
       "toursCount": "{n} tadan {live} ta",
-      "back": "To‘plamlarga",
-      "missing": "To‘plam topilmadi",
-      "created": "To‘plam yaratildi",
+      "back": "Toʻplamlarga",
+      "missing": "Toʻplam topilmadi",
+      "created": "Toʻplam yaratildi",
       "sections": {
         "tours": "Turlar",
         "texts": "Rasmdagi matn",
         "look": "Bezak",
         "share": "Nashr",
         "templates": "Shablonlar",
-        "mode": "Nimani ko‘rsatish",
+        "mode": "Nimani koʻrsatish",
         "tune": "Nozik sozlash",
         "postText": "Post matni",
         "buttons": "Post ostidagi tugmalar"
@@ -2115,15 +2115,15 @@
       "rechecking": "Tekshirilmoqda…",
       "checkedAt": "{date} tekshirilgan",
       "checks": {
-        "same": "Narx o‘zgarmagan",
+        "same": "Narx oʻzgarmagan",
         "changed": "Avval {price}",
-        "gone": "Joy yo‘q",
+        "gone": "Joy yoʻq",
         "unknown": "Tekshirilmadi"
       },
       "remove": "Olib tashlash",
       "up": "Yuqoriga",
       "down": "Pastga",
-      "lastTour": "To‘plamda kamida bitta tur qolishi kerak",
+      "lastTour": "Toʻplamda kamida bitta tur qolishi kerak",
       "fields": {
         "title": "Nomi",
         "kicker": "Ustki sarlavha",
@@ -2157,7 +2157,7 @@
       "noBackground": "Fonsiz",
       "download": "PNG",
       "downloadAll": "Hammasini yuklash",
-      "exportBlocked": "Bu fonni yuklab bo‘lmaydi — boshqasini tanlang",
+      "exportBlocked": "Bu fonni yuklab boʻlmaydi — boshqasini tanlang",
       "post": "Telegram uchun post",
       "copy": "Nusxalash",
       "copied": "Nusxalandi",
@@ -2166,11 +2166,11 @@
       "leads": "Arizalar: {n}",
       "archive": "Arxivga",
       "restore": "Qaytarish",
-      "archivedSince": "To‘plam {date} dan arxivda",
+      "archivedSince": "Toʻplam {date} dan arxivda",
       "language": "Reklama tili",
       "errors": {
         "billing": "Gemini rasmlari uchun pullik tarif kerak — Google Cloud’da billingni yoqing",
-        "gemini": "Gemini hozir javob bermayapti — qayta urinib ko‘ring",
+        "gemini": "Gemini hozir javob bermayapti — qayta urinib koʻring",
         "storage": "Fayl ombori sozlanmagan",
         "noTours": "Kamida bitta turni tanlang"
       },
@@ -2179,20 +2179,20 @@
       "versionsAi": "TripMe ovozida",
       "versionsTemplate": "TripMe shablonlari",
       "writingVersions": "AI variantlarni yozmoqda",
-      "preview": "Ko‘rib chiqish",
+      "preview": "Koʻrib chiqish",
       "postedTimes": "Nashr qilingan: {n}",
       "pricesChecked": "Narxlar tekshirilgan",
       "angles": {
         "compare": "Taqqoslash",
         "escape": "Dam olish",
         "timing": "Muddatlar",
-        "care": "G‘amxo‘rlik"
+        "care": "Gʻamxoʻrlik"
       },
       "panels": {
         "image": "Rasm",
         "post": "Post",
         "video": "Video",
-        "page": "To‘plam",
+        "page": "Toʻplam",
         "tours": "Turlar"
       },
       "backdrops": {
@@ -2241,9 +2241,9 @@
         "write": {
           "title": "AI matn yozmoqda",
           "note": "Odatda bir necha soniya",
-          "read": "Turlar va narxlarni o‘rganmoqda",
+          "read": "Turlar va narxlarni oʻrganmoqda",
           "voice": "TripMe ovozida 4 ta variant yozmoqda",
-          "check": "To‘qima faktlar yo‘qligini tekshirmoqda"
+          "check": "Toʻqima faktlar yoʻqligini tekshirmoqda"
         },
         "paint": {
           "title": "AI fon chizmoqda",
@@ -2255,8 +2255,8 @@
         "templates": {
           "title": "AI shablon yaratmoqda",
           "note": "Odatda bir-ikki soniya",
-          "read": "TripMe vizual uslubini o‘qimoqda",
-          "compose": "4 xil kompozitsiya yig‘moqda",
+          "read": "TripMe vizual uslubini oʻqimoqda",
+          "compose": "4 xil kompozitsiya yigʻmoqda",
           "check": "Brend shriftlari va ranglarini tekshirmoqda"
         }
       },
@@ -2264,29 +2264,29 @@
         "title": "Marketing sozlamalari",
         "voice": "Brend ovozi",
         "managers": "Menejer tugmalari",
-        "voiceHint": "AI har bir generatsiyadan oldin shu matnni o‘qiydi",
+        "voiceHint": "AI har bir generatsiyadan oldin shu matnni oʻqiydi",
         "managersHint": "Post ostidagi 4 tagacha tugma menejerlar Telegramiga olib boradi",
         "buttonName": "Tugmadagi ism",
         "telegram": "Telegram",
-        "addManager": "Menejer qo‘shish",
+        "addManager": "Menejer qoʻshish",
         "reset": "Standartga qaytarish",
         "saved": "Sozlamalar saqlandi",
         "close": "Yopish",
         "footer": "Postga agentlik imzosi",
         "visual": "Vizual uslub",
-        "visualHint": "AI shablon yaratishda shu matnni o‘qiydi"
+        "visualHint": "AI shablon yaratishda shu matnni oʻqiydi"
       },
       "postAi": "AI post matni",
       "postVersions": "Post matni variantlari",
       "scenes": {
-        "skyline": "Osmono‘par binolar",
+        "skyline": "Osmonoʻpar binolar",
         "mosque": "Istanbul",
         "coast": "Tog‘ va dengiz",
         "pyramids": "Ehromlar",
         "pagoda": "Pagoda",
         "tropic": "Tropiklar",
         "atoll": "Suv ustidagi villalar",
-        "mountains": "Tog‘lar"
+        "mountains": "Togʻlar"
       },
       "templates": {
         "generate": "Shablon yaratish",
@@ -2299,11 +2299,11 @@
         "drop": "Mening uslublarimdan olib tashlash"
       },
       "video": {
-        "play": "Ko‘rish",
+        "play": "Koʻrish",
         "pause": "Pauza",
         "position": "Joylashuv",
         "soundOn": "Ovozni yoqish",
-        "soundOff": "Ovozni o‘chirish",
+        "soundOff": "Ovozni oʻchirish",
         "mood": "Musiqa",
         "moods": {
           "warm": {
@@ -2323,17 +2323,17 @@
         "download": "MP4 yuklab olish",
         "publish": "Videoni joylash",
         "published": "Video joylandi",
-        "rendering": "Video yig‘ilmoqda",
-        "renderNote": "Kadrlar va musiqa brauzerda yig‘iladi",
-        "unsupported": "Bu brauzer video yig‘a olmaydi. Studiyani Chrome yoki Edge’da oching.",
+        "rendering": "Video yigʻilmoqda",
+        "renderNote": "Kadrlar va musiqa brauzerda yigʻiladi",
+        "unsupported": "Bu brauzer video yigʻa olmaydi. Studiyani Chrome yoki Edge’da oching.",
         "tooLarge": "Video 48 MB dan katta — kichikroq formatni tanlang"
       },
       "intake": {
-        "noTours": "Birorta mehmonxonani qo‘shib bo‘lmadi",
+        "noTours": "Birorta mehmonxonani qoʻshib boʻlmadi",
         "reasons": {
-          "no_price": "narx yo‘q",
-          "no_date": "uchish sanasi yo‘q",
-          "no_nights": "tunlar soni ko‘rsatilmagan",
+          "no_price": "narx yoʻq",
+          "no_date": "uchish sanasi yoʻq",
+          "no_nights": "tunlar soni koʻrsatilmagan",
           "limit": "tanlovda allaqachon 6 ta tur bor"
         },
         "botHint": "Postlarni Telegramdagi {bot} botiga yuborish mumkin",
@@ -2358,36 +2358,36 @@
         "can": {
           "link": {
             "title": "Post yoki havola",
-            "text": "Turoperator postini yoki t.me havolasini qo‘ying — mehmonxonalarni qidiruvdan topib, tanlov yig‘aman"
+            "text": "Turoperator postini yoki t.me havolasini qoʻying — mehmonxonalarni qidiruvdan topib, tanlov yigʻaman"
           },
           "shot": {
             "title": "Skrinshot",
-            "text": "Taklif skrinshotini qo‘shing — o‘qib chiqaman"
+            "text": "Taklif skrinshotini qoʻshing — oʻqib chiqaman"
           },
           "advice": {
-            "title": "Reklama bo‘yicha maslahat",
-            "text": "Qaynoq turlarni qanday taqdim etish yoki kanalga nima yozishni so‘rang",
-            "prompt": "Qaynoq turlarni Telegram kanalimizda qanday yaxshiroq taqdim etsa bo‘ladi?"
+            "title": "Reklama boʻyicha maslahat",
+            "text": "Qaynoq turlarni qanday taqdim etish yoki kanalga nima yozishni soʻrang",
+            "prompt": "Qaynoq turlarni Telegram kanalimizda qanday yaxshiroq taqdim etsa boʻladi?"
           },
           "own": {
-            "title": "O‘z taklifingiz",
-            "text": "Turni o‘z narxlaringiz bilan yozing — turoperatorlarda tekshirmasdan tanlov yig‘aman",
+            "title": "Oʻz taklifingiz",
+            "text": "Turni oʻz narxlaringiz bilan yozing — turoperatorlarda tekshirmasdan tanlov yigʻaman",
             "prompt": "Bizning taklif: "
           }
         },
-        "emptyText": "Javob berib bo‘lmadi. Savolni boshqacha yozib ko‘ring.",
-        "ownReady": "«{title}» bizning taklifimizni yig‘dim. Turoperatorlarda tekshirmadim — narx va sanalar sizniki, ularni studiyadagi «Turlar» bo‘limida tuzatish mumkin."
+        "emptyText": "Javob berib boʻlmadi. Savolni boshqacha yozib koʻring.",
+        "ownReady": "«{title}» bizning taklifimizni yigʻdim. Turoperatorlarda tekshirmadim — narx va sanalar sizniki, ularni studiyadagi «Turlar» boʻlimida tuzatish mumkin."
       },
       "own": {
         "tag": "bizniki",
         "tip": "Bizning taklif: narxni biz belgilaymiz, turoperatorlarda tekshirilmaydi",
-        "edit": "Qatorni o‘zgartirish",
-        "add": "Qator qo‘shish",
-        "tier": "Mehmonxona nomi o‘rniga toifa",
+        "edit": "Qatorni oʻzgartirish",
+        "add": "Qator qoʻshish",
+        "tier": "Mehmonxona nomi oʻrniga toifa",
         "name": "Mehmonxona yoki nom",
         "stars": "Yulduzlar",
         "meal": "Ovqatlanish",
-        "anyMeal": "Ko‘rsatilmagan",
+        "anyMeal": "Koʻrsatilmagan",
         "district": "Kurort yoki shahar",
         "date": "Uchish sanasi",
         "nights": "Tunlar",
@@ -2398,10 +2398,10 @@
         "invalid": "Nom yoki yulduzlar, sana, tunlar va narx kerak",
         "includes": "Narxga nima kiradi"
       },
-      "applying": "Versiya qo‘llanmoqda…",
+      "applying": "Versiya qoʻllanmoqda…",
       "studio": {
         "rail": "Materiallar",
-        "railNote": "Matn, bezak va surat umumiy: o‘ngdagi o‘zgarish barcha materiallarga tushadi.",
+        "railNote": "Matn, bezak va surat umumiy: oʻngdagi oʻzgarish barcha materiallarga tushadi.",
         "settings": "Materiallar sozlamasi",
         "channels": {
           "instagram": "Instagram",
@@ -2466,11 +2466,11 @@
     },
     "ai": {
       "title": "TripMe AI",
-      "sub": "Reklama va sayt uchun yagona yordamchi: operator postlaridan tanlovlar, bannerlar va Telegram postlari, blog maqolalari, TripMe uslubidagi rasmlar va maslahatlar.",
-      "placeholder": "Operator postini, t.me havolasini qo‘ying yoki vazifani yozing…",
-      "emptyText": "Javob bera olmadim — boshqacha yozib ko‘ring.",
+      "sub": "Reklama va sayt uchun yagona yordamchi: operator postlaridan tanlovlar, bannerlar va Telegram postlari, jurnal maqolalari, TripMe uslubidagi rasmlar va maslahatlar.",
+      "placeholder": "Operator postini, t.me havolasini qoʻying yoki vazifani yozing…",
+      "emptyText": "Javob bera olmadim — boshqacha yozib koʻring.",
       "thinking": {
-        "read": "So‘rovni o‘qiyapman…",
+        "read": "Soʻrovni oʻqiyapman…",
         "pick": "Qanday yordam berishni tanlayapman…",
         "work": "Javob tayyorlayapman…"
       },
@@ -2480,25 +2480,25 @@
         "copied": "Nusxalandi",
         "saved": "Mediatekaga, «TripMe AI» papkasiga saqlandi.",
         "ready": "Tayyor: {n} ta rasm | Tayyor: {n} ta rasm | Tayyor: {n} ta rasm | Tayyor: {n} ta rasm",
-        "failed": "Barcha variantlar chiqdi. | {n} ta variant chiqmadi — yana so‘rang. | {n} ta variant chiqmadi — yana so‘rang. | {n} ta variant chiqmadi — yana so‘rang."
+        "failed": "Barcha variantlar chiqdi. | {n} ta variant chiqmadi — yana soʻrang. | {n} ta variant chiqmadi — yana soʻrang. | {n} ta variant chiqmadi — yana soʻrang."
       },
       "can": {
         "image": {
           "title": "TripMe uslubidagi rasm",
-          "text": "Kerakli o‘lchamdagi fon, muqova yoki illyustratsiya. Mediatekaga saqlaymiz.",
-          "prompt": "Bosh ekran uchun palma barglari va yumshoq yorug‘likli neytral fon yarat, 1920×765"
+          "text": "Kerakli oʻlchamdagi fon, muqova yoki illyustratsiya. Mediatekaga saqlaymiz.",
+          "prompt": "Bosh ekran uchun palma barglari va yumshoq yorugʻlikli neytral fon yarat, 1920×765"
         },
         "imageDark": {
-          "title": "Qorong‘i mavzu uchun fon",
+          "title": "Qorongʻi mavzu uchun fon",
           "text": "Xuddi shu uslub, chuqur kechki ranglarda — blokning ikkinchi rasmi uchun.",
-          "prompt": "Bosh ekranning qorong‘i mavzusi uchun chuqur kechki ranglarda monstera barglari bilan fon yarat, 1920×765"
+          "prompt": "Bosh ekranning qorongʻi mavzusi uchun chuqur kechki ranglarda monstera barglari bilan fon yarat, 1920×765"
         }
       }
     },
     "tasks": {
       "views": {
         "board": "Doska",
-        "list": "Ro'yxat",
+        "list": "Roʻyxat",
         "mine": "Mening vazifalarim",
         "archive": "Arxiv"
       },
@@ -2515,14 +2515,14 @@
       "priority": {
         "urgent": "Shoshilinch",
         "high": "Yuqori",
-        "medium": "O‘rta",
+        "medium": "Oʻrta",
         "low": "Past"
       },
       "fields": {
         "title": "Nima qilish kerak",
         "titlePlaceholder": "Masalan: operatorda bronni tasdiqlash",
         "description": "Tavsif",
-        "descriptionPlaceholder": "Tafsilotlar, havolalar, kelishuvlar. Sarlavha, ro'yxat va havolalar ishlaydi",
+        "descriptionPlaceholder": "Tafsilotlar, havolalar, kelishuvlar. Sarlavha, roʻyxat va havolalar ishlaydi",
         "status": "Holat",
         "priority": "Muhimlik",
         "assignee": "Ijrochi",
@@ -2537,7 +2537,7 @@
       "filters": {
         "unassigned": "Ijrochisiz",
         "people": "Ijrochilar",
-        "late": "Muddati o'tganlar",
+        "late": "Muddati oʻtganlar",
         "clear": "Filtrlarni tozalash"
       },
       "columns": {
@@ -2549,7 +2549,7 @@
         "due": "Muddat",
         "updated": "Yangilangan"
       },
-      "empty": "Hozircha vazifalar yo‘q — birinchisini yarating",
+      "empty": "Hozircha vazifalar yoʻq — birinchisini yarating",
       "noMatches": "Hech narsa topilmadi",
       "unassigned": "Tayinlanmagan",
       "noDue": "muddatsiz",
@@ -2571,7 +2571,7 @@
         "restored": "Vazifa tiklandi",
         "parentSet": "{to} vazifasining kichik vazifasiga aylandi",
         "parentCleared": "{from} vazifasidan ajratildi",
-        "parentMoved": "{from} dan {to} ga ko‘chirildi"
+        "parentMoved": "{from} dan {to} ga koʻchirildi"
       },
       "app": "Vazifalar",
       "heading": {
@@ -2583,7 +2583,7 @@
       "createdKey": "{key} vazifasi yaratildi",
       "composer": {
         "title": "Yangi vazifa",
-        "subtitle": "Asosiysi — nomi, qolganini keyin to'ldirish mumkin",
+        "subtitle": "Asosiysi — nomi, qolganini keyin toʻldirish mumkin",
         "you": "Siz",
         "another": "Yana yaratish",
         "shortcut": "Yangi vazifa — C tugmasi"
@@ -2591,32 +2591,32 @@
       "addHere": "Vazifa yaratish",
       "stats": {
         "open": "sizda ishda",
-        "overdue": "muddati o'tgan",
+        "overdue": "muddati oʻtgan",
         "due_today": "bugunga",
         "review": "tekshiruvda"
       },
-      "emptyArchive": "Arxiv bo'sh",
-      "emptyMine": "Hozircha sizda vazifa yo'q",
-      "editDescription": "Tavsifni o'zgartirish",
-      "addDescription": "Tavsif qo'shing…",
+      "emptyArchive": "Arxiv boʻsh",
+      "emptyMine": "Hozircha sizda vazifa yoʻq",
+      "editDescription": "Tavsifni oʻzgartirish",
+      "addDescription": "Tavsif qoʻshing…",
       "tabs": {
-        "show": "Ko'rsatish:",
+        "show": "Koʻrsatish:",
         "comments": "Izohlar",
         "history": "Tarix",
         "all": "Hammasi"
       },
-      "addComment": "Izoh qo'shish…",
-      "noComments": "Hozircha bo'sh",
+      "addComment": "Izoh qoʻshish…",
+      "noComments": "Hozircha boʻsh",
       "details": "Ma'lumotlar",
       "assignMe": "Menga biriktirish",
       "subtasks": {
         "title": "Kichik vazifalar",
         "progress": "{total} tadan {done} tasi bajarildi",
-        "add": "Kichik vazifa qo‘shish",
+        "add": "Kichik vazifa qoʻshish",
         "placeholder": "Ushbu vazifa doirasida nima qilish kerak",
-        "create": "Qo‘shish",
+        "create": "Qoʻshish",
         "hideDone": "Bajarilganlarni yashirish",
-        "showDone": "Bajarilganlarni ko‘rsatish",
+        "showDone": "Bajarilganlarni koʻrsatish",
         "noParent": "Tanlanmagan",
         "detach": "Asosiy vazifadan ajratish",
         "allHidden": "Barcha kichik vazifalar bajarildi"
@@ -2627,7 +2627,7 @@
         "title": "Qaydlar, qarorlar va direktivalar",
         "lead": "Qaror va direktivalar e'lon qilingandan keyin tahrirlanmaydi — ular yangisi bilan almashtiriladi, direktivani esa har kim shaxsan tasdiqlaydi.",
         "create": "Yangi yozuv",
-        "search": "Reyestr bo'yicha qidiruv",
+        "search": "Reyestr boʻyicha qidiruv",
         "searchPlaceholder": "Nomi, matni yoki DEC-… raqami",
         "filters": {
           "all": "Hammasi",
@@ -2642,9 +2642,9 @@
           "directive": "Direktiva"
         },
         "kindHints": {
-          "note": "Ishchi yozuv — to'ldirish va tahrirlash mumkin",
-          "decision": "Nima va nega qaror qilindi. E'londan keyin o'zgarmaydi",
-          "directive": "Jamoa uchun qoida. Har kim o'qiganini tasdiqlaydi"
+          "note": "Ishchi yozuv — toʻldirish va tahrirlash mumkin",
+          "decision": "Nima va nega qaror qilindi. E'londan keyin oʻzgarmaydi",
+          "directive": "Jamoa uchun qoida. Har kim oʻqiganini tasdiqlaydi"
         },
         "onlyManagers": "Rahbar va administrator e'lon qiladi",
         "columns": {
@@ -2654,8 +2654,8 @@
           "date": "Sana",
           "status": "Holat"
         },
-        "empty": "Reyestr hozircha bo'sh — birinchi yozuvdan boshlang",
-        "emptyArchive": "Arxiv bo'sh",
+        "empty": "Reyestr hozircha boʻsh — birinchi yozuvdan boshlang",
+        "emptyArchive": "Arxiv boʻsh",
         "noMatches": "Hech narsa topilmadi",
         "state": {
           "active": "Amalda",
@@ -2668,7 +2668,7 @@
           "title": "Yangi yozuv",
           "subtitle": "Raqam e'lon qilinganda beriladi",
           "kind": "Yozuv turi",
-          "locked": "E'londan keyin matnni o'zgartirib bo'lmaydi",
+          "locked": "E'londan keyin matnni oʻzgartirib boʻlmaydi",
           "replacingHint": "E'londan keyin {key} «Almashtirilgan» belgisini oladi."
         },
         "fields": {
@@ -2705,24 +2705,24 @@
         "publish": "E'lon qilish",
         "created": "{key} e'lon qilindi",
         "replace": "Yangisi bilan almashtirish",
-        "replaces": "{key} o'rniga",
+        "replaces": "{key} oʻrniga",
         "replacedBy": "{key} bilan almashtirilgan",
-        "immutable": "Yozuv e'lon qilingan va tahrirlanmaydi. O'zgartirish uchun yangisini chiqaring — u buning o'rnini oladi.",
-        "editedAt": "O'zgartirilgan {date}",
-        "editBody": "Matnni o'zgartirish",
-        "addBody": "Matn qo'shing…",
+        "immutable": "Yozuv e'lon qilingan va tahrirlanmaydi. Oʻzgartirish uchun yangisini chiqaring — u buning oʻrnini oladi.",
+        "editedAt": "Oʻzgartirilgan {date}",
+        "editBody": "Matnni oʻzgartirish",
+        "addBody": "Matn qoʻshing…",
         "archivedBanner": "Yozuv arxivda",
-        "linkedTasks": "Bog'liq vazifalar",
+        "linkedTasks": "Bogʻliq vazifalar",
         "sheet": "Tanishuv varaqasi",
         "sheetProgress": "{total} dan {done} tanishdi",
         "waiting": "kutilmoqda",
-        "confirmLabel": "Direktivani o'qidim va bajaraman",
+        "confirmLabel": "Direktivani oʻqidim va bajaraman",
         "confirm": "Tanishganimni tasdiqlash",
         "confirmedAt": "Siz {date} da tasdiqladingiz",
         "missing": "Yozuv topilmadi",
         "banner": {
           "label": "Direktiva",
-          "action": "O'qish va tasdiqlash",
+          "action": "Oʻqish va tasdiqlash",
           "more": "va yana {n}"
         },
         "saved": "{key} saqlandi"
@@ -2730,32 +2730,32 @@
     },
     "hotels": {
       "title": "Mehmonxonalar",
-      "lead": "Mehmonxona kartochkalari: rasmlar, tavsif va qulayliklar. Sayyohlar ularni qidiruvda va tur sahifasida ko‘radi.",
+      "lead": "Mehmonxona kartochkalari: rasmlar, tavsif va qulayliklar. Sayyohlar ularni qidiruvda va tur sahifasida koʻradi.",
       "create": "Yangi mehmonxona",
       "createConfirm": "Yaratish",
-      "createFailed": "Kartochkani yaratib bo‘lmadi",
+      "createFailed": "Kartochkani yaratib boʻlmadi",
       "newTitle": "Yangi mehmonxona",
-      "newLead": "Qolganini kartochkada to‘ldirasiz. Shu nomdagi operator mehmonxonalari o‘zi bog‘lanadi.",
-      "facts": "Mehmonxonalar bo‘yicha qisqacha",
+      "newLead": "Qolganini kartochkada toʻldirasiz. Shu nomdagi operator mehmonxonalari oʻzi bogʻlanadi.",
+      "facts": "Mehmonxonalar boʻyicha qisqacha",
       "coverage": "Qidiruv qamrovi",
-      "coverageNote": "So‘nggi 7 kundagi qidiruv ko‘rsatuvlaridan chop etilgan kartochkasi borlarining ulushi",
+      "coverageNote": "Soʻnggi 7 kundagi qidiruv koʻrsatuvlaridan chop etilgan kartochkasi borlarining ulushi",
       "publishedLabel": "Chop etilgan",
       "noPhotos": "hammasida rasm bor | {n} tasi rasmsiz | {n} tasi rasmsiz | {n} tasi rasmsiz",
       "queueLabel": "Moslashtirishni kutmoqda",
-      "autoToCheck": "tekshiriladigan avtobog‘lanish yo‘q | {n} ta avtobog‘lanishni tekshirish kerak | {n} ta avtobog‘lanishni tekshirish kerak | {n} ta avtobog‘lanishni tekshirish kerak",
+      "autoToCheck": "tekshiriladigan avtobogʻlanish yoʻq | {n} ta avtobogʻlanishni tekshirish kerak | {n} ta avtobogʻlanishni tekshirish kerak | {n} ta avtobogʻlanishni tekshirish kerak",
       "search": "Mehmonxona qidirish",
       "searchPlaceholder": "Nomi yoki operator kodi",
       "allCountries": "Barcha davlatlar",
-      "noMatches": "Hech narsa topilmadi. Filtrlarni o‘zgartiring.",
-      "empty": "Hozircha kartochkalar yo‘q. Birinchisini yarating yoki moslashtirish navbatidan boshlang.",
+      "noMatches": "Hech narsa topilmadi. Filtrlarni oʻzgartiring.",
+      "empty": "Hozircha kartochkalar yoʻq. Birinchisini yarating yoki moslashtirish navbatidan boshlang.",
       "columns": {
         "photo": "Rasm",
         "hotel": "Mehmonxona",
-        "filled": "To‘ldirilgan",
+        "filled": "Toʻldirilgan",
         "demand": "Talab",
         "operators": "Operatorlar",
         "status": "Holat",
-        "updated": "Oxirgi o‘zgarish"
+        "updated": "Oxirgi oʻzgarish"
       },
       "status": {
         "draft": "Qoralama",
@@ -2788,7 +2788,7 @@
         "about": "Batafsil tavsif",
         "amenities": "Kamida 5 ta qulaylik",
         "beach": "Plyaj",
-        "translations": "O‘zbek va ingliz tilidagi tarjimalar"
+        "translations": "Oʻzbek va ingliz tilidagi tarjimalar"
       },
       "sections": {
         "main": "Asosiy",
@@ -2802,7 +2802,7 @@
         "name": "Nomi",
         "altNames": "Boshqa nomlari",
         "altNamesPlaceholder": "Kiriting va Enter bosing",
-        "altNamesHint": "Operatorlar mehmonxonani shunday ataydi. Shular bo‘yicha yangi takliflar avtomatik bog‘lanadi.",
+        "altNamesHint": "Operatorlar mehmonxonani shunday ataydi. Shular boʻyicha yangi takliflar avtomatik bogʻlanadi.",
         "kind": "Turi",
         "stars": "Yulduzlar",
         "noStars": "Yulduzsiz",
@@ -2811,7 +2811,7 @@
         "resort": "Kurort",
         "address": "Manzil",
         "point": "Koordinatalar",
-        "pointHint": "Google Maps havolasini yoki «kenglik, uzunlik»ni qo‘ying",
+        "pointHint": "Google Maps havolasini yoki «kenglik, uzunlik»ni qoʻying",
         "openMap": "Xaritada ochish",
         "airport": "Aeroport",
         "airportKm": "Aeroportgacha, km",
@@ -2832,43 +2832,43 @@
         "tooLong": "Matn juda uzun"
       },
       "editor": {
-        "back": "Mehmonxonalar ro‘yxatiga",
+        "back": "Mehmonxonalar roʻyxatiga",
         "untitled": "Nomsiz",
         "missing": "Kartochka topilmadi yoki mavjud emas.",
         "save": {
           "saving": "Saqlanmoqda…",
-          "dirty": "Saqlanmagan o‘zgarishlar bor",
+          "dirty": "Saqlanmagan oʻzgarishlar bor",
           "savedAt": "{time} da saqlandi",
           "error": "Saqlanmadi",
-          "conflict": "Tahrirlar to‘qnashdi"
+          "conflict": "Tahrirlar toʻqnashdi"
         },
-        "saveFailed": "O‘zgarishlarni saqlab bo‘lmadi",
+        "saveFailed": "Oʻzgarishlarni saqlab boʻlmadi",
         "publish": "Chop etish",
         "publishMissing": "Chop etish uchun yetishmaydi: {list}",
         "publishedToast": "Kartochka chop etildi",
         "unpublish": "Chop etishdan olish",
         "archive": "Arxivga",
         "archiveTitle": "Kartochkani arxivga yuborasizmi?",
-        "archiveLead": "Sayyohlar uni ko‘rmay qoladi, operator bog‘lanishlari saqlanadi. Kartochkani arxivdan qaytarish mumkin.",
-        "archivedNote": "Kartochka arxivda. Sayyohlar uni ko‘rmaydi.",
+        "archiveLead": "Sayyohlar uni koʻrmay qoladi, operator bogʻlanishlari saqlanadi. Kartochkani arxivdan qaytarish mumkin.",
+        "archivedNote": "Kartochka arxivda. Sayyohlar uni koʻrmaydi.",
         "restore": "Arxivdan qaytarish",
-        "actionFailed": "Bo‘lmadi. Qayta urinib ko‘ring.",
-        "sectionsLabel": "Kartochka bo‘limlari",
-        "sectionDone": "To‘ldirilgan",
+        "actionFailed": "Boʻlmadi. Qayta urinib koʻring.",
+        "sectionsLabel": "Kartochka boʻlimlari",
+        "sectionDone": "Toʻldirilgan",
         "readiness": "Tayyorlik",
         "needed": "kerak",
         "removeName": "«{name}»ni olib tashlash",
-        "pointInvalid": "Koordinatalarga o‘xshamaydi. Misol: 36.8569, 31.0566",
-        "photosHint": "Rasmlar: {n}. Chop etish uchun kamida {min} ta kerak, {max} tagacha qo‘shish mumkin. Birinchi rasm muqova bo‘ladi.",
+        "pointInvalid": "Koordinatalarga oʻxshamaydi. Misol: 36.8569, 31.0566",
+        "photosHint": "Rasmlar: {n}. Chop etish uchun kamida {min} ta kerak, {max} tagacha qoʻshish mumkin. Birinchi rasm muqova boʻladi.",
         "fromLibrary": "Mediatekadan",
         "uploadPhotos": "Yuklash",
-        "uploadFailed": "Rasmni yuklab bo‘lmadi",
+        "uploadFailed": "Rasmni yuklab boʻlmadi",
         "photosEmpty": "Rasmlarni shu yerga torting yoki mediatekadan tanlang",
         "cover": "Muqova",
         "makeCover": "Muqova qilish",
         "removePhoto": "Rasmni olib tashlash",
         "caption": "Izoh",
-        "amenitiesHint": "Mehmonxonada bor narsalarni belgilang. Yulduzcha bilan {n} tagacha asosiysini ajrating: ular birinchi ko‘rinadi.",
+        "amenitiesHint": "Mehmonxonada bor narsalarni belgilang. Yulduzcha bilan {n} tagacha asosiysini ajrating: ular birinchi koʻrinadi.",
         "count": "Nechta",
         "ages": "Yosh",
         "top": "Asosiylarga",
@@ -2876,21 +2876,21 @@
         "beach": "Plyaj",
         "language": "Tavsif tili",
         "voiceHint": "Xotirjam va aniq yozing: atrofda nima bor, mehmonxona kimga mos, nimasi bilan yaxshi. Undov belgilarisiz va operator nomlarisiz.",
-        "operatorsHint": "Bu mehmonxona operatorlarda qanday nomlangan. Narx va mavjudlik ulardan keladi, sayyohlar esa bizning kartochkani ko‘radi.",
-        "noOperators": "Hozircha birorta operator bog‘lanmagan. Mehmonxona qidiruvda uchraganda bog‘lanishlar paydo bo‘ladi.",
+        "operatorsHint": "Bu mehmonxona operatorlarda qanday nomlangan. Narx va mavjudlik ulardan keladi, sayyohlar esa bizning kartochkani koʻradi.",
+        "noOperators": "Hozircha birorta operator bogʻlanmagan. Mehmonxona qidiruvda uchraganda bogʻlanishlar paydo boʻladi.",
         "operator": "Operator",
         "operatorName": "Operatordagi nomi",
-        "link": "Bog‘lanish",
+        "link": "Bogʻlanish",
         "unlink": "Ajratish",
         "unlinkTitle": "Operator mehmonxonasini ajratasizmi?",
-        "unlinkLead": "U moslashtirish navbatiga qaytadi va bu kartochkaga boshqa avtomatik bog‘lanmaydi.",
+        "unlinkLead": "U moslashtirish navbatiga qaytadi va bu kartochkaga boshqa avtomatik bogʻlanmaydi.",
         "toMatching": "Moslashtirish navbati",
-        "preview": "Sayyoh qanday ko‘radi",
-        "previewHint": "Rus tilidagi ko‘rinish. Kartochka tur sahifasida shunday ko‘rinadi.",
+        "preview": "Sayyoh qanday koʻradi",
+        "previewHint": "Rus tilidagi koʻrinish. Kartochka tur sahifasida shunday koʻrinadi.",
         "saveCta": "Saqlash",
         "saveHint": "⌘S yoki Ctrl+S",
         "leaveTitle": "Saqlamasdan chiqasizmi?",
-        "leaveLead": "Kartochkadagi o‘zgarishlar saqlanmagan va yo‘qoladi.",
+        "leaveLead": "Kartochkadagi oʻzgarishlar saqlanmagan va yoʻqoladi.",
         "leave": "Chiqish",
         "stay": "Qolish",
         "conflict": {
@@ -2901,46 +2901,46 @@
       },
       "matching": {
         "title": "Mehmonxonalarni moslashtirish",
-        "lead": "Operator qidiruvidan kelgan, kartochkalarimizga bog‘lanishi kerak bo‘lgan mehmonxonalar",
+        "lead": "Operator qidiruvidan kelgan, kartochkalarimizga bogʻlanishi kerak boʻlgan mehmonxonalar",
         "back": "Mehmonxonalarga",
         "tabsLabel": "Holat",
         "tabs": {
           "pending": "Navbat",
           "auto": "Avto",
-          "confirmed": "Bog‘langan",
+          "confirmed": "Bogʻlangan",
           "not_hotel": "Mehmonxona emas"
         },
         "states": {
-          "pending": "Bog‘lanmagan",
+          "pending": "Bogʻlanmagan",
           "auto": "Avto",
           "confirmed": "Tasdiqlangan",
           "not_hotel": "Mehmonxona emas"
         },
         "search": "Navbatda qidirish",
         "searchPlaceholder": "Nomi yoki kodi",
-        "total": "bo‘sh | {n} ta mehmonxona | {n} ta mehmonxona | {n} ta mehmonxona",
+        "total": "boʻsh | {n} ta mehmonxona | {n} ta mehmonxona | {n} ta mehmonxona",
         "noMatches": "Hech narsa topilmadi",
         "empty": {
-          "pending": "Navbat bo‘sh. Yangi mehmonxonalar qidiruvlardan keyin paydo bo‘ladi.",
-          "auto": "Tekshiriladigan avtomatik bog‘lanishlar yo‘q.",
-          "confirmed": "Hozircha tasdiqlangan bog‘lanishlar yo‘q.",
-          "not_hotel": "Bu yer bo‘sh."
+          "pending": "Navbat boʻsh. Yangi mehmonxonalar qidiruvlardan keyin paydo boʻladi.",
+          "auto": "Tekshiriladigan avtomatik bogʻlanishlar yoʻq.",
+          "confirmed": "Hozircha tasdiqlangan bogʻlanishlar yoʻq.",
+          "not_hotel": "Bu yer boʻsh."
         },
-        "demand": "qidiruv yo‘q | {n} ta qidiruv | {n} ta qidiruv | {n} ta qidiruv",
-        "looksLike": "«{name}»ga o‘xshaydi",
+        "demand": "qidiruv yoʻq | {n} ta qidiruv | {n} ta qidiruv | {n} ta qidiruv",
+        "looksLike": "«{name}»ga oʻxshaydi",
         "pick": "Chapdan mehmonxonani tanlang",
-        "loadFailed": "Mehmonxonani yuklab bo‘lmadi",
-        "actionFailed": "Bo‘lmadi. Qayta urinib ko‘ring.",
+        "loadFailed": "Mehmonxonani yuklab boʻlmadi",
+        "actionFailed": "Boʻlmadi. Qayta urinib koʻring.",
         "fromOperator": "{operator} operatorida",
         "onMap": "Xaritada",
         "searchesWeek": "7 kundagi qidiruvlar",
         "priceFrom": "Eng past narx",
-        "sums": "{sum} so‘m",
+        "sums": "{sum} soʻm",
         "lastSeen": "Qidiruvda oxirgi marta",
         "rooms": "Xonalar",
         "meals": "Ovqatlanish",
-        "autoLinked": "Avtomatik bog‘langan",
-        "linkedTo": "Kartochkaga bog‘langan",
+        "autoLinked": "Avtomatik bogʻlangan",
+        "linkedTo": "Kartochkaga bogʻlangan",
         "confirm": "Tasdiqlash",
         "notThis": "Bu boshqa mehmonxona",
         "unlink": "Ajratish",
@@ -2948,20 +2948,20 @@
         "unlinkText": "Mehmonxona navbatga qaytadi, bu kartochka esa unga boshqa avtomatik taklif qilinmaydi.",
         "notHotelNote": "Mehmonxona emas deb belgilangan va navbatga tushmaydi.",
         "restore": "Navbatga qaytarish",
-        "candidates": "O‘xshash kartochkalar",
-        "noCandidates": "O‘xshash kartochkalar yo‘q. Kartochkani qo‘lda toping yoki yangisini yarating.",
+        "candidates": "Oʻxshash kartochkalar",
+        "noCandidates": "Oʻxshash kartochkalar yoʻq. Kartochkani qoʻlda toping yoki yangisini yarating.",
         "thisOne": "Shu",
         "findCard": "Kartochka topish",
         "findCardPlaceholder": "Mehmonxona nomi, {country}",
-        "linkHere": "Bog‘lash",
+        "linkHere": "Bogʻlash",
         "nothingFound": "Hech narsa topilmadi",
         "create": "«{name}» kartochkasini yaratish",
         "skip": "Bir kunga qoldirish",
         "notHotel": "Mehmonxona emas",
         "siblings": "Boshqa operatorlardagi shu mehmonxona",
-        "linked": "Bog‘landi",
-        "confirmed": "Bog‘lanish tasdiqlandi",
-        "rejected": "Bog‘lanish olib tashlandi",
+        "linked": "Bogʻlandi",
+        "confirmed": "Bogʻlanish tasdiqlandi",
+        "rejected": "Bogʻlanish olib tashlandi",
         "markedNotHotel": "Belgilandi: mehmonxona emas",
         "restored": "Navbatga qaytarildi",
         "reasons": {
@@ -2976,24 +2976,24 @@
           "searching": "Operator kataloglarida qidirilmoqda…",
           "pickCountry": "Operator kataloglarida ham qidirish uchun davlatni tanlang",
           "added": "Operator kataloglaridan yangi mehmonxonalar: {n}",
-          "none": "Operator kataloglarida yangi mehmonxona yo‘q",
+          "none": "Operator kataloglarida yangi mehmonxona yoʻq",
           "partial": "{total} ta operatordan {answered} tasi javob berdi"
         },
-        "catalogOnly": "Hali bo‘lmagan, katalogdan topilgan"
+        "catalogOnly": "Hali boʻlmagan, katalogdan topilgan"
       },
       "history": {
-        "hint": "Kartochkani va uning operator mehmonxonalariga bog‘lanishini kim va qachon o‘zgartirgan.",
-        "empty": "Hozircha o‘zgarishlar yo‘q.",
+        "hint": "Kartochkani va uning operator mehmonxonalariga bogʻlanishini kim va qachon oʻzgartirgan.",
+        "empty": "Hozircha oʻzgarishlar yoʻq.",
         "system": "Avtomatik",
         "kinds": {
           "created": "Kartochka yaratildi",
-          "updated": "O‘zgarishlar saqlandi",
+          "updated": "Oʻzgarishlar saqlandi",
           "published": "E’lon qilindi",
           "unpublished": "E’londan olindi",
           "archived": "Arxivga yuborildi",
           "restored": "Arxivdan qaytarildi",
-          "linked": "Operator mehmonxonasi bog‘landi",
-          "confirmed": "Avtomatik bog‘lanish tasdiqlandi",
+          "linked": "Operator mehmonxonasi bogʻlandi",
+          "confirmed": "Avtomatik bogʻlanish tasdiqlandi",
           "unlinked": "Operator mehmonxonasi uzildi"
         },
         "fields": {
@@ -3004,30 +3004,30 @@
           "point": "Koordinatalar"
         },
         "amenityValues": "aniqlashtirildi: {list}",
-        "photoCount": "{from} edi, {to} bo‘ldi",
-        "photosEdited": "tartib, izohlar yoki bo‘limlar",
-        "pointMoved": "xaritadagi nuqta o‘zgardi"
+        "photoCount": "{from} edi, {to} boʻldi",
+        "photosEdited": "tartib, izohlar yoki boʻlimlar",
+        "pointMoved": "xaritadagi nuqta oʻzgardi"
       },
       "import": {
         "open": "Import",
         "title": "Mehmonxonalarni import qilish",
         "leads": {
-          "pick": "Mehmonxonalar ma’lumoti bilan JSON yuklang, masalan Gemini javobini. Avval nima o‘zgarishini ko‘rsatamiz. Tasdiqlamaguningizcha hech narsa saqlanmaydi.",
+          "pick": "Mehmonxonalar ma’lumoti bilan JSON yuklang, masalan Gemini javobini. Avval nima oʻzgarishini koʻrsatamiz. Tasdiqlamaguningizcha hech narsa saqlanmaydi.",
           "review": "Import qilinadigan qatorlarni belgilang. Ma’lumotni tekshirish uchun qatorni bosing.",
           "done": "Import tugadi."
         },
         "templateTitle": "Gemini uchun shablon",
-        "templateText": "Qoidalar, maydonlar va javob namunasi. Shablonni Gemini’ga qo‘ying, mehmonxona nomini yozing va javobni shu yerga yuklang.",
+        "templateText": "Qoidalar, maydonlar va javob namunasi. Shablonni Gemini’ga qoʻying, mehmonxona nomini yozing va javobni shu yerga yuklang.",
         "copyTemplate": "Shablonni nusxalash",
         "templateCopied": "Shablon nusxalandi",
-        "copyFailed": "Shablonni nusxalab bo‘lmadi",
+        "copyFailed": "Shablonni nusxalab boʻlmadi",
         "dropTitle": "JSON fayllarni shu yerga tashlang yoki kompyuterdan tanlang",
         "dropNote": "Bir nechta fayl mumkin, bir martada {max} tagacha mehmonxona",
-        "fileInvalid": "Mehmonxonalar JSON’iga o‘xshamaydi",
-        "hotels": "mehmonxona yo‘q | {n} ta mehmonxona | {n} ta mehmonxona | {n} ta mehmonxona",
+        "fileInvalid": "Mehmonxonalar JSON’iga oʻxshamaydi",
+        "hotels": "mehmonxona yoʻq | {n} ta mehmonxona | {n} ta mehmonxona | {n} ta mehmonxona",
         "removeFile": "Faylni olib tashlash",
-        "pasteLabel": "Yoki JSON’ni qo‘ying",
-        "pasteInvalid": "JSON o‘qilmadi. Javob to‘liq nusxalanganini tekshiring.",
+        "pasteLabel": "Yoki JSON’ni qoʻying",
+        "pasteInvalid": "JSON oʻqilmadi. Javob toʻliq nusxalanganini tekshiring.",
         "found": "Mehmonxona topilmadi | {n} ta mehmonxona topildi | {n} ta mehmonxona topildi | {n} ta mehmonxona topildi",
         "check": "Ma’lumotni tekshirish",
         "checking": "Tekshiryapmiz…",
@@ -3041,13 +3041,13 @@
           "update": "Kartochkani yangilaydi",
           "invalid": "Xatolar bilan"
         },
-        "overwrite": "To‘ldirilgan maydonlarni qayta yozish",
-        "overwriteNote": "Kartochkalar bilan farq yo‘q | {n} ta mehmonxonada ma’lumot kartochkadan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat bo‘sh maydonlarni to‘ldiramiz.",
+        "overwrite": "Toʻldirilgan maydonlarni qayta yozish",
+        "overwriteNote": "Kartochkalar bilan farq yoʻq | {n} ta mehmonxonada ma’lumot kartochkadan farq qiladi. Belgisiz faqat boʻsh maydonlarni toʻldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat boʻsh maydonlarni toʻldiramiz. | {n} ta mehmonxonada ma’lumot kartochkalardan farq qiladi. Belgisiz faqat boʻsh maydonlarni toʻldiramiz.",
         "pickAll": "Hammasini tanlash",
         "pickRow": "{name} import qilinsin",
         "columns": {
           "hotel": "Mehmonxona",
-          "action": "Nima bo‘ladi",
+          "action": "Nima boʻladi",
           "data": "Ma’lumot",
           "notes": "Izohlar",
           "more": "Batafsil",
@@ -3059,58 +3059,58 @@
           "update": "Yangilaydi",
           "invalid": "Import qilinmaydi"
         },
-        "similarHint": "O‘xshash kartochka bor",
-        "fields": "maydon yo‘q | {n} ta maydon | {n} ta maydon | {n} ta maydon",
-        "nothingNew": "Yangi narsa yo‘q",
-        "willKeep": "hammasi bo‘sh | yana {n} ta maydon to‘ldirilgan, qoldiramiz | yana {n} ta maydon to‘ldirilgan, qoldiramiz | yana {n} ta maydon to‘ldirilgan, qoldiramiz",
-        "willOverwrite": "qayta yozish yo‘q | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi",
-        "details": "Ma’lumotni ko‘rsatish",
-        "similarText": "Bizning «{name}» kartochkamizga o‘xshaydi, {place}. Ehtimol, bu o‘sha mehmonxona.",
+        "similarHint": "Oʻxshash kartochka bor",
+        "fields": "maydon yoʻq | {n} ta maydon | {n} ta maydon | {n} ta maydon",
+        "nothingNew": "Yangi narsa yoʻq",
+        "willKeep": "hammasi boʻsh | yana {n} ta maydon toʻldirilgan, qoldiramiz | yana {n} ta maydon toʻldirilgan, qoldiramiz | yana {n} ta maydon toʻldirilgan, qoldiramiz",
+        "willOverwrite": "qayta yozish yoʻq | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi | {n} ta maydonni qayta yozadi",
+        "details": "Ma’lumotni koʻrsatish",
+        "similarText": "Bizning «{name}» kartochkamizga oʻxshaydi, {place}. Ehtimol, bu oʻsha mehmonxona.",
         "openCard": "Kartochkani ochish",
         "asNew": "Yangisini yaratish",
-        "asSimilar": "O‘xshashini yangilash",
-        "keepOld": "o‘zgarishsiz qoladi",
+        "asSimilar": "Oʻxshashini yangilash",
+        "keepOld": "oʻzgarishsiz qoladi",
         "nothingNewLong": "Kartochkada bu ma’lumotlarning hammasi bor.",
-        "draftNote": "Yangi kartochkalar qoralama sifatida saqlandi. Rasmlarni qo‘shing va kartochkada e’lon qiling.",
+        "draftNote": "Yangi kartochkalar qoralama sifatida saqlandi. Rasmlarni qoʻshing va kartochkada e’lon qiling.",
         "doneCounts": {
           "created": "Yaratildi",
           "updated": "Yangilandi",
-          "unchanged": "O‘zgarishsiz",
+          "unchanged": "Oʻzgarishsiz",
           "failed": "Xatolar"
         },
         "results": {
           "created": "Yaratildi",
           "updated": "Yangilandi",
-          "unchanged": "O‘zgarishsiz"
+          "unchanged": "Oʻzgarishsiz"
         },
         "failures": {
-          "invalid": "Qatorda xatolar bor, o‘tkazib yuborildi",
-          "exists": "Bunday kartochka allaqachon bor, o‘tkazib yuborildi",
+          "invalid": "Qatorda xatolar bor, oʻtkazib yuborildi",
+          "exists": "Bunday kartochka allaqachon bor, oʻtkazib yuborildi",
           "gone": "Kartochka topilmadi",
-          "conflict": "Tekshiruv vaqtida kartochka o‘zgartirildi: {fields}. Faylni yana tekshiring.",
-          "error": "Saqlab bo‘lmadi"
+          "conflict": "Tekshiruv vaqtida kartochka oʻzgartirildi: {fields}. Faylni yana tekshiring.",
+          "error": "Saqlab boʻlmadi"
         },
         "errors": {
           "no_file": "Fayl kelmadi",
-          "bad_json": "Fayl mehmonxonalar JSON’i sifatida o‘qilmadi",
-          "empty": "Faylda mehmonxona yo‘q",
-          "too_many": "Bir martada {max} tagacha mehmonxona mumkin. Faylni bo‘laklarga ajrating.",
+          "bad_json": "Fayl mehmonxonalar JSON’i sifatida oʻqilmadi",
+          "empty": "Faylda mehmonxona yoʻq",
+          "too_many": "Bir martada {max} tagacha mehmonxona mumkin. Faylni boʻlaklarga ajrating.",
           "expired": "Tekshiruv eskirdi. «Ma’lumotni tekshirish» tugmasini yana bosing."
         },
-        "previewFailed": "Ma’lumotni tekshirib bo‘lmadi",
-        "commitFailed": "Import qilib bo‘lmadi",
+        "previewFailed": "Ma’lumotni tekshirib boʻlmadi",
+        "commitFailed": "Import qilib boʻlmadi",
         "notes": {
-          "unknown_fields": "Noma’lum maydonlar o‘tkazib yuboriladi: {list}",
-          "dropped": "{field}: {list} o‘tkazib yuboriladi",
-          "invalid": "{field}: noto‘g‘ri qiymat «{list}»",
+          "unknown_fields": "Noma’lum maydonlar oʻtkazib yuboriladi: {list}",
+          "dropped": "{field}: {list} oʻtkazib yuboriladi",
+          "invalid": "{field}: notoʻgʻri qiymat «{list}»",
           "clipped": "{field}: matn me’yordan uzun, qisqartiramiz",
-          "photos_ignored": "Rasmlar import qilinmaydi, ular kartochkada qo‘shiladi",
+          "photos_ignored": "Rasmlar import qilinmaydi, ular kartochkada qoʻshiladi",
           "archived": "Kartochka arxivda",
-          "not_object": "Qator mehmonxonaga o‘xshamaydi",
-          "bad_id": "Noto‘g‘ri id: {list}",
+          "not_object": "Qator mehmonxonaga oʻxshamaydi",
+          "bad_id": "Notoʻgʻri id: {list}",
           "bad_country": "Davlat aniqlanmadi: {list}",
-          "no_name": "Nomi yo‘q",
-          "no_country": "Davlati yo‘q",
+          "no_name": "Nomi yoʻq",
+          "no_country": "Davlati yoʻq",
           "duplicate": "{row}-qatorni takrorlaydi"
         }
       }
@@ -3154,7 +3154,7 @@
     "readMore": "Manbada oʻqish",
     "missing": {
       "title": "Maqola topilmadi",
-      "lead": "Ehtimol u o'chirilgan yoki havola eskirgan.",
+      "lead": "Ehtimol u oʻchirilgan yoki havola eskirgan.",
       "home": "Bosh sahifaga"
     },
     "tour": {
@@ -3162,11 +3162,11 @@
       "priceNote": "butun tur uchun"
     },
     "index": {
-      "title": "TripMe blogi",
-      "lead": "Yo‘nalishlar, marshrutlar va amaliy maslahatlar — har kuni u yerga sayohatchilarni jo‘natadigan odamlardan.",
-      "empty": "Hozircha maqolalar yo‘q — tez orada birinchisi paydo bo‘ladi.",
-      "seoTitle": "Blog — TripMe",
-      "more": "Yana ko‘rsatish · {count}"
+      "title": "TripMe jurnali",
+      "lead": "Yoʻnalishlar, marshrutlar va amaliy maslahatlar — har kuni u yerga sayyohlarni joʻnatadigan odamlardan.",
+      "empty": "Hozircha maqolalar yoʻq — tez orada birinchisi paydo boʻladi.",
+      "seoTitle": "Jurnal — TripMe",
+      "more": "Yana koʻrsatish · {count}"
     }
   },
   "contact": {
@@ -3185,7 +3185,7 @@
       "phone": "Telefon",
       "phoneValue": "+998 93 644 55 55",
       "officeHours": "Savdo ofisi: {hours}",
-      "support": "Safardagi sayyohlarni qo‘llab-quvvatlash: 24/7"
+      "support": "Safardagi sayyohlarni qoʻllab-quvvatlash: 24/7"
     },
     "fields": {
       "firstName": "Ism",
@@ -3221,7 +3221,7 @@
       "commentPlaceholder": "Xona, ovqatlanish, sanalar boʻyicha istaklar…"
     },
     "sending": "Yuborilmoqda…",
-    "sentToAccount": "Ariza yuborildi — yangiliklar «Buyurtmalarim» bo‘limida paydo bo‘ladi.",
+    "sentToAccount": "Ariza yuborildi — yangiliklar «Buyurtmalarim» boʻlimida paydo boʻladi.",
     "sentShort": "Ariza yuborildi"
   },
   "media": {
@@ -3271,34 +3271,34 @@
     }
   },
   "account": {
-    "title": "Shaxsiy kabinet",
+    "title": "Shaxsiy hisob",
     "nav": {
       "orders": "Buyurtmalarim",
       "profile": "Profil",
       "points": "TripMe points",
-      "travellers": "Sayohatchilar",
+      "travellers": "Sayyohlar",
       "esim": "eSIM",
       "messages": "Xabarlar"
     },
     "status": {
       "draft": "Rasmiylashtirilmoqda",
-      "requested": "Turoperatorga so‘rov yuborildi",
+      "requested": "Turoperatorga soʻrov yuborildi",
       "confirmed": "Tasdiqlangan",
-      "paid": "To‘langan",
+      "paid": "Toʻlangan",
       "issued": "Hujjatlar tayyor",
       "travelling": "Sayohatda",
       "completed": "Yakunlangan",
       "cancelled": "Bekor qilingan"
     },
     "statusHint": {
-      "draft": "Menejer sayohat tafsilotlarini yig‘moqda. Biror narsa yetishmasa — siz bilan bog‘lanamiz.",
-      "requested": "Turoperatordan tasdiq so‘radik. Odatda bu bir ish kunigacha vaqt oladi.",
-      "confirmed": "Turoperator bronni tasdiqladi. Keyingi qadam — to‘lov: hisob hujjatlarda paydo bo‘ladi.",
-      "paid": "To‘lov qabul qilindi. Sayohat hujjatlarini tayyorlayapmiz.",
-      "issued": "Hujjatlar tayyor va quyida mavjud. Oq yo‘l!",
-      "travelling": "Siz sayohatdasiz. Biror narsa kerak bo‘lsa — menejeringiz aloqada.",
+      "draft": "Menejer sayohat tafsilotlarini yigʻmoqda. Biror narsa yetishmasa — siz bilan bogʻlanamiz.",
+      "requested": "Turoperatordan tasdiq soʻradik. Odatda bu bir ish kunigacha vaqt oladi.",
+      "confirmed": "Turoperator bronni tasdiqladi. Keyingi qadam — toʻlov: hisob hujjatlarda paydo boʻladi.",
+      "paid": "Toʻlov qabul qilindi. Sayohat hujjatlarini tayyorlayapmiz.",
+      "issued": "Hujjatlar tayyor va quyida mavjud. Oq yoʻl!",
+      "travelling": "Siz sayohatdasiz. Biror narsa kerak boʻlsa — menejeringiz aloqada.",
       "completed": "Sayohat yakunlandi. TripMe’ni tanlaganingiz uchun rahmat!",
-      "cancelled": "Buyurtma bekor qilindi. Pulni qaytarish bo‘yicha savollar bo‘lsa — menejeringizga yozing."
+      "cancelled": "Buyurtma bekor qilindi. Pulni qaytarish boʻyicha savollar boʻlsa — menejeringizga yozing."
     },
     "documentKinds": {
       "offer": "Tijorat taklifi",
@@ -3312,17 +3312,17 @@
       "title": "Buyurtmalarim",
       "lead": "Barcha sayohatlaringiz — arizadan qaytishgacha.",
       "seoTitle": "Buyurtmalarim — TripMe",
-      "loadFailed": "Buyurtmalarni yuklab bo‘lmadi.",
-      "emptyTitle": "Hozircha buyurtma yo‘q",
-      "emptyText": "Turga ariza qoldirganingizdan so‘ng buyurtma shu yerda paydo bo‘ladi.",
+      "loadFailed": "Buyurtmalarni yuklab boʻlmadi.",
+      "emptyTitle": "Hozircha buyurtma yoʻq",
+      "emptyText": "Turga ariza qoldirganingizdan soʻng buyurtma shu yerda paydo boʻladi.",
       "findTour": "Tur topish",
       "untitled": "Sayohat",
       "dates": "Sanalar",
-      "travellers": "Sayohatchilar",
+      "travellers": "Sayyohlar",
       "price": "Narx",
       "priceLater": "Aniqlashtirilmoqda",
-      "adults": "kattalar yo‘q | {n} kattalar | {n} kattalar | {n} kattalar",
-      "children": "bolalar yo‘q | {n} bola | {n} bola | {n} bola",
+      "adults": "kattalar yoʻq | {n} kattalar | {n} kattalar | {n} kattalar",
+      "children": "bolalar yoʻq | {n} bola | {n} bola | {n} bola",
       "open": "Batafsil",
       "section": "Buyurtmalar"
     },
@@ -3330,9 +3330,9 @@
       "back": "Buyurtmalarga",
       "seoTitle": "Buyurtma {n} — TripMe",
       "number": "Buyurtma {n}",
-      "loadFailed": "Buyurtmani yuklab bo‘lmadi.",
+      "loadFailed": "Buyurtmani yuklab boʻlmadi.",
       "missingTitle": "Buyurtma topilmadi",
-      "missingText": "Havola eskirgan yoki buyurtma boshqa hisobga tegishli bo‘lishi mumkin.",
+      "missingText": "Havola eskirgan yoki buyurtma boshqa hisobga tegishli boʻlishi mumkin.",
       "trip": "Sayohat",
       "nights": "Kechalar",
       "operator": "Turoperator",
@@ -3343,48 +3343,48 @@
       "contactLead": "Savolingiz bormi?",
       "contactLink": "Bizga yozing",
       "documents": "Hujjatlar",
-      "noDocuments": "Hujjatlar hali yo‘q — tayyor bo‘lishi bilan shu yerda paydo bo‘ladi.",
+      "noDocuments": "Hujjatlar hali yoʻq — tayyor boʻlishi bilan shu yerda paydo boʻladi.",
       "download": "Ochish",
       "history": "Buyurtma tarixi",
-      "noHistory": "Hali o‘zgarishlar bo‘lmagan.",
-      "services": "Xizmatlar va to'lov",
+      "noHistory": "Hali oʻzgarishlar boʻlmagan.",
+      "services": "Xizmatlar va toʻlov",
       "total": "Jami",
-      "paid": "To'langan",
-      "due": "To'lash kerak",
-      "dueAt": "turoperator kursi bo‘yicha, {date}",
+      "paid": "Toʻlangan",
+      "due": "Toʻlash kerak",
+      "dueAt": "turoperator kursi boʻyicha, {date}",
       "upload": "Hujjat yuklash",
       "uploading": "Yuklanmoqda…",
-      "uploaded": "Hujjat yuklandi — menejer uni ko'radi",
-      "removeFile": "Faylni o'chirish",
-      "removeFileTitle": "Fayl o'chirilsinmi?",
-      "dueAtCbu": "MB kursi + 2% bo‘yicha, {date}",
+      "uploaded": "Hujjat yuklandi — menejer uni koʻradi",
+      "removeFile": "Faylni oʻchirish",
+      "removeFileTitle": "Fayl oʻchirilsinmi?",
+      "dueAtCbu": "MB kursi + 2% boʻyicha, {date}",
       "uzum": {
-        "title": "Onlayn karta orqali to‘lash",
-        "lead": "Uzcard, Humo, Visa yoki Mastercard — Uzum Bankning himoyalangan sahifasida. To‘lov darhol buyurtmada ko‘rinadi, chek avtomatik keladi.",
-        "howMuch": "Qancha to‘laysiz",
-        "deposit": "Oldindan to‘lov",
+        "title": "Onlayn karta orqali toʻlash",
+        "lead": "Uzcard, Humo, Visa yoki Mastercard — Uzum Bankning himoyalangan sahifasida. Toʻlov darhol buyurtmada koʻrinadi, chek avtomatik keladi.",
+        "howMuch": "Qancha toʻlaysiz",
+        "deposit": "Oldindan toʻlov",
         "depositHint": "Turni bron qilishimiz uchun kerak",
         "balance": "Qolgan butun summa",
-        "pay": "{amount} to‘lash",
+        "pay": "{amount} toʻlash",
         "note": "Karta ma’lumotlari faqat Uzum Bank tomonida kiritiladi",
-        "checking": "To‘lovni tekshiryapmiz…",
-        "paid": "To‘lov qabul qilindi: {amount}. Rahmat!",
-        "failed": "To‘lov o‘tmadi. Qaytadan urinib ko‘ring yoki boshqa kartani tanlang.",
-        "pending": "Bank to‘lovni hali tasdiqlamoqda. Bir necha daqiqadan keyin sahifani yangilang, u buyurtmada paydo bo‘ladi.",
+        "checking": "Toʻlovni tekshiryapmiz…",
+        "paid": "Toʻlov qabul qilindi: {amount}. Rahmat!",
+        "failed": "Toʻlov oʻtmadi. Qaytadan urinib koʻring yoki boshqa kartani tanlang.",
+        "pending": "Bank toʻlovni hali tasdiqlamoqda. Bir necha daqiqadan keyin sahifani yangilang, u buyurtmada paydo boʻladi.",
         "depositHintDue": "Turni bron qiladi. Qolgani — {date} gacha",
-        "dueNote": "Qolgan summani {date} gacha to‘lash kerak. Agar u tushmasa, turoperator bronni bekor qiladi: oldindan to‘lovdan uning shartlari bo‘yicha jarima ushlab qolinadi, qolganini kartaga qaytaramiz.",
-        "dueLate": "Qolgan summani to‘lash muddati o‘tdi: {date}. Hozir to‘lang yoki menejerga yozing: turoperator bronni bekor qilishi mumkin.",
-        "dueLater": "Qolgan summani to‘lash muddatini menejer turoperator bronni tasdiqlaganda aytadi.",
+        "dueNote": "Qolgan summani {date} gacha toʻlash kerak. Agar u tushmasa, turoperator bronni bekor qiladi: oldindan toʻlovdan uning shartlari boʻyicha jarima ushlab qolinadi, qolganini kartaga qaytaramiz.",
+        "dueLate": "Qolgan summani toʻlash muddati oʻtdi: {date}. Hozir toʻlang yoki menejerga yozing: turoperator bronni bekor qilishi mumkin.",
+        "dueLater": "Qolgan summani toʻlash muddatini menejer turoperator bronni tasdiqlaganda aytadi.",
         "terms": "Bekor qilish shartlari"
       },
       "payments": {
-        "title": "To‘lovlar",
-        "summary": "{total}dan {received} to‘langan",
+        "title": "Toʻlovlar",
+        "summary": "{total}dan {received} toʻlangan",
         "cancelled": "bekor qilingan",
         "kinds": {
-          "payment": "To‘lov",
+          "payment": "Toʻlov",
           "refund": "Qaytarish",
-          "reversal": "To‘lov bekor qilindi"
+          "reversal": "Toʻlov bekor qilindi"
         },
         "methods": {
           "uzum": "Onlayn karta orqali",
@@ -3392,13 +3392,13 @@
           "uzcard": "Uzcard kartasi",
           "humo": "Humo kartasi",
           "card": "Visa / Mastercard kartasi",
-          "transfer": "Bank o‘tkazmasi"
+          "transfer": "Bank oʻtkazmasi"
         },
         "refunded": "qaytarilgan",
         "refundedPart": "{amount} qaytarilgan"
       },
-      "dueBy": "{date} gacha to‘lash",
-      "dueLate": "muddat o‘tdi: {date}"
+      "dueBy": "{date} gacha toʻlash",
+      "dueLate": "muddat oʻtdi: {date}"
     },
     "profile": {
       "title": "Profil",
@@ -3406,39 +3406,39 @@
       "leadShort": "Shaxsiy ma’lumotlaringiz.",
       "seoTitle": "Profil — TripMe",
       "details": "Shaxsiy ma’lumotlar",
-      "emailLocked": "Pochta akkauntga bog‘langan, uni o‘zgartirib bo‘lmaydi.",
+      "emailLocked": "Pochta hisobga bogʻlangan, uni oʻzgartirib boʻlmaydi.",
       "saved": "Ma’lumotlar saqlandi",
-      "saveFailed": "Ma’lumotlarni saqlab bo‘lmadi.",
-      "password": "Parolni o‘zgartirish",
+      "saveFailed": "Ma’lumotlarni saqlab boʻlmadi.",
+      "password": "Parolni oʻzgartirish",
       "currentPassword": "Joriy parol",
       "newPassword": "Yangi parol",
-      "changePassword": "Parolni o‘zgartirish",
-      "passwordChanged": "Parol o‘zgartirildi",
-      "passwordFailed": "Parolni o‘zgartirib bo‘lmadi.",
-      "wrongPassword": "Joriy parol noto‘g‘ri.",
+      "changePassword": "Parolni oʻzgartirish",
+      "passwordChanged": "Parol oʻzgartirildi",
+      "passwordFailed": "Parolni oʻzgartirib boʻlmadi.",
+      "wrongPassword": "Joriy parol notoʻgʻri.",
       "setPassword": "Pochta orqali kirish uchun parol",
-      "setPasswordLead": "SMS orqali kirish ishlamay qolsa, kerak bo‘ladi.",
-      "setPasswordAction": "Parol o‘rnatish",
-      "passwordSet": "Parol o‘rnatildi"
+      "setPasswordLead": "SMS orqali kirish ishlamay qolsa, kerak boʻladi.",
+      "setPasswordAction": "Parol oʻrnatish",
+      "passwordSet": "Parol oʻrnatildi"
     },
     "points": {
       "title": "TripMe points",
       "lead": "Har bir sayohat uchun ball va keyingisiga chegirma.",
       "seoTitle": "TripMe points — TripMe",
-      "loadFailed": "Ballarni yuklab bo‘lmadi.",
+      "loadFailed": "Ballarni yuklab boʻlmadi.",
       "balance": "Balansingiz",
       "unit": "ball",
       "noTier": "Darajasiz",
       "discount": "Chegirmangiz — keyingi buyurtmaga {percent}%",
-      "noDiscount": "Chegirma birinchi daraja bilan paydo bo‘ladi",
+      "noDiscount": "Chegirma birinchi daraja bilan paydo boʻladi",
       "next": "Yana {points} ball — va {percent}% chegirmali «{tier}» darajasi",
       "top": "Siz eng yuqori darajadasiz",
       "how": "Bu qanday ishlaydi",
-      "howText": "Sayohat yakunlanganda ballar avtomatik hisoblanadi. Ball qancha ko‘p bo‘lsa, daraja va keyingi buyurtmaga chegirma shuncha yuqori.",
+      "howText": "Sayohat yakunlanganda ballar avtomatik hisoblanadi. Ball qancha koʻp boʻlsa, daraja va keyingi buyurtmaga chegirma shuncha yuqori.",
       "from": "{points} balldan",
       "history": "Tarix",
-      "noHistory": "Hozircha hisoblanmagan — birinchi yakunlangan sayohatdan keyin paydo bo‘ladi.",
-      "forOrder": "{n} buyurtma bo‘yicha sayohat",
+      "noHistory": "Hozircha hisoblanmagan — birinchi yakunlangan sayohatdan keyin paydo boʻladi.",
+      "forOrder": "{n} buyurtma boʻyicha sayohat",
       "adjustment": "Tuzatish"
     },
     "requests": {
@@ -3453,20 +3453,20 @@
       }
     },
     "travellers": {
-      "title": "Sayohatchilar",
-      "lead": "Pasport ma'lumotlarini bir marta saqlang — menejer ularni buyurtmaga o'zi kiritadi.",
-      "add": "Qo'shish",
-      "addTitle": "Yangi sayohatchi",
-      "editTitle": "Sayohatchi",
-      "edit": "O'zgartirish",
-      "remove": "O'chirish",
-      "removeTitle": "Sayohatchini o'chirasizmi?",
+      "title": "Sayyohlar",
+      "lead": "Pasport ma'lumotlarini bir marta saqlang — menejer ularni buyurtmaga oʻzi kiritadi.",
+      "add": "Qoʻshish",
+      "addTitle": "Yangi sayyoh",
+      "editTitle": "Sayyoh",
+      "edit": "Oʻzgartirish",
+      "remove": "Oʻchirish",
+      "removeTitle": "Sayyohni oʻchirasizmi?",
       "saved": "Saqlandi",
-      "empty": "Hozircha hech kim yo'q. O'zingizni va hamrohlaringizni qo'shing.",
-      "loadFailed": "Sayohatchilarni yuklab bo'lmadi.",
+      "empty": "Hozircha hech kim yoʻq. Oʻzingizni va hamrohlaringizni qoʻshing.",
+      "loadFailed": "Sayyohlarni yuklab boʻlmadi.",
       "lastName": "Familiya (lotincha)",
       "firstName": "Ism (lotincha)",
-      "birthDate": "Tug'ilgan sana",
+      "birthDate": "Tugʻilgan sana",
       "gender": "Jinsi",
       "male": "Erkak",
       "female": "Ayol",
@@ -3476,7 +3476,7 @@
     },
     "esim": {
       "title": "Mening eSIMlarim",
-      "empty": "Hozircha eSIM xaridlari yo'q.",
+      "empty": "Hozircha eSIM xaridlari yoʻq.",
       "buy": "eSIM tanlash"
     },
     "phone": {
@@ -3489,45 +3489,45 @@
       "confirm": "Tasdiqlash",
       "done": "Raqam tasdiqlandi",
       "label": "Telefon",
-      "none": "Raqam ko‘rsatilmagan",
-      "change": "Raqamni o‘zgartirish",
-      "add": "Raqam qo‘shish",
+      "none": "Raqam koʻrsatilmagan",
+      "change": "Raqamni oʻzgartirish",
+      "add": "Raqam qoʻshish",
       "changeTitle": "Yangi raqam",
       "changeLead": "Yangi raqamga SMS orqali kod yuboramiz. Tasdiqlangandan keyin shu raqam orqali kirasiz.",
       "sendCode": "Kod olish",
-      "changed": "Raqam o‘zgartirildi",
+      "changed": "Raqam oʻzgartirildi",
       "staffHint": "Ish kabinetiga shu raqam orqali kirasiz.",
       "errors": {
-        "taken": "Bu raqam boshqa akkauntga bog‘langan.",
-        "unchanged": "Bu raqam akkauntingizda allaqachon tasdiqlangan.",
-        "failed": "Raqamni o‘zgartirib bo‘lmadi. Qaytadan urinib ko‘ring."
+        "taken": "Bu raqam boshqa hisobga bogʻlangan.",
+        "unchanged": "Bu raqam hisobingizda allaqachon tasdiqlangan.",
+        "failed": "Raqamni oʻzgartirib boʻlmadi. Qaytadan urinib koʻring."
       },
       "confirmLead": "Kodni SMS orqali {phone} raqamiga yuboramiz."
     },
     "delete": {
-      "title": "Akkauntni o'chirish",
-      "text": "Shaxsiy ma'lumotlaringiz va saqlangan sayohatchilar o'chiriladi. Buyurtmalar va to'lovlar agentlik hisobotida qoladi, lekin akkauntga bog'lanmaydi.",
-      "action": "Akkauntni o'chirish",
-      "confirmTitle": "Akkaunt butunlay o'chirilsinmi?",
-      "confirmText": "Uni tiklab bo'lmaydi. Tasdiqlash uchun parolni kiriting.",
-      "confirm": "O'chirish",
-      "codeIntro": "Uni tiklab bo‘lmaydi. Tasdiqlash uchun {phone} raqamiga SMS-kod yuboramiz.",
-      "codeSent": "Uni tiklab bo‘lmaydi. {phone} raqamiga yuborilgan SMS-kodni kiriting.",
+      "title": "Hisobni oʻchirish",
+      "text": "Shaxsiy ma'lumotlaringiz va saqlangan sayyohlar oʻchiriladi. Buyurtmalar va toʻlovlar agentlik hisobotida qoladi, lekin hisobga bogʻlanmaydi.",
+      "action": "Hisobni oʻchirish",
+      "confirmTitle": "Hisob butunlay oʻchirilsinmi?",
+      "confirmText": "Uni tiklab boʻlmaydi. Tasdiqlash uchun parolni kiriting.",
+      "confirm": "Oʻchirish",
+      "codeIntro": "Uni tiklab boʻlmaydi. Tasdiqlash uchun {phone} raqamiga SMS-kod yuboramiz.",
+      "codeSent": "Uni tiklab boʻlmaydi. {phone} raqamiga yuborilgan SMS-kodni kiriting.",
       "sendCode": "Kod olish",
       "code": "SMS-kod",
-      "needPhone": "Akkauntni o‘chirish uchun avval yuqorida telefon raqamini tasdiqlang."
+      "needPhone": "Hisobni oʻchirish uchun avval yuqorida telefon raqamini tasdiqlang."
     },
     "errors": {
-      "badCode": "Kod noto'g'ri yoki eskirgan.",
-      "tooManyCodes": "Juda ko'p kod so'raldi. Bir soatdan keyin urinib ko'ring.",
+      "badCode": "Kod notoʻgʻri yoki eskirgan.",
+      "tooManyCodes": "Juda koʻp kod soʻraldi. Bir soatdan keyin urinib koʻring.",
       "noSms": "SMS orqali tasdiqlash hozircha mavjud emas.",
       "noEmail": "Parolni tiklash hozircha mavjud emas.",
       "noPhone": "Avval telefon raqamini kiriting.",
-      "shortPassword": "Parol kamida 8 belgidan iborat bo'lsin.",
+      "shortPassword": "Parol kamida 8 belgidan iborat boʻlsin.",
       "latin": "Ism va familiyani pasportdagidek lotincha yozing.",
       "travellerName": "Pasportdagidek ism va familiya kerak.",
-      "tooManyTravellers": "20 tagacha sayohatchini saqlash mumkin.",
-      "staffDelete": "Xodim akkauntini administrator o'chiradi."
+      "tooManyTravellers": "20 tagacha sayyohni saqlash mumkin.",
+      "staffDelete": "Xodim hisobini administrator oʻchiradi."
     },
     "sign": {
       "pageTitle": "Shartnomani imzolash",
@@ -3535,7 +3535,7 @@
         "tour": "Tur",
         "travellers": "Sayyohlar",
         "sign": "Imzo",
-        "pay": "To'lov"
+        "pay": "Toʻlov"
       },
       "toOrders": "Buyurtmalarimga",
       "toOrder": "Buyurtmaga",
@@ -3549,7 +3549,7 @@
       },
       "title": "Buyurtmani tekshiring va shartnomani imzolang",
       "changed": {
-        "title": "Buyurtma o'zgardi",
+        "title": "Buyurtma oʻzgardi",
         "text": "Menejer buyurtmani yangiladi. Eski kod endi amal qilmaydi, yangi versiyani tekshiring",
         "before": "Avval",
         "after": "Hozir",
@@ -3568,23 +3568,23 @@
       "tour": "Tur",
       "travellers": {
         "title": "Sayyohlar",
-        "hint": "Lotin yozuvidagi ismlar va pasport muddatlarini tekshiring: ular bron va chiptalarga o'tadi",
+        "hint": "Lotin yozuvidagi ismlar va pasport muddatlarini tekshiring: ular bron va chiptalarga oʻtadi",
         "name": "Ism va familiya",
-        "birth": "Tug'ilgan sana",
+        "birth": "Tugʻilgan sana",
         "passport": "Pasport",
         "until": "Amal qilish muddati",
-        "valid": "Pasportlar qaytgandan keyin 180 kundan ko'proq amal qiladi",
+        "valid": "Pasportlar qaytgandan keyin 180 kundan koʻproq amal qiladi",
         "mistake": "Xato topdingizmi? Menejerga yozing"
       },
       "terms": "Bekor qilish shartlari",
       "consent": {
         "privacy": "Shaxsiy ma'lumotlarimni {link} asosida qayta ishlashga roziman",
         "privacyLink": "maxfiylik siyosati",
-        "offer": "Men 18 yoshdaman. {link} va ushbu buyurtmani bekor qilish shartlarini qabul qilaman hamda barcha sayyohlar ma'lumotlari to'g'riligiga javob beraman",
+        "offer": "Men 18 yoshdaman. {link} va ushbu buyurtmani bekor qilish shartlarini qabul qilaman hamda barcha sayyohlar ma'lumotlari toʻgʻriligiga javob beraman",
         "offerLink": "Shartnoma-ofertani"
       },
       "getCode": "SMS kod olish",
-      "tickBoth": "Ikkala bandni belgilasangiz, faol bo'ladi. Kod {phone} raqamiga keladi",
+      "tickBoth": "Ikkala bandni belgilasangiz, faol boʻladi. Kod {phone} raqamiga keladi",
       "willSend": "Kod {phone} raqamiga keladi",
       "code": {
         "title": "SMS kodni kiriting",
@@ -3596,9 +3596,9 @@
         "submit": "Shartnomani imzolash"
       },
       "locked": {
-        "title": "Kod 5 marta noto'g'ri kiritildi",
-        "wait": "Yangi kodni {time} dan keyin so'rash mumkin",
-        "again": "Yangi kod so'rang. Agar kelmasa, menejerga chatda yozing",
+        "title": "Kod 5 marta notoʻgʻri kiritildi",
+        "wait": "Yangi kodni {time} dan keyin soʻrash mumkin",
+        "again": "Yangi kod soʻrang. Agar kelmasa, menejerga chatda yozing",
         "newCode": "Yangi kod olish",
         "chat": "Chatni ochish"
       },
@@ -3607,15 +3607,15 @@
         "when": "{at}, {phone} raqamidan",
         "sheet": "Tasdiqlash varaqasi va shartnoma-oferta aksepti",
         "sheetSub": "{ref} · oddiy elektron imzo belgisi bilan",
-        "inDocuments": "PDF buyurtmaning «Hujjatlar» bo'limida ham bor",
-        "pay": "Avansni to'lash {amount}"
+        "inDocuments": "PDF buyurtmaning «Hujjatlar» boʻlimida ham bor",
+        "pay": "Avansni toʻlash {amount}"
       },
       "errors": {
-        "invalid": "Kod noto'g'ri",
-        "expired": "Kod muddati tugadi. Yangisini so'rang",
-        "tooMany": "So'rovlar juda ko'p. Birozdan keyin urinib ko'ring",
-        "sms_unavailable": "SMS yuborib bo'lmadi. Birozdan keyin qayta urinib ko'ring",
-        "no_phone": "Akkauntda tasdiqlangan telefon raqami yo'q. Menejerga yozing",
+        "invalid": "Kod notoʻgʻri",
+        "expired": "Kod muddati tugadi. Yangisini soʻrang",
+        "tooMany": "Soʻrovlar juda koʻp. Birozdan keyin urinib koʻring",
+        "sms_unavailable": "SMS yuborib boʻlmadi. Birozdan keyin qayta urinib koʻring",
+        "no_phone": "Hisobda tasdiqlangan telefon raqami yoʻq. Menejerga yozing",
         "legal_missing": "Shartnoma-oferta hali e'lon qilinmagan. Menejerga yozing",
         "consents_required": "Ikkala bandni belgilang"
       },
@@ -3630,38 +3630,38 @@
       "banner": {
         "sent": {
           "title": "Shartnoma imzoingizni kutmoqda",
-          "text": "Tafsilotlarni tekshiring va SMS kod bilan imzolang. Imzodan keyin avans to'lovi ochiladi",
+          "text": "Tafsilotlarni tekshiring va SMS kod bilan imzolang. Imzodan keyin avans toʻlovi ochiladi",
           "action": "Shartnomani imzolash"
         },
         "signed": {
           "title": "Shartnoma imzolandi",
-          "text": "Imzo belgisi qo'yilgan tasdiqlash varaqasi buyurtma hujjatlarida",
+          "text": "Imzo belgisi qoʻyilgan tasdiqlash varaqasi buyurtma hujjatlarida",
           "action": "Ochish"
         }
       }
     },
     "email": {
-      "empty": "Pochta ko‘rsatilmagan",
-      "add": "Pochta qo‘shish",
-      "title": "Pochta qo‘shish",
-      "text": "Cheklar va sayohat hujjatlari shu pochtaga keladi. Keyin uni o‘zgartirib bo‘lmaydi.",
-      "confirm": "Qo‘shish",
-      "saved": "Pochta qo‘shildi",
-      "taken": "Bu pochta boshqa akkauntga bog‘langan.",
-      "failed": "Pochtani qo‘shib bo‘lmadi. Yana urinib ko‘ring."
+      "empty": "Pochta koʻrsatilmagan",
+      "add": "Pochta qoʻshish",
+      "title": "Pochta qoʻshish",
+      "text": "Cheklar va sayohat hujjatlari shu pochtaga keladi. Keyin uni oʻzgartirib boʻlmaydi.",
+      "confirm": "Qoʻshish",
+      "saved": "Pochta qoʻshildi",
+      "taken": "Bu pochta boshqa hisobga bogʻlangan.",
+      "failed": "Pochtani qoʻshib boʻlmadi. Yana urinib koʻring."
     }
   },
   "price": {
-    "uzsApprox": "≈ {amount} so‘m",
-    "sum": "{amount} so‘m",
+    "uzsApprox": "≈ {amount} soʻm",
+    "sum": "{amount} soʻm",
     "approx": "≈ {price}",
     "usd": "{amount} $"
   },
   "legalPage": {
     "updated": "{date} tahriri",
-    "pending": "Hujjat nashrga tayyorlanmoqda. Hozir kerak bo‘lsa, bizga yozing — amaldagi tahririni yuboramiz.",
-    "ask": "Biz bilan bog‘lanish",
-    "agentStatus": "«TRIPME» MChJ turagent sifatida faoliyat yuritadi: biz hamkor turoperatorlarning turistik xizmatlarini tanlaymiz va bron qilamiz. Tur tarkibidagi xizmatlarni shartnomada ko‘rsatilgan turoperator ko‘rsatadi."
+    "pending": "Hujjat nashrga tayyorlanmoqda. Hozir kerak boʻlsa, bizga yozing — amaldagi tahririni yuboramiz.",
+    "ask": "Biz bilan bogʻlanish",
+    "agentStatus": "«TRIPME» MChJ turagent sifatida faoliyat yuritadi: biz hamkor turoperatorlarning turistik xizmatlarini tanlaymiz va bron qilamiz. Tur tarkibidagi xizmatlarni shartnomada koʻrsatilgan turoperator koʻrsatadi."
   },
   "routes": {
     "arrow": "{from} → {to}",
@@ -3669,13 +3669,13 @@
     "headingBare": "{route} turlar",
     "lead": "{price} dan · {nights}, {party} · uchish {dates} — parvoz, mehmonxona va transfer bitta narxda.",
     "leadBare": "Uchish {dates} — parvoz, mehmonxona va transfer bitta narxda.",
-    "offers": "variant yo‘q | {n} ta variant | {n} ta variant | {n} ta variant",
-    "all": "Barcha turlarni ko‘rish",
+    "offers": "variant yoʻq | {n} ta variant | {n} ta variant | {n} ta variant",
+    "all": "Barcha turlarni koʻrish",
     "hotelsTitle": "Eng arzon narxdagi mehmonxonalar",
     "note": "Narxlar har bir necha soatda yangilanadi. Bron qilishdan oldin menejer narx va joylarni tasdiqlaydi.",
-    "empty": "Yaqin sanalarga tayyor takliflar hozircha yo‘q. Qidiruvni oching — u sizning sanalaringizga dolzarb turlarni ko‘rsatadi.",
-    "others": "{from} boshqa yo‘nalishlar",
-    "othersBare": "Boshqa yo‘nalishlar",
+    "empty": "Yaqin sanalarga tayyor takliflar hozircha yoʻq. Qidiruvni oching — u sizning sanalaringizga dolzarb turlarni koʻrsatadi.",
+    "others": "{from} boshqa yoʻnalishlar",
+    "othersBare": "Boshqa yoʻnalishlar",
     "priceFrom": "{price} dan",
     "seoTitle": "{route}: turlar {price} dan — TripMe",
     "seoTitleBare": "{route}: turlar va mehmonxonalar — TripMe",
@@ -3686,7 +3686,7 @@
       "samarkand": "Samarqanddan",
       "bukhara": "Buxorodan",
       "urgench": "Urganchdan",
-      "fergana": "Farg‘onadan"
+      "fergana": "Fargʻonadan"
     },
     "to": {
       "azerbaijan": "Ozarbayjonga",
@@ -3702,7 +3702,7 @@
       "indonesia": "Indoneziyaga",
       "spain": "Ispaniyaga",
       "italy": "Italiyaga",
-      "kazakhstan": "Qozog‘istonga",
+      "kazakhstan": "Qozogʻistonga",
       "qatar": "Qatarga",
       "china": "Xitoyga",
       "mauritius": "Mavrikiyga",
@@ -3763,13 +3763,13 @@
       "expired": "{hotel}: pasport sayohat tugashidan oldin muddati tugaydi.",
       "short": "{hotel}: pasport sayohat tugaganidan keyin 6 oydan kam amal qiladi."
     },
-    "markLead": "Yuborilgandan keyin {ref} ni «TT yuborildi» holatiga o‘tkazish",
+    "markLead": "Yuborilgandan keyin {ref} ni «TT yuborildi» holatiga oʻtkazish",
     "copy": "Nusxa olish",
     "copied": "Matndan nusxa olindi",
-    "copyFailed": "Nusxa olib bo‘lmadi — matnni qo‘lda belgilang",
+    "copyFailed": "Nusxa olib boʻlmadi — matnni qoʻlda belgilang",
     "leadMarked": "{ref}: «TT yuborildi» holati",
-    "leadMarkFailed": "Lid holatini yangilab bo‘lmadi",
-    "includesDefault": "parvoz, yashash, transfer, tibbiy sug‘urta",
+    "leadMarkFailed": "Lid holatini yangilab boʻlmadi",
+    "includesDefault": "parvoz, yashash, transfer, tibbiy sugʻurta",
     "tier": {
       "budget": "Tejamkor",
       "optimal": "Optimal",
@@ -3778,7 +3778,7 @@
     "text": {
       "title": "TripMe tijorat taklifi",
       "for": "Kimga: {name}",
-      "route": "Yo‘nalish: {from} → {to}",
+      "route": "Yoʻnalish: {from} → {to}",
       "party": "Sayyohlar: {party}",
       "variant": "{n}-variant",
       "variantTier": "{n}-variant — {tier}",
@@ -3786,11 +3786,11 @@
       "meal": "Ovqatlanish: {meal}",
       "room": "Xona: {room}",
       "price": "Narxi: {price}",
-      "approxUzs": "≈ {amount} so‘m",
+      "approxUzs": "≈ {amount} soʻm",
       "hotel": "Mehmonxona haqida: {url}",
       "includes": "Kiritilgan: {includes}.",
-      "payment": "To‘lov to‘lov kunidagi turoperator kursi bo‘yicha so‘mda amalga oshiriladi.",
-      "validity": "Narxlar {date} holatiga dolzarb va bron tasdiqlangunga qadar o‘zgarishi mumkin.",
+      "payment": "Toʻlov toʻlov kunidagi turoperator kursi boʻyicha soʻmda amalga oshiriladi.",
+      "validity": "Narxlar {date} holatiga dolzarb va bron tasdiqlangunga qadar oʻzgarishi mumkin.",
       "manager": "Menejeringiz: {name}, TripMe"
     },
     "pdf": "PDF ni buyurtmaga saqlash",
@@ -3811,18 +3811,18 @@
   "esim": {
     "hero": {
       "title": "Sayohat uchun eSIM",
-      "subtitle": "Rouming va SIM-karta qidirmasdan chet elda internet. QR-kod to'lovdan so'ng darhol."
+      "subtitle": "Rouming va SIM-karta qidirmasdan chet elda internet. QR-kod toʻlovdan soʻng darhol."
     },
     "where": "Qayerga borasiz",
     "wherePlaceholder": "Mamlakat",
-    "showPlans": "Tariflarni ko'rsatish",
+    "showPlans": "Tariflarni koʻrsatish",
     "from": "{price} dan",
-    "sum": "so'm",
+    "sum": "soʻm",
     "popular": "Mashhur",
     "allCountries": "Barcha mamlakatlar",
     "countryTitle": "eSIM — {country}",
     "networks": "Tarmoqlar: {list}",
-    "noPlans": "Bu mamlakat uchun hozircha tariflar yo'q.",
+    "noPlans": "Bu mamlakat uchun hozircha tariflar yoʻq.",
     "choosePlan": "Tarifni tanlang",
     "unlimited": "Cheksiz",
     "gb": "{n} GB",
@@ -3830,12 +3830,12 @@
     "perDay": "kuniga {price}",
     "steps": {
       "1": {
-        "title": "To'lang",
-        "text": "Payme, Click yoki karta orqali — ro'yxatdan o'tmasdan."
+        "title": "Toʻlang",
+        "text": "Payme, Click yoki karta orqali — roʻyxatdan oʻtmasdan."
       },
       "2": {
         "title": "QR-kodni skanerlang",
-        "text": "Kod to'lovdan keyin darhol chiqadi. eSIMni uyda Wi-Fi orqali o'rnating."
+        "text": "Kod toʻlovdan keyin darhol chiqadi. eSIMni uyda Wi-Fi orqali oʻrnating."
       },
       "3": {
         "title": "Yetib kelgach yoqing",
@@ -3844,26 +3844,26 @@
     },
     "checkout": "Rasmiylashtirish",
     "email": "Email",
-    "emailHint": "Buyurtma bo'yicha aloqa uchun",
+    "emailHint": "Buyurtma boʻyicha aloqa uchun",
     "phone": "Telefon",
-    "payWith": "To'lov usuli",
+    "payWith": "Toʻlov usuli",
     "total": "Jami",
     "pay": {
-      "title": "To'lov",
+      "title": "Toʻlov",
       "sandbox": "Test rejimi — pul yechilmaydi",
       "cardNumber": "Karta raqami",
       "expiry": "Muddati",
       "cvc": "CVC",
-      "payAmount": "{amount} to'lash",
+      "payAmount": "{amount} toʻlash",
       "secureTitle": "3-D Secure tasdiqlash",
-      "secureText": "Bank {card} kartasiga bog'langan raqamga kod yubordi.",
+      "secureText": "Bank {card} kartasiga bogʻlangan raqamga kod yubordi.",
       "code": "SMS-kod",
       "codeHint": "Istalgan 6 raqam; 000000 — bank rad etadi",
       "confirm": "Tasdiqlash",
-      "cancel": "To'lovni bekor qilish"
+      "cancel": "Toʻlovni bekor qilish"
     },
     "test": "test",
-    "legal": "«To'lash» tugmasini bosib, siz shartlarga rozilik bildirasiz:",
+    "legal": "«Toʻlash» tugmasini bosib, siz shartlarga rozilik bildirasiz:",
     "offer": "oferta",
     "methods": {
       "payme": "Payme",
@@ -3877,32 +3877,32 @@
     },
     "errors": {
       "email": "Emailni tekshiring",
-      "phone": "Raqamni to'liq kiriting"
+      "phone": "Raqamni toʻliq kiriting"
     },
     "seo": {
       "title": "Sayohat uchun eSIM — chet elda internet — TripMe",
-      "description": "25 mamlakat uchun eSIM: Turkiya, BAA, Misr, Tailand va boshqalar. Payme, Click yoki karta orqali to'lov, QR-kod darhol.",
+      "description": "25 mamlakat uchun eSIM: Turkiya, BAA, Misr, Tailand va boshqalar. Payme, Click yoki karta orqali toʻlov, QR-kod darhol.",
       "countryTitle": "Sayohat uchun eSIM: {country} — TripMe",
-      "countryDescription": "{country}da roumingsiz mobil internet. Tarifni tanlang va to'lovdan so'ng QR-kodni oling."
+      "countryDescription": "{country}da roumingsiz mobil internet. Tarifni tanlang va toʻlovdan soʻng QR-kodni oling."
     },
     "order": {
       "seo": "Sizning eSIM",
       "missing": "Xarid topilmadi",
       "ref": "ESIM-{number}",
-      "awaiting": "To'lov kutilmoqda",
-      "toPayment": "To'lovga o'tish",
-      "issuing": "To'lov qabul qilindi — eSIM chiqarilmoqda",
-      "issuingText": "Odatda bir necha soniya oladi. Sahifa o‘zi yangilanadi.",
-      "failed": "To'lov o'tdi, eSIMni qo'lda chiqaramiz",
-      "failedText": "Yetkazib beruvchi o'z vaqtida javob bermadi. eSIMni chiqarib, bir soat ichida siz bilan bog'lanamiz.",
-      "support": "Biz bilan bog'lanish",
-      "cancelled": "To'lov o'tmadi yoki to'lov vaqti tugadi",
+      "awaiting": "Toʻlov kutilmoqda",
+      "toPayment": "Toʻlovga oʻtish",
+      "issuing": "Toʻlov qabul qilindi — eSIM chiqarilmoqda",
+      "issuingText": "Odatda bir necha soniya oladi. Sahifa oʻzi yangilanadi.",
+      "failed": "Toʻlov oʻtdi, eSIMni qoʻlda chiqaramiz",
+      "failedText": "Yetkazib beruvchi oʻz vaqtida javob bermadi. eSIMni chiqarib, bir soat ichida siz bilan bogʻlanamiz.",
+      "support": "Biz bilan bogʻlanish",
+      "cancelled": "Toʻlov oʻtmadi yoki toʻlov vaqti tugadi",
       "again": "Tarifni qayta tanlash",
       "ready": "eSIM tayyor",
       "scan": "QR-kodni telefon kamerasi bilan skanerlang",
-      "qrLabel": "eSIMni o'rnatish uchun QR-kod",
+      "qrLabel": "eSIMni oʻrnatish uchun QR-kod",
       "keep": "Ushbu sahifa havolasini saqlang — u orqali har doim eSIMga qaytishingiz mumkin.",
-      "howTo": "Qanday o'rnatiladi",
+      "howTo": "Qanday oʻrnatiladi",
       "manual": "QR skanerlanmasa",
       "smdp": "SM-DP+ manzili",
       "code": "Faollashtirish kodi",
@@ -3911,20 +3911,20 @@
     },
     "install": {
       "ios": {
-        "1": "«Sozlamalar» → «Uyali aloqa» → «eSIM qo'shish»ni oching.",
+        "1": "«Sozlamalar» → «Uyali aloqa» → «eSIM qoʻshish»ni oching.",
         "2": "«QR-koddan foydalanish»ni tanlang va chapdagi kodni skanerlang.",
-        "3": "eSIMga nom bering, masalan «Sayohat», qo'ng'iroqlar uchun asosiy raqamni qoldiring.",
+        "3": "eSIMga nom bering, masalan «Sayohat», qoʻngʻiroqlar uchun asosiy raqamni qoldiring.",
         "4": "Yetib kelgach, eSIM uchun «Mobil internet» va «Rouming»ni yoqing."
       },
       "android": {
         "1": "«Sozlamalar» → «Tarmoq va internet» → «SIM-kartalar»ni oching.",
-        "2": "«eSIM qo'shish»ni bosing va QR-kodni skanerlang.",
-        "3": "Profil yuklanishini kuting va uni o'chirmang.",
+        "2": "«eSIM qoʻshish»ni bosing va QR-kodni skanerlang.",
+        "3": "Profil yuklanishini kuting va uni oʻchirmang.",
         "4": "Yetib kelgach, mobil internet uchun eSIMni tanlang va roumingni yoqing."
       }
     },
-    "payPrice": "{price} to'lash",
-    "soon": "eSIM tez orada saytda paydo bo'ladi.",
+    "payPrice": "{price} toʻlash",
+    "soon": "eSIM tez orada saytda paydo boʻladi.",
     "request": {
       "title": "eSIM uchun ariza",
       "sent": "Ariza yuborildi — menejer QR-kod yuboradi",
@@ -3932,11 +3932,11 @@
       "steps": {
         "1": {
           "title": "Ariza qoldiring",
-          "text": "Tarifni tanlang — to‘lov va ro‘yxatdan o‘tish shart emas."
+          "text": "Tarifni tanlang — toʻlov va roʻyxatdan oʻtish shart emas."
         },
         "2": {
           "title": "QR-kodni oling",
-          "text": "Menejer arizani tasdiqlaydi va QR-kod yuboradi. eSIM’ni uyda, Wi-Fi orqali o‘rnating."
+          "text": "Menejer arizani tasdiqlaydi va QR-kod yuboradi. eSIM’ni uyda, Wi-Fi orqali oʻrnating."
         },
         "3": {
           "title": "Yetib borgach yoqing",
@@ -3951,8 +3951,8 @@
       "copied": "Nusxalandi",
       "note": "{partner} da birinchi xarid uchun −{discount}%",
       "cta": "{discount}% chegirma bilan sotib olish",
-      "approx": "{partner}da to‘lov — {price}",
-      "legal": "eSIM’ni hamkorimiz {partner} sotadi va faollashtiradi: to‘lov, o‘rnatish va yordam — uning ilovasida.",
+      "approx": "{partner}da toʻlov — {price}",
+      "legal": "eSIM’ni hamkorimiz {partner} sotadi va faollashtiradi: toʻlov, oʻrnatish va yordam — uning ilovasida.",
       "steps": {
         "1": {
           "title": "Promokodni nusxalang",
@@ -3964,10 +3964,10 @@
         },
         "3": {
           "title": "Xuddi shu tarifni tanlang",
-          "text": "Davlatni toping, tarifni tanlang va to‘lovda kodni kiriting. QR-kod darhol keladi."
+          "text": "Davlatni toping, tarifni tanlang va toʻlovda kodni kiriting. QR-kod darhol keladi."
         }
       },
-      "qr": "Yoki telefon kamerasini yo‘naltiring — {partner} ilovasi ochiladi",
+      "qr": "Yoki telefon kamerasini yoʻnaltiring — {partner} ilovasi ochiladi",
       "qrAlt": "{partner} QR-kodi"
     },
     "tripOffer": {
@@ -3983,25 +3983,25 @@
     "title": "Xabarlar",
     "lead": "Menejerga shu yerda yozing — buyurtmalaringiz yangiliklari ham shu yerda chiqadi.",
     "loading": "Yuklanmoqda…",
-    "empty": "Bu yerda menejer bilan yozishma bo'ladi. Savolingiz bo'lsa, yozing.",
+    "empty": "Bu yerda menejer bilan yozishma boʻladi. Savolingiz boʻlsa, yozing.",
     "placeholder": "Xabar yozing…",
     "send": "Yuborish",
     "staffPlaceholder": "Mijozga javob…",
-    "staffEmpty": "Hozircha xabarlar yo'q. Mijozga birinchi bo'lib yozing.",
+    "staffEmpty": "Hozircha xabarlar yoʻq. Mijozga birinchi boʻlib yozing.",
     "inboxTitle": "Xabarlar",
-    "inboxLead": "O'qilmagan: {n}",
-    "inboxEmpty": "Hozircha yozishmalar yo‘q",
-    "inboxEmptyText": "Mijoz shaxsiy kabinetidan yozganda, yozishma shu yerda paydo bo‘ladi.",
+    "inboxLead": "Oʻqilmagan: {n}",
+    "inboxEmpty": "Hozircha yozishmalar yoʻq",
+    "inboxEmptyText": "Mijoz shaxsiy kabinetidan yozganda, yozishma shu yerda paydo boʻladi.",
     "pick": "Chapdan yozishmani tanlang",
     "you": "Siz",
     "leadTitle": "Mijoz bilan yozishma",
     "errors": {
-      "empty": "Xabar bo'sh.",
+      "empty": "Xabar boʻsh.",
       "long": "Xabar 2000 belgidan uzun.",
       "foreign": "Bu boshqa agentning mijozi."
     },
     "write": "Mijozga yozish",
-    "unreadLabel": "O'qilmagan: {n}",
+    "unreadLabel": "Oʻqilmagan: {n}",
     "quote": {
       "choose": "Qaysi biri sizga mos?",
       "answers": "Mijoz javobi",
@@ -4014,15 +4014,15 @@
     },
     "push": {
       "title": "Yangi xabarlar haqida bildirishnomalar",
-      "client": "Menejer javob berganda, TripMe oynasi yopiq bo‘lsa ham, brauzerda bildirishnoma ko‘rsatamiz.",
-      "staff": "Mijoz yozganda, TripMe oynasi yopiq bo‘lsa ham, brauzerda bildirishnoma ko‘rsatamiz.",
+      "client": "Menejer javob berganda, TripMe oynasi yopiq boʻlsa ham, brauzerda bildirishnoma koʻrsatamiz.",
+      "staff": "Mijoz yozganda, TripMe oynasi yopiq boʻlsa ham, brauzerda bildirishnoma koʻrsatamiz.",
       "enable": "Yoqish",
       "later": "Hozir emas",
       "on": "Brauzerda bildirishnomalar yoqilgan",
-      "offState": "Brauzerda bildirishnomalar o‘chirilgan",
-      "off": "O‘chirish",
+      "offState": "Brauzerda bildirishnomalar oʻchirilgan",
+      "off": "Oʻchirish",
       "blocked": "Brauzer TripMe uchun bildirishnomalarni taqiqlagan. Ularni sayt sozlamalarida yoqing.",
-      "failed": "Bildirishnomalarni yoqib bo‘lmadi. Qayta urinib ko‘ring."
+      "failed": "Bildirishnomalarni yoqib boʻlmadi. Qayta urinib koʻring."
     },
     "inbox": {
       "lead": "Oʻqilmagan: {unread} · javobsiz: {waiting}",
@@ -4053,17 +4053,17 @@
     "open": "Batafsil"
   },
   "theme": {
-    "toggle": "Yorug‘ yoki qorong‘i mavzu"
+    "toggle": "Yorug‘ yoki qorongʻi mavzu"
   },
   "errorPage": {
     "notFoundTitle": "Sahifa topilmadi",
-    "notFoundText": "Havola eskirgan bo‘lishi mumkin. Turlarni qidirishdan boshlang yoki bosh sahifaga qayting.",
+    "notFoundText": "Havola eskirgan boʻlishi mumkin. Turlarni qidirishdan boshlang yoki bosh sahifaga qayting.",
     "title": "Nimadir xato ketdi",
-    "text": "Biz buni hal qilyapmiz. Sahifani birozdan so‘ng yangilang.",
+    "text": "Biz buni hal qilyapmiz. Sahifani birozdan soʻng yangilang.",
     "home": "Bosh sahifa"
   },
   "reviews": {
-    "average": "O‘rtacha baho: 5 dan {score}",
+    "average": "Oʻrtacha baho: 5 dan {score}",
     "count": "0 ta sharh | {n} ta sharh | {n} ta sharh | {n} ta sharh",
     "stars": "5 dan {n}",
     "prev": "Oldingi sharhlar",
@@ -4077,10 +4077,10 @@
     "party": "{adults} uchun",
     "partyKids": "{adults} va {kids} uchun",
     "from": "{price} dan",
-    "sum": "so‘m",
+    "sum": "soʻm",
     "pricesAt": "Narxlar {date} holatiga",
     "banner": {
-      "departures": "Jo‘nash",
+      "departures": "Joʻnash",
       "date": "Sana",
       "hotel": "Mehmonxona",
       "nights": "Kecha",
@@ -4091,7 +4091,7 @@
       "tier": "{stars}* mehmonxona"
     },
     "page": {
-      "title": "Turlar to‘plami",
+      "title": "Turlar toʻplami",
       "checked": "Narxlar {date} tekshirilgan",
       "empty": "Bu turlar allaqachon sotib olingan",
       "emptyCta": "Boshqa turlarni topish",
@@ -4125,7 +4125,7 @@
       "breakfast": "nonushta",
       "meals": "ovqatlanish",
       "transfer": "transfer",
-      "insurance": "sug‘urta",
+      "insurance": "sugʻurta",
       "visa": "viza",
       "excursions": "ekskursiyalar",
       "guide": "gid"
@@ -4134,7 +4134,7 @@
   "ai": {
     "input": {
       "removeImage": "Rasmni olib tashlash",
-      "attach": "Skrinshot qo‘shish",
+      "attach": "Skrinshot qoʻshish",
       "send": "Yuborish",
       "hint": "Enter — yuborish, Shift+Enter — yangi qator"
     },
@@ -4154,17 +4154,17 @@
     "category": "Fikr mavzusi",
     "categories": {
       "bug": "Texnik xatolik",
-      "inquiry": "Bron bo‘yicha savol",
-      "idea": "G‘oya / Taklif"
+      "inquiry": "Bron boʻyicha savol",
+      "idea": "Gʻoya / Taklif"
     },
     "message": {
-      "bug": "Nima noto‘g‘ri ishladi",
+      "bug": "Nima notoʻgʻri ishladi",
       "inquiry": "Savolingiz",
-      "idea": "G‘oyangiz"
+      "idea": "Gʻoyangiz"
     },
     "placeholder": {
       "bug": "Nimani va qaysi sahifada sezganingizni yozing",
-      "inquiry": "Masalan: parvoz sanalarini o‘zgartirish mumkinmi",
+      "inquiry": "Masalan: parvoz sanalarini oʻzgartirish mumkinmi",
       "idea": "TripMe’ni Siz uchun nima qulayroq qilardi"
     },
     "submit": "Yuborish",
@@ -4180,9 +4180,9 @@
     },
     "searching": "Eng yaxshi narxlarni qidiryapmiz | {count} ta mamlakatda eng yaxshi narxlarni qidiryapmiz | {count} ta mamlakatda eng yaxshi narxlarni qidiryapmiz | {count} ta mamlakatda eng yaxshi narxlarni qidiryapmiz",
     "from": "dan",
-    "offers": "Tur yo'q | {count} ta tur | {count} ta tur | {count} ta tur",
+    "offers": "Tur yoʻq | {count} ta tur | {count} ta tur | {count} ta tur",
     "discount": "Chegirma −{percent}%",
-    "empty": "Bu sanalarga tur topilmadi. Boshqa sanalarni sinab ko'ring."
+    "empty": "Bu sanalarga tur topilmadi. Boshqa sanalarni sinab koʻring."
   },
   "offerPage": {
     "metaTitle": "{hotel}: tur, narx va sanalar",
@@ -4301,8 +4301,8 @@
       "meters": "dengizgacha {n} m",
       "types": {
         "sand": "Qumli plyaj",
-        "pebble": "Shag‘alli plyaj",
-        "sand_pebble": "Qum-shag‘alli plyaj",
+        "pebble": "Shagʻalli plyaj",
+        "sand_pebble": "Qum-shagʻalli plyaj",
         "platform": "Platforma",
         "pontoon": "Ponton"
       }
@@ -4318,7 +4318,7 @@
     "checkIn": "Joylashish {time} dan",
     "checkOut": "Chiqish {time} gacha",
     "km": "{n} km",
-    "minutes": "yo‘lda {n} daq",
+    "minutes": "yoʻlda {n} daq",
     "gallery": {
       "all": "Barcha rasmlar ({n})",
       "open": "{total} tadan {n}-rasmni ochish",

@@ -27,6 +27,6 @@ export interface ILocaleDescription {
  */
 export const LOCALE_DESCRIPTIONS: ILocaleDescription[] = [
   { code: Locale.Ru, iso: 'ru-RU', label: 'Русский' },
-  { code: Locale.Uz, iso: 'uz-UZ', label: 'O‘zbekcha' },
+  { code: Locale.Uz, iso: 'uz-UZ', label: 'Oʻzbekcha' },
   { code: Locale.En, iso: 'en-US', label: 'English' },
 ]

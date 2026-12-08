@@ -2,6 +2,7 @@ import { addMonths, fromIso, monthLength, monthOffset, startOfMonth, today } fro
 import type { ICalendarMask } from '~/search_engine/contracts/references'
 import { earliestDeparture } from '~/shared/helpers/hot'
 import type { ICalendarMonth } from './TourDates.d'
+import { dateFormatter } from '~/shared/helpers/format-date'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -32,10 +33,10 @@ export const useCalendar = (
   })
 
   const monthName = (iso: string) =>
-    new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(fromIso(iso))
+    dateFormatter(locale.value, { month: 'long', year: 'numeric' }).format(fromIso(iso))
 
   const weekdays = computed(() => {
-    const format = new Intl.DateTimeFormat(locale.value, { weekday: 'short' })
+    const format = dateFormatter(locale.value, { weekday: 'short' })
 
     return Array.from({ length: 7 }, (_, i) => format.format(new Date(Date.UTC(2024, 0, 1 + i))))
   })

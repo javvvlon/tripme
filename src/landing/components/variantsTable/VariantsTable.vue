@@ -38,6 +38,7 @@ import Button from '~/shared/components/button/Button.vue'
 import { mealText } from '~/shared/helpers/meal'
 import { useTourPrice } from '~/shared/composables/useTourPrice'
 import type { IVariantsTableEmits, IVariantsTableProps } from './VariantsTable.d'
+import { dateFormatter } from '~/shared/helpers/format-date'
 
 const props = defineProps<IVariantsTableProps>()
 const emit = defineEmits<IVariantsTableEmits>()
@@ -46,7 +47,7 @@ const { t, locale } = useI18n()
 const tourPrice = useTourPrice()
 
 const day = (iso: string): string =>
-  new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', weekday: 'short' }).format(new Date(`${iso}T00:00:00`))
+  dateFormatter(locale.value, { day: 'numeric', month: 'short', weekday: 'short' }).format(new Date(`${iso}T00:00:00`))
 
 const whenLabel = computed(() => {
   const product = props.tours[0]?.get('product')

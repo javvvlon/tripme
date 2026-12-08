@@ -115,7 +115,7 @@ export const useSelection = () => {
   watch(() => selection.value?.id, () => syncDrafts(selection.value), { immediate: true })
 
   onMounted(async () => {
-    await fontsReady('TripMe Дубай Toshkent ★ 1 234 567 $ so‘m')
+    await fontsReady('TripMe Дубай Toshkent ★ 1 234 567 $ soʻm')
     fonts.value = true
   })
 
