@@ -3,6 +3,7 @@
  */
 export interface IPhoneLoginProps {
   emailFallback?: boolean
+  signup?: boolean
 }
 
 export interface IPhoneLoginEmits {

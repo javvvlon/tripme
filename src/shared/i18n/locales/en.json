@@ -402,8 +402,7 @@
     "errorCredentials": "Check your email and password — the password must be at least {min} characters.",
     "errorFailed": "Could not sign in. Please try again.",
     "seoTitle": "Sign in — TripMe",
-    "welcome": "Welcome to TripMe",
-    "lead": "Sign in to follow your orders and tickets.",
+    "signupSeoTitle": "Sign up — TripMe",
     "emailPlaceholder": "Enter email",
     "passwordPlaceholder": "Enter password",
     "errors": {
@@ -430,19 +429,19 @@
       "failed": "Could not change the password."
     },
     "phoneLogin": {
-      "steps": {
-        "phone": "Phone",
-        "code": "Code",
-        "about": "About you"
-      },
-      "stepOf": "Step {current} of {total}",
-      "phoneTitle": "Sign in or sign up",
+      "phoneTitle": "Sign in",
       "phoneLead": "We will text you a sign-in code.",
+      "signupTitle": "Sign up",
+      "signupLead": "We will text you a code to create your account.",
+      "noAccount": "No account yet?",
+      "toSignup": "Sign up",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in",
       "phoneLabel": "Phone number",
       "getCode": "Get a code",
-      "foreign": "Number outside Uzbekistan?",
       "byEmail": "Sign in with email",
       "byPhone": "Sign in with phone",
+      "emailTitle": "Sign in with email",
       "codeTitle": "SMS code",
       "codeSent": "We sent a code to {phone}.",
       "changePhone": "Change number",
@@ -482,13 +481,6 @@
         "smsUnavailableEmail": "We could not send the SMS. Try again later or sign in with email."
       },
       "unavailable": "Sign-in is temporarily unavailable. Please try again shortly."
-    },
-    "staff": {
-      "link": "Staff sign-in",
-      "title": "Staff sign-in",
-      "lead": "Use the email and password of your TripMe work account.",
-      "seoTitle": "Staff sign-in — TripMe",
-      "clients": "Client sign-in"
     }
   },
   "dashboard": {

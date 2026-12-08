@@ -34,6 +34,6 @@ export const routes: IModuleRoute[] = [
     file: 'modules/auth/views/auth/Auth.vue',
     layout: 'blank',
     ssr: false,
-    meta: { middleware: 'guest' },
+    meta: { middleware: 'guest', signup: true },
   },
 ]

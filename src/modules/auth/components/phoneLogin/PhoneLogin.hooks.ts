@@ -6,7 +6,7 @@ import { usePhoneFailureText } from '~/modules/auth/hooks/use-phone-failure'
 import { PhoneLoginError } from '~/modules/auth/models/PhoneLoginError'
 import { PhoneLoginFailure } from '~/modules/auth/contracts/auth'
 import { isCompletePhone, isInternationalPhone, phoneLabel, toE164 } from '~/shared/helpers/phone'
-import { CODE_CLEAR_DELAY, DEFAULT_CODE_LENGTH, PHONE_LOGIN_STEPS, SECOND } from './PhoneLogin.config'
+import { CODE_CLEAR_DELAY, DEFAULT_CODE_LENGTH, SECOND } from './PhoneLogin.config'
 import type { PhoneLoginStep } from './PhoneLogin.config'
 import { useAboutForm } from './PhoneLogin.form'
 
@@ -61,7 +61,6 @@ export const usePhoneLogin = (emailFallback: () => boolean) => {
 
   const secondsUntil = (at: number) => Math.max(0, Math.ceil((at - now.value) / SECOND))
 
-  const stepIndex = computed(() => PHONE_LOGIN_STEPS.indexOf(step.value))
   const phoneComplete = computed(() => isCompletePhone(phone.value))
   const e164 = computed(() => toE164(phone.value))
   const sentLabel = computed(() => phoneLabel(sentTo.value))
@@ -283,7 +282,7 @@ export const usePhoneLogin = (emailFallback: () => boolean) => {
   }
 
   return {
-    step, stepIndex, phone, consent, code, codeLength, sentLabel, about, askEmail,
+    step, phone, consent, code, codeLength, sentLabel, about, askEmail,
     pending, resending, resendIn, canSend, codeComplete, codeInvalid, consentNeeded, smsDown,
     phoneFieldError, phoneMessage, codeMessage, aboutError,
     requestCode, verify, resend, changePhone, saveAbout,

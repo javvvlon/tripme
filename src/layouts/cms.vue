@@ -314,7 +314,7 @@ const roleLabel = computed(() => {
 async function signOut() {
   await webPush.release()
   await logout()
-  await navigateTo(localePath('/auth/staff'))
+  await navigateTo(localePath('/auth'))
 }
 </script>
 

@@ -1,11 +1,9 @@
 <template>
     <div ref="root" class="tm-phone-login">
-        <AuthSteps :steps="stepTitles" :current="stepIndex" />
-
         <form v-if="step === 'phone'" class="tm-auth__form" novalidate @submit.prevent="requestCode">
             <header class="tm-phone-login__head">
-                <h1 class="tm-auth__title">{{ t('auth.phoneLogin.phoneTitle') }}</h1>
-                <p class="tm-phone-login__lead">{{ t('auth.phoneLogin.phoneLead') }}</p>
+                <h1 class="tm-auth__title">{{ t(signup ? 'auth.phoneLogin.signupTitle' : 'auth.phoneLogin.phoneTitle') }}</h1>
+                <p class="tm-phone-login__lead">{{ t(signup ? 'auth.phoneLogin.signupLead' : 'auth.phoneLogin.phoneLead') }}</p>
             </header>
 
             <PhoneInput
@@ -22,16 +20,16 @@
                 {{ t('auth.phoneLogin.getCode') }}
             </Button>
 
-            <template v-if="emailFallback">
-                <Button v-if="smsDown" type="button" variant="secondary" size="lg" block @click="emit('email')">
-                    {{ t('auth.phoneLogin.byEmail') }}
-                </Button>
+            <Button v-if="smsDown && emailFallback" type="button" variant="secondary" size="lg" block @click="emit('email')">
+                {{ t('auth.phoneLogin.byEmail') }}
+            </Button>
 
-                <p v-else class="tm-phone-login__aside">
-                    {{ t('auth.phoneLogin.foreign') }}
-                    <button type="button" class="tm-phone-login__link" @click="emit('email')">{{ t('auth.phoneLogin.byEmail') }}</button>
-                </p>
-            </template>
+            <p class="tm-phone-login__aside">
+                {{ t(signup ? 'auth.phoneLogin.haveAccount' : 'auth.phoneLogin.noAccount') }}
+                <NuxtLink :to="signup ? loginLink : signupLink" class="tm-phone-login__link">
+                    {{ t(signup ? 'auth.phoneLogin.toLogin' : 'auth.phoneLogin.toSignup') }}
+                </NuxtLink>
+            </p>
         </form>
 
         <form v-else-if="step === 'code'" class="tm-auth__form" novalidate @submit.prevent="verify">
@@ -134,20 +132,19 @@
 <script setup lang="ts">
 import PhoneInput from '~/shared/components/phoneInput/PhoneInput.vue'
 import CodeInput from '~/shared/components/codeInput/CodeInput.vue'
-import AuthSteps from '~/modules/auth/components/authSteps/AuthSteps.vue'
+import { useAuthLink } from '~/modules/auth/hooks/use-auth-link'
 import { formatCountdown } from '~/shared/utils/format'
-import { PHONE_LOGIN_STEPS } from './PhoneLogin.config'
 import type { IPhoneLoginEmits, IPhoneLoginProps } from './PhoneLogin.d'
 import { usePhoneLogin } from './PhoneLogin.hooks'
 
-const props = withDefaults(defineProps<IPhoneLoginProps>(), { emailFallback: false })
+const props = withDefaults(defineProps<IPhoneLoginProps>(), { emailFallback: false, signup: false })
 
 const emit = defineEmits<IPhoneLoginEmits>()
 
 const { t } = useI18n()
 
 const {
-    step, stepIndex, phone, consent, code, codeLength, sentLabel, about, askEmail,
+    step, phone, consent, code, codeLength, sentLabel, about, askEmail,
     pending, resending, resendIn, canSend, codeComplete, codeInvalid, consentNeeded, smsDown,
     phoneFieldError, phoneMessage, codeMessage, aboutError,
     requestCode, verify, resend, changePhone, saveAbout,
@@ -161,7 +158,8 @@ const codeInput = useTemplateRef<InstanceType<typeof CodeInput>>('codeInput')
 const phoneId = useId()
 const codeErrorId = useId()
 
-const stepTitles = computed(() => PHONE_LOGIN_STEPS.map(name => t(`auth.phoneLogin.steps.${name}`)))
+const loginLink = useAuthLink('/auth')
+const signupLink = useAuthLink('/register')
 
 function focusStep() {
     if (step.value === 'phone') document.getElementById(phoneId)?.focus()

@@ -11,28 +11,27 @@
                         <Spinner />
                     </div>
 
-                    <PhoneLogin v-else-if="byPhone" :email-fallback="emailLogin" @email="showEmail" />
+                    <PhoneLogin v-else-if="byPhone" :signup="signup" :email-fallback="emailLogin" @email="showEmail" />
 
                     <div v-else-if="closed" role="status">
-                        <h1 class="tm-auth__title">{{ t('auth.welcome') }}</h1>
+                        <h1 class="tm-auth__title">{{ t('auth.phoneLogin.phoneTitle') }}</h1>
                         <p class="tm-auth__lead">{{ t('auth.phoneLogin.unavailable') }}</p>
                     </div>
 
                     <template v-else>
-                        <h1 class="tm-auth__title">{{ t('auth.welcome') }}</h1>
-                        <p class="tm-auth__lead">{{ t('auth.lead') }}</p>
-                        <p class="tm-auth__note">{{ phoneLogin ? t('auth.phoneLogin.emailNote') : t('auth.phoneLogin.closedNote') }}</p>
+                        <h1 class="tm-auth__title">{{ t('auth.phoneLogin.emailTitle') }}</h1>
+                        <p class="tm-auth__lead">{{ t('auth.phoneLogin.emailNote') }}</p>
+                        <p v-if="!phoneLogin" class="tm-auth__note">{{ t('auth.phoneLogin.closedNote') }}</p>
 
                         <EmailLogin />
-
-                        <button v-if="phoneLogin" type="button" class="tm-auth__link tm-auth__mode" @click="showPhone">
-                            {{ t('auth.phoneLogin.byPhone') }}
-                        </button>
                     </template>
 
                     <nav class="tm-auth__links">
                         <NuxtLink :to="localePath('/')" class="tm-auth__back">{{ t('auth.backHome') }}</NuxtLink>
-                        <NuxtLink v-if="!signedIn && emailLogin" :to="staffLink" class="tm-auth__staff">{{ t('auth.staff.link') }}</NuxtLink>
+                        <template v-if="ready && canSwitch && !signup">
+                            <button v-if="byPhone" type="button" class="tm-auth__switch" @click="showEmail">{{ t('auth.phoneLogin.byEmail') }}</button>
+                            <button v-else type="button" class="tm-auth__switch" @click="showPhone">{{ t('auth.phoneLogin.byPhone') }}</button>
+                        </template>
                     </nav>
                 </div>
             </div>
@@ -58,10 +57,10 @@ import { useAuth } from './Auth.hooks'
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const { phoneLogin, emailLogin, ready, byPhone, closed, staffLink, signedIn, showEmail, showPhone } = useAuth()
+const { phoneLogin, emailLogin, ready, signup, byPhone, closed, canSwitch, showEmail, showPhone } = useAuth()
 
 useSeoMeta({
-  title: () => t('auth.seoTitle'),
+  title: () => t(signup.value ? 'auth.signupSeoTitle' : 'auth.seoTitle'),
   robots: 'noindex, nofollow',
 })
 </script>

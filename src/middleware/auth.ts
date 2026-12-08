@@ -16,7 +16,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (expired.value) return navigateTo(localePath('/'))
 
   return navigateTo({
-    path: localePath('/auth/staff'),
+    path: localePath('/auth'),
     query: { redirect: to.fullPath },
   })
 })

@@ -105,12 +105,16 @@
         .tm-auth__back { margin-top: 0; }
     }
 
-    &__staff {
-        padding-block: 6px;
-        color: var(--tm-ink-4);
+    &__switch {
+        padding: 6px 0;
+        border: 0;
+        background: none;
+        color: var(--tm-ink-3);
+        font: inherit;
         font-size: size(13);
+        cursor: pointer;
 
-        &:hover { color: var(--tm-ink-2); }
+        &:hover { color: var(--tm-brand-secondary); }
     }
 
     &__loading {
@@ -128,11 +132,6 @@
         color: var(--tm-ink-2);
         font-size: size(13);
         line-height: 1.5;
-    }
-
-    &__mode {
-        display: block;
-        margin: 16px auto 0;
     }
 
     @media #{$until-md} {

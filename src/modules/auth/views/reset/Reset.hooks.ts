@@ -12,9 +12,8 @@ export const useReset = () => {
   const { failed } = useToast()
   const { forgotPassword, resetPassword } = useAuthRepository()
   const authorize = useAuthorize()
-  const route = useRoute()
 
-  const backLink = useAuthLink(route.query.from === 'staff' ? '/auth/staff' : '/auth')
+  const backLink = useAuthLink('/auth')
 
   const step = ref<'email' | 'code'>('email')
   const email = ref('')

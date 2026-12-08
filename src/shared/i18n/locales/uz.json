@@ -402,8 +402,7 @@
     "errorCredentials": "Pochta va parolni tekshiring — parol kamida {min} ta belgidan iborat bo‘lsin.",
     "errorFailed": "Kirib bo‘lmadi. Yana urinib ko‘ring.",
     "seoTitle": "Kirish — TripMe",
-    "welcome": "TripMe’ga xush kelibsiz",
-    "lead": "Buyurtmalaringiz va chiptalaringizni kuzatish uchun kiring.",
+    "signupSeoTitle": "Ro‘yxatdan o‘tish — TripMe",
     "emailPlaceholder": "Pochtani kiriting",
     "passwordPlaceholder": "Parolni kiriting",
     "errors": {
@@ -430,19 +429,19 @@
       "failed": "Parolni almashtirib bo'lmadi."
     },
     "phoneLogin": {
-      "steps": {
-        "phone": "Raqam",
-        "code": "Kod",
-        "about": "Siz haqingizda"
-      },
-      "stepOf": "{current}-qadam, jami {total}",
-      "phoneTitle": "Kirish yoki ro‘yxatdan o‘tish",
+      "phoneTitle": "Kirish",
       "phoneLead": "Kirish kodini SMS orqali yuboramiz.",
+      "signupTitle": "Ro‘yxatdan o‘tish",
+      "signupLead": "Hisob ochish uchun kodni SMS orqali yuboramiz.",
+      "noAccount": "Hisobingiz yo‘qmi?",
+      "toSignup": "Ro‘yxatdan o‘tish",
+      "haveAccount": "Hisobingiz bormi?",
+      "toLogin": "Kirish",
       "phoneLabel": "Telefon raqami",
       "getCode": "Kod olish",
-      "foreign": "Raqamingiz O‘zbekistonniki emasmi?",
       "byEmail": "Pochta orqali kirish",
       "byPhone": "Telefon raqami orqali kirish",
+      "emailTitle": "Pochta orqali kirish",
       "codeTitle": "SMS-kod",
       "codeSent": "Kodni {phone} raqamiga yubordik.",
       "changePhone": "Raqamni o‘zgartirish",
@@ -482,13 +481,6 @@
         "smsUnavailableEmail": "SMS yuborib bo‘lmadi. Keyinroq urinib ko‘ring yoki pochta orqali kiring."
       },
       "unavailable": "Kirish vaqtincha ishlamayapti. Birozdan keyin urinib ko‘ring."
-    },
-    "staff": {
-      "link": "Xodimlar uchun kirish",
-      "title": "Xodimlar uchun kirish",
-      "lead": "TripMe ish akkauntingiz pochtasi va paroli.",
-      "seoTitle": "Xodimlar uchun kirish — TripMe",
-      "clients": "Mijozlar uchun kirish"
     }
   },
   "dashboard": {

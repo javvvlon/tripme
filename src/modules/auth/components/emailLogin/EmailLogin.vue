@@ -31,10 +31,7 @@
 <script setup lang="ts">
 import { useCapabilities } from '~/modules/auth/hooks/use-capabilities'
 import { useAuthLink } from '~/modules/auth/hooks/use-auth-link'
-import type { IEmailLoginProps } from './EmailLogin.d'
 import { useEmailLogin } from './EmailLogin.hooks'
-
-const props = withDefaults(defineProps<IEmailLoginProps>(), { origin: 'client' })
 
 const { t } = useI18n()
 
@@ -43,5 +40,5 @@ const { values, errors, touched } = form
 
 const { email: canReset } = useCapabilities()
 
-const resetLink = useAuthLink('/auth/reset', (): Record<string, string> => (props.origin === 'staff' ? { from: 'staff' } : {}))
+const resetLink = useAuthLink('/auth/reset')
 </script>

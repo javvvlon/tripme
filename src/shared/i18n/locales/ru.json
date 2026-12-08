@@ -402,8 +402,7 @@
     "errorCredentials": "Проверьте почту и пароль — пароль не короче {min} символов.",
     "errorFailed": "Не удалось войти. Попробуйте ещё раз.",
     "seoTitle": "Вход — TripMe",
-    "welcome": "Добро пожаловать в TripMe",
-    "lead": "Войдите, чтобы следить за своими заказами и билетами.",
+    "signupSeoTitle": "Регистрация — TripMe",
     "emailPlaceholder": "Введите почту",
     "passwordPlaceholder": "Введите пароль",
     "errors": {
@@ -430,19 +429,19 @@
       "failed": "Не удалось сменить пароль."
     },
     "phoneLogin": {
-      "steps": {
-        "phone": "Номер",
-        "code": "Код",
-        "about": "О себе"
-      },
-      "stepOf": "Шаг {current} из {total}",
-      "phoneTitle": "Вход или регистрация",
+      "phoneTitle": "Вход",
       "phoneLead": "Пришлём код для входа в SMS.",
+      "signupTitle": "Регистрация",
+      "signupLead": "Пришлём код в SMS, чтобы создать аккаунт.",
+      "noAccount": "Нет аккаунта?",
+      "toSignup": "Зарегистрироваться",
+      "haveAccount": "Уже есть аккаунт?",
+      "toLogin": "Войти",
       "phoneLabel": "Номер телефона",
       "getCode": "Получить код",
-      "foreign": "Номер не из Узбекистана?",
       "byEmail": "Войти по почте",
       "byPhone": "Войти по номеру телефона",
+      "emailTitle": "Вход по почте",
       "codeTitle": "Код из SMS",
       "codeSent": "Отправили код на {phone}.",
       "changePhone": "Изменить номер",
@@ -482,13 +481,6 @@
         "smsUnavailableEmail": "Не удалось отправить SMS. Попробуйте позже или войдите по почте."
       },
       "unavailable": "Вход временно недоступен. Попробуйте чуть позже."
-    },
-    "staff": {
-      "link": "Вход для сотрудников",
-      "title": "Вход для сотрудников",
-      "lead": "Почта и пароль от рабочего аккаунта TripMe.",
-      "seoTitle": "Вход для сотрудников — TripMe",
-      "clients": "Вход для клиентов"
     }
   },
   "dashboard": {
