@@ -30,9 +30,12 @@ export const FOOTER_COLUMNS: readonly IFooterColumn[] = [
   {
     titleKey: 'footer.countries',
     links: [
+      { to: '/tours/tashkent-egypt', labelKey: 'country.egypt' },
       { to: '/tours/tashkent-turkey', labelKey: 'country.turkey' },
       { to: '/tours/tashkent-uae', labelKey: 'country.uae' },
-      { to: '/tours/tashkent-egypt', labelKey: 'country.egypt' },
+      { to: '/tours/tashkent-vietnam', labelKey: 'country.vietnam' },
+      { to: '/tours/tashkent-georgia', labelKey: 'country.georgia' },
+      { to: '/tours/tashkent-maldives', labelKey: 'country.maldives' },
     ],
     more: { to: '/search', labelKey: 'footer.allCountries' },
   },
