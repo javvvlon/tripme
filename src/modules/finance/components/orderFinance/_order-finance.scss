@@ -173,6 +173,8 @@
 
         &:hover { text-decoration: underline; }
         &.is-danger { color: var(--tm-status-danger); }
+        &.is-warn { color: color-mix(in srgb, var(--tm-status-warning) 55%, var(--tm-ink-1)); }
+        &.is-quiet { color: var(--tm-ink-3); font-weight: 600; }
         &:disabled { opacity: .5; cursor: default; }
     }
 

@@ -1,7 +1,7 @@
 import { useFinanceRepository } from '~/modules/finance/repositories'
 import { CUSTOMER_DIRECTIONS, MIN_DEPOSIT_PERCENT, PAYMENT_CURRENCIES, PAYMENT_DIRECTIONS, PAYMENT_METHODS, UZUM_METHOD } from '~/modules/finance/contracts/finance'
 import { today } from '~/shared/helpers/dates'
-import type { IFinanceRaw, IPaymentDraft, IPaymentRaw } from '~/modules/finance/contracts/finance'
+import type { FiscalKind, IFinanceRaw, IFiscalDraft, IPaymentDraft, IPaymentRaw } from '~/modules/finance/contracts/finance'
 import type { IOrderFinanceProps } from './OrderFinance.d'
 
 /**
@@ -12,7 +12,7 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
   const { failed, saved } = useToast()
   const { ask } = useConfirm()
   const { rates } = useUzsRates()
-  const { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl } = useFinanceRepository()
+  const { overview, record, reverse, setFiscal, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl } = useFinanceRepository()
   const { open: openReceipt, opening: openingReceipt } = useDocumentOpener(receiptUrl)
 
   const finance = ref<IFinanceRaw | null>(null)
@@ -26,6 +26,9 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
   const refunding = ref<string | null>(null)
   const refundDraft = ref<number | null>(null)
   const refundLeft = ref<{ refunded: number, left: number } | null>(null)
+  const fiscalOpen = ref(false)
+  const fiscalFor = ref<IPaymentRaw | null>(null)
+  const fiscalDraft = reactive<IFiscalDraft>({ kind: 'advance', url: '' })
 
   const blank = (): IPaymentDraft => ({
     direction: 'customer_in',
@@ -36,6 +39,8 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     paidAt: today(),
     note: '',
     receipt: null,
+    fiscalUrl: '',
+    fiscalKind: 'advance',
   })
 
   const draft = reactive<IPaymentDraft>(blank())
@@ -90,6 +95,12 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     return Number.isFinite(amount) && amount > 0 && Number.isFinite(rate) && rate > 0 ? Math.round(amount * rate) : null
   })
 
+  watch(() => [draft.direction, draftUzs.value, draft.fiscalUrl.trim() !== ''] as const, ([direction, uzs]) => {
+    const balance = finance.value?.balance_uzs ?? 0
+
+    draft.fiscalKind = direction === 'customer_refund' ? 'refund' : uzs !== null && balance > 0 && uzs >= balance ? 'sale' : 'advance'
+  })
+
   const canSave = computed(() =>
     draftUzs.value !== null && (!needsReceipt.value || Boolean(draft.receipt)) && !busy.value)
 
@@ -101,8 +112,20 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     return Math.min(100, Math.round(Math.max(0, value.received_uzs) / value.deposit_uzs * 100))
   })
 
+  const kindsFor = (direction: string | undefined) => (direction === 'customer_refund' ? ['refund'] as FiscalKind[] : ['advance', 'sale'] as FiscalKind[])
+    .map(value => ({ value, label: t(`cms.finance.fiscal.kinds.${value}`) }))
+
+  const fiscalKinds = computed(() => kindsFor(fiscalFor.value?.direction))
+
+  const draftFiscalKinds = computed(() => kindsFor(draft.direction))
+
+  const fiscalReady = computed(() => /^https?:\/\/\S+$/i.test(fiscalDraft.url.trim()) && !busy.value)
+
   const rows = computed(() => (finance.value?.payments ?? []).map((payment: IPaymentRaw) => ({
     ...payment,
+    fiscalLabel: payment.fiscal ? t('cms.finance.fiscal.open', { kind: t(`cms.finance.fiscal.short.${payment.fiscal.kind}`) }) : '',
+    canAddFiscal: Boolean(payment.fiscal_kind) && !payment.fiscal,
+    canReplaceFiscal: Boolean(payment.fiscal) && Boolean(finance.value?.can_replace_fiscal),
     title: payment.reverses ? t('cms.finance.reversal') : t(`cms.finance.directions.${payment.direction}`),
     meta: [
       payment.paid_at.split('-').reverse().join('.'),
@@ -163,6 +186,33 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
       await adopt(await overview(props.orderId))
       closeRefund()
       saved(t('cms.finance.uzumRefundDone'))
+    }
+    catch (e) {
+      failed(e)
+    }
+    finally {
+      busy.value = false
+    }
+  }
+
+  function openFiscal(payment: IPaymentRaw) {
+    fiscalFor.value = payment
+    fiscalDraft.kind = payment.fiscal?.kind ?? payment.fiscal_kind ?? (payment.direction === 'customer_refund' ? 'refund' : 'advance')
+    fiscalDraft.url = payment.fiscal?.url ?? ''
+    fiscalOpen.value = true
+  }
+
+  async function saveFiscal() {
+    const payment = fiscalFor.value
+
+    if (!payment || !fiscalReady.value) return
+
+    busy.value = true
+
+    try {
+      await adopt(await setFiscal(payment.uuid, fiscalDraft))
+      fiscalOpen.value = false
+      saved(t('cms.finance.fiscal.saved'))
     }
     catch (e) {
       failed(e)
@@ -281,6 +331,7 @@ export const useOrderFinance = (props: IOrderFinanceProps, changed: (finance: IF
     editingDue, dueDraft, dueLabel, editDue, saveDue,
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
     refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
+    fiscalOpen, fiscalFor, fiscalDraft, fiscalKinds, draftFiscalKinds, fiscalReady, openFiscal, saveFiscal,
     needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft,
     sum, openForm, pickReceipt, openReceipt, openingReceipt, submit, undo, editDeposit, saveDeposit, reload: load,
   }

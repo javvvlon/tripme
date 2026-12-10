@@ -92,6 +92,10 @@
             <div class="tm-finance__payments">
                 <h3 class="tm-finance__subtitle">{{ t('cms.finance.payments') }}</h3>
 
+                <p v-if="finance.fiscal_missing" class="tm-finance__warning" role="status">
+                    {{ t('cms.finance.fiscal.missing', { n: finance.fiscal_missing }, finance.fiscal_missing) }}
+                </p>
+
                 <p v-if="!rows.length" class="tm-finance__muted">{{ t('cms.finance.noPayments') }}</p>
 
                 <ul v-else class="tm-finance__list">
@@ -111,6 +115,15 @@
                                     @click="openReceipt(row.receipt.id)"
                                 >
                                     {{ t('cms.finance.receiptLink') }}
+                                </button>
+                                <a v-if="row.fiscal" :href="row.fiscal.url" target="_blank" rel="noopener noreferrer" class="tm-finance__link">
+                                    {{ row.fiscalLabel }}
+                                </a>
+                                <button v-if="row.canReplaceFiscal" type="button" class="tm-finance__link is-quiet" :disabled="busy" @click="openFiscal(row)">
+                                    {{ t('cms.finance.fiscal.replace') }}
+                                </button>
+                                <button v-if="row.canAddFiscal" type="button" class="tm-finance__link" :class="{ 'is-warn': row.fiscal_missing }" :disabled="busy" @click="openFiscal(row)">
+                                    {{ t('cms.finance.fiscal.add') }}
                                 </button>
                                 <button v-if="row.canReverse" type="button" class="tm-finance__link is-danger" :disabled="busy" @click="undo(row)">
                                     {{ t('cms.finance.reverse') }}
@@ -190,9 +203,36 @@
                     </div>
                 </div>
 
+                <Input
+                    v-if="needsReceipt" v-model="draft.fiscalUrl" inputmode="url"
+                    :label="t('cms.finance.fiscal.formLabel')" :hint="t('cms.finance.fiscal.formHint')"
+                />
+                <Combobox
+                    v-if="needsReceipt && draft.fiscalUrl.trim()" v-model="draft.fiscalKind" variant="field"
+                    :label="t('cms.finance.fiscal.kind')" :options="draftFiscalKinds"
+                />
+
                 <Input v-model="draft.note" :label="t('cms.finance.form.note')" />
 
                 <p v-if="draftUzs !== null && draft.currency !== 'UZS'" class="tm-finance__muted">≈ {{ sum(draftUzs) }}</p>
+                </div>
+            </Modal>
+
+            <Modal
+                v-model="fiscalOpen"
+                :title="t('cms.finance.fiscal.title')"
+                :confirm-label="t('cms.save')"
+                :busy="busy"
+                :disabled="!fiscalReady"
+                size="sm"
+                @confirm="saveFiscal"
+            >
+                <div class="tm-finance__form">
+                    <p v-if="fiscalFor" class="tm-finance__muted">
+                        {{ t('cms.finance.fiscal.for', { amount: sum(fiscalFor.amount_uzs), date: fiscalFor.paid_at.split('-').reverse().join('.') }) }}
+                    </p>
+                    <Combobox v-model="fiscalDraft.kind" variant="field" :label="t('cms.finance.fiscal.kind')" :options="fiscalKinds" />
+                    <Input v-model="fiscalDraft.url" inputmode="url" :label="t('cms.finance.fiscal.url')" :hint="t('cms.finance.fiscal.urlHint')" />
                 </div>
             </Modal>
         </template>
@@ -216,6 +256,7 @@ const { t } = useI18n()
 const {
     finance, loading, busy, paying, draft, rows, directions, methods, currencies,
     refunding, refundDraft, refundLeft, openRefund, closeRefund, submitRefund,
+    fiscalOpen, fiscalFor, fiscalDraft, fiscalKinds, draftFiscalKinds, fiscalReady, openFiscal, saveFiscal,
     needsReceipt, draftUzs, canSave, depositProgress, editingDeposit, depositDraft, editingDue, dueDraft, dueLabel, editDue, saveDue,
     sum, openForm, pickReceipt, openReceipt, openingReceipt, submit, undo, editDeposit, saveDeposit, reload,
 } = useOrderFinance(props, next => props.onChanged?.(next))

@@ -21,6 +21,20 @@ export type PaymentCurrency = typeof PAYMENT_CURRENCIES[number]
 
 export type PaymentStatus = 'unpaid' | 'partial' | 'paid' | 'overpaid'
 
+export const FISCAL_KINDS = ['advance', 'sale', 'refund'] as const
+
+export type FiscalKind = typeof FISCAL_KINDS[number]
+
+export interface IFiscalRaw {
+  kind: FiscalKind
+  url: string
+  terminal_id: string
+  receipt_number: string
+  fiscal_sign: string
+  issued_at: string | null
+  source: string
+}
+
 export interface IPaymentRaw {
   uuid: string
   item_id: string | null
@@ -40,6 +54,9 @@ export interface IPaymentRaw {
   reference?: string | null
   refunded_uzs?: number | null
   refundable_uzs?: number | null
+  fiscal?: IFiscalRaw | null
+  fiscal_kind?: FiscalKind | null
+  fiscal_missing?: boolean
   recorded_by: string
   created_at: string
 }
@@ -68,6 +85,8 @@ export interface IFinanceRaw {
   legacy_paid: boolean
   balance_due?: IBalanceDue | null
   can_reverse: boolean
+  can_replace_fiscal?: boolean
+  fiscal_missing?: number
   payments: IPaymentRaw[]
 }
 
@@ -80,4 +99,11 @@ export interface IPaymentDraft {
   paidAt: string
   note: string
   receipt: File | null
+  fiscalUrl: string
+  fiscalKind: FiscalKind
+}
+
+export interface IFiscalDraft {
+  kind: FiscalKind
+  url: string
 }

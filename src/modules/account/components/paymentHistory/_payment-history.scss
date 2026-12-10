@@ -134,6 +134,27 @@
         font-size: size(12);
     }
 
+    &__receipt {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        align-self: flex-start;
+        margin-top: 2px;
+        color: var(--tm-ink-2);
+        font-size: size(12);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover { color: var(--tm-ink-1); }
+
+        &:focus-visible {
+            outline: 2px solid var(--tm-brand-primary);
+            outline-offset: 2px;
+            border-radius: radius('sm');
+        }
+    }
+
     &__amount {
         color: var(--tm-ink-1);
         font-size: size(14);

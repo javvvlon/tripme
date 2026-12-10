@@ -12,6 +12,7 @@
                     <span>
                         <template v-for="(part, p) in segments(entry.message)" :key="p">
                             <NuxtLink v-if="part.to" :to="part.to" class="tm-chat__ref">{{ part.text }}</NuxtLink>
+                            <a v-else-if="part.href" :href="part.href" target="_blank" rel="noopener noreferrer" class="tm-chat__ref">{{ part.text }}</a>
                             <template v-else>{{ part.text }}</template>
                         </template>
                     </span>
@@ -112,12 +113,24 @@ const localePath = useLocalePath()
 
 const ORDER_REF = /(ORD-\d{4}-\d+)/
 
-function segments(message: IMessage): Array<{ text: string, to?: string }> {
-  if (props.me !== 'staff') return [{ text: message.body }]
+const LINK = /(https:\/\/\S+)/
 
-  return message.body.split(ORDER_REF).filter(Boolean).map(text => (ORDER_REF.test(text)
+interface ISegment {
+  text: string
+  to?: string
+  href?: string
+}
+
+function segments(message: IMessage): ISegment[] {
+  const parts: ISegment[] = message.author === 'system'
+    ? message.body.split(LINK).filter(Boolean).map(text => (LINK.test(text) ? { text: t('messages.openLink'), href: text } : { text }))
+    : [{ text: message.body }]
+
+  if (props.me !== 'staff') return parts
+
+  return parts.flatMap(part => (part.href ? [part] : part.text.split(ORDER_REF).filter(Boolean).map(text => (ORDER_REF.test(text)
     ? { text, to: localePath(message.order_id ? `/app/orders/${message.order_id}` : `/app/orders?q=${encodeURIComponent(text)}`) }
-    : { text }))
+    : { text }))))
 }
 
 function answer(id: string, n: number, decision: VariantDecision, current: VariantDecision | null) {

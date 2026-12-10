@@ -1,4 +1,4 @@
-import type { IFinanceRaw, IPaymentDraft } from '../contracts/finance'
+import type { IFinanceRaw, IFiscalDraft, IPaymentDraft } from '../contracts/finance'
 import type { AnyObject } from '~/shared/contracts/data'
 import type { ISignedUrl } from '~/shared/contracts/files'
 
@@ -27,6 +27,10 @@ export const useFinanceRepository = () => {
     body.append('note', draft.note.trim())
     if (draft.currency !== 'UZS' && draft.fxRate.trim()) body.append('fx_rate', digits(draft.fxRate))
     if (draft.receipt) body.append('receipt', draft.receipt, draft.receipt.name)
+    if (draft.fiscalUrl.trim()) {
+      body.append('fiscal_url', draft.fiscalUrl.trim())
+      body.append('fiscal_kind', draft.fiscalKind)
+    }
 
     const response = await http.call<IFinanceRaw>('Finance', 'recordPayment', { id: orderId }, body)
 
@@ -38,6 +42,9 @@ export const useFinanceRepository = () => {
 
     return response.data
   }
+
+  const setFiscal = async (paymentId: string, draft: IFiscalDraft): Promise<IFinanceRaw> =>
+    (await http.call<IFinanceRaw>('Finance', 'setFiscal', { id: paymentId }, { kind: draft.kind, url: draft.url.trim() } as AnyObject)).data
 
   const setDeposit = async (orderId: string, percent: number | null): Promise<IFinanceRaw> => {
     const response = await http.call<IFinanceRaw>('Finance', 'setDeposit', { id: orderId }, { percent } as AnyObject)
@@ -58,5 +65,5 @@ export const useFinanceRepository = () => {
   const setBalanceDue = async (orderId: string, date: string | null): Promise<IFinanceRaw> =>
     (await http.call<IFinanceRaw>('Finance', 'setBalanceDue', { id: orderId }, { date } as AnyObject)).data
 
-  return { overview, record, reverse, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl }
+  return { overview, record, reverse, setFiscal, setDeposit, setBalanceDue, refundUzum, uzumRefundable, receiptUrl }
 }

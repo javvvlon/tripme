@@ -589,7 +589,11 @@
         "packageLocked": "The tour package changes through the order details",
         "orderClosed": "A closed order cannot take new services",
         "serviceDates": "The end date is before the start",
-        "requestUnsecured": "The request cannot be sent to the operator yet: it needs a signed contract and at least a 30% deposit with a receipt."
+        "requestUnsecured": "The request cannot be sent to the operator yet: it needs a signed contract and at least a 30% deposit with a receipt.",
+        "fiscalLink": "Paste the link from the fiscal receipt QR code (ofd.soliq.uz)",
+        "fiscalKind": "This receipt type does not match the payment",
+        "fiscalReplace": "Only a manager can replace a fiscal receipt",
+        "fiscalClientOnly": "A fiscal receipt belongs to client money only"
       }
     },
     "upload": {
@@ -1921,7 +1925,31 @@
       "dueEdit": "Change due date",
       "dueLabel": "Date",
       "dueReset": "Use default",
-      "rateAtContract": "at the tour operator's contract rate of {date}"
+      "rateAtContract": "at the tour operator's contract rate of {date}",
+      "fiscal": {
+        "title": "Fiscal receipt",
+        "add": "Add fiscal receipt",
+        "replace": "Replace receipt",
+        "open": "Fiscal receipt: {kind}",
+        "short": {
+          "advance": "deposit",
+          "sale": "full payment",
+          "refund": "refund"
+        },
+        "kinds": {
+          "advance": "Deposit (prepayment)",
+          "sale": "Full payment (closing receipt)",
+          "refund": "Refund"
+        },
+        "kind": "Receipt type",
+        "url": "Link from the receipt QR code",
+        "urlHint": "Scan the QR code on the receipt and paste the ofd.soliq.uz link",
+        "for": "Payment of {amount} on {date}",
+        "saved": "Fiscal receipt saved",
+        "missing": "Every payment has a fiscal receipt | {n} payment has no fiscal receipt | {n} payments have no fiscal receipt | {n} payments have no fiscal receipt",
+        "formLabel": "Fiscal receipt link",
+        "formHint": "Optional, you can add it later in the payment list"
+      }
     },
     "esim": {
       "title": "eSIM",
@@ -3460,7 +3488,8 @@
           "transfer": "Bank transfer"
         },
         "refunded": "refunded",
-        "refundedPart": "{amount} refunded"
+        "refundedPart": "{amount} refunded",
+        "receipt": "Fiscal receipt"
       },
       "dueBy": "pay by {date}",
       "dueLate": "was due {date}",
@@ -4109,7 +4138,8 @@
       "late": "Waiting {time}",
       "operatorNamed": "Not sent: the text mentions «{term}». Write «tour operator» or the hotel name instead",
       "days": "{n} d"
-    }
+    },
+    "openLink": "open"
   },
   "carousel": {
     "label": "Carousel",

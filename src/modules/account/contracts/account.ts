@@ -73,6 +73,7 @@ export interface ICustomerOperation {
   at: string
   reference: string | null
   cancelled: boolean
+  receipt?: { kind: string, url: string } | null
 }
 
 export interface ICustomerRequest {

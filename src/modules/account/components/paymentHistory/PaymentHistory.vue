@@ -16,6 +16,10 @@
                         <span v-else-if="item.refundTag" class="tm-payment-history__tag">{{ item.refundTag }}</span>
                     </span>
                     <span class="tm-payment-history__meta">{{ item.meta }}</span>
+                    <a v-if="item.receipt && !item.cancelled" :href="item.receipt.url" target="_blank" rel="noopener noreferrer" class="tm-payment-history__receipt">
+                        <Icon name="doc" :size="14" />
+                        {{ t('account.order.payments.receipt') }}
+                    </a>
                 </div>
                 <span class="tm-payment-history__amount">{{ item.amount }}</span>
             </li>

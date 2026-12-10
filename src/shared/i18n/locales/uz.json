@@ -589,7 +589,11 @@
         "packageLocked": "Turpaket buyurtma ma'lumotlari orqali oʻzgaradi",
         "orderClosed": "Yopilgan buyurtmaga xizmat qoʻshib boʻlmaydi",
         "serviceDates": "Tugash sanasi boshlanishidan oldin",
-        "requestUnsecured": "Hozircha turoperatorga soʻrov yuborib boʻlmaydi: imzolangan shartnoma va kamida 30% oldindan toʻlov (chek bilan) kerak."
+        "requestUnsecured": "Hozircha turoperatorga soʻrov yuborib boʻlmaydi: imzolangan shartnoma va kamida 30% oldindan toʻlov (chek bilan) kerak.",
+        "fiscalLink": "Fiskal chekdagi QR-kod havolasini qoʻying (ofd.soliq.uz)",
+        "fiscalKind": "Bu chek turi toʻlovga mos emas",
+        "fiscalReplace": "Fiskal chekni faqat menejer almashtira oladi",
+        "fiscalClientOnly": "Fiskal chek faqat mijoz pullariga biriktiriladi"
       }
     },
     "upload": {
@@ -1921,7 +1925,31 @@
       "dueEdit": "Muddatni oʻzgartirish",
       "dueLabel": "Sana",
       "dueReset": "Sukut boʻyicha",
-      "rateAtContract": "turoperatorning shartnoma kursi boʻyicha, {date}"
+      "rateAtContract": "turoperatorning shartnoma kursi boʻyicha, {date}",
+      "fiscal": {
+        "title": "Fiskal chek",
+        "add": "Fiskal chek qoʻshish",
+        "replace": "Chekni almashtirish",
+        "open": "Fiskal chek: {kind}",
+        "short": {
+          "advance": "avans",
+          "sale": "toʻliq hisob-kitob",
+          "refund": "qaytarish"
+        },
+        "kinds": {
+          "advance": "Avans (oldindan toʻlov)",
+          "sale": "Toʻliq hisob-kitob (yakuniy chek)",
+          "refund": "Qaytarish"
+        },
+        "kind": "Chek turi",
+        "url": "Chekdagi QR-kod havolasi",
+        "urlHint": "Chekdagi QR-kodni skanerlang va ofd.soliq.uz havolasini qoʻying",
+        "for": "{date} sanadagi {amount} toʻlov",
+        "saved": "Fiskal chek saqlandi",
+        "missing": "Barcha toʻlovlarda fiskal chek bor | {n} ta toʻlovda fiskal chek yoʻq | {n} ta toʻlovda fiskal chek yoʻq | {n} ta toʻlovda fiskal chek yoʻq",
+        "formLabel": "Fiskal chek havolasi",
+        "formHint": "Ixtiyoriy, keyinroq toʻlovlar roʻyxatida qoʻshish mumkin"
+      }
     },
     "esim": {
       "title": "eSIM",
@@ -3460,7 +3488,8 @@
           "transfer": "Bank oʻtkazmasi"
         },
         "refunded": "qaytarilgan",
-        "refundedPart": "{amount} qaytarilgan"
+        "refundedPart": "{amount} qaytarilgan",
+        "receipt": "Fiskal chek"
       },
       "dueBy": "{date} gacha toʻlash",
       "dueLate": "muddat oʻtdi: {date}",
@@ -4109,7 +4138,8 @@
       "late": "Javob kutmoqda {time}",
       "operatorNamed": "Yuborilmadi: matnda «{term}» bor. Mijozga «turoperator» yoki mehmonxona nomini yozamiz",
       "days": "{n} kun"
-    }
+    },
+    "openLink": "ochish"
   },
   "carousel": {
     "label": "Karusel",

@@ -10,6 +10,7 @@ export const resource: IResource = {
     overview: { url: 'cms/orders/:id/finance', method: 'GET' },
     recordPayment: { url: 'cms/orders/:id/payments', method: 'POST' },
     reversePayment: { url: 'cms/payments/:id/reverse', method: 'POST' },
+    setFiscal: { url: 'cms/payments/:id/fiscal', method: 'PUT' },
     receiptUrl: { url: 'cms/documents/:id/url', method: 'GET' },
     setDeposit: { url: 'cms/orders/:id/deposit', method: 'PATCH' },
     setBalanceDue: { url: 'cms/orders/:id/balance-due', method: 'PATCH' },
