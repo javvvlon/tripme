@@ -1308,7 +1308,8 @@
           "insurance": "Sugʻurta",
           "excursion": "Ekskursiya",
           "visa": "Viza",
-          "esim": "eSIM"
+          "esim": "eSIM",
+          "lounge": "CIP-zal / Fast Track"
         },
         "status": {
           "draft": "Qoralama",
@@ -1499,6 +1500,48 @@
           "terms_operator": "Bekor qilish shartlarida operator nomi bor: {term}"
         },
         "latinHint": "Ismlar pasportdagidek lotin harflarida"
+      },
+      "giftDue": "Berilishi kerak boʻlgan sovgʻa eSIMlar",
+      "gift": {
+        "title": "Buyurtmaga sovgʻa",
+        "byTotal": "Buyurtma summasi boʻyicha · {total}",
+        "add": "Sovgʻa qoʻshish",
+        "modalText": "Sovgʻa bepul va shartnomaga kirmaydi. eSIMni hamkor kabinetidan sotib oling va QR-kodni mijozga uchishdan kamida 48 soat oldin yuboring.",
+        "addConfirm": "Qoʻshish",
+        "added": "Sovgʻa qoʻshildi",
+        "suggested": "Summa boʻyicha",
+        "badge": "Sovgʻa",
+        "price": "Bepul",
+        "traveller": "Sayyoh {n}",
+        "travellers": "0 sayyoh | {n} sayyoh | {n} sayyoh | {n} sayyoh",
+        "due": "Uchishga 48 soatdan kam qoldi, QR-kodni yuboring",
+        "issueQr": "eSIM QR-kodi (rasm yoki PDF)",
+        "status": {
+          "open": "Berish kerak",
+          "issued": "Berildi"
+        },
+        "tiers": {
+          "basic": {
+            "range": "12 mln soʻmgacha",
+            "contents": "Har bir kattaga eSIM 1 GB"
+          },
+          "plus": {
+            "range": "12–35 mln soʻm",
+            "contents": "Har bir kattaga eSIM 2 GB va safarga chiqa olmaslikdan himoyalangan sugʻurta"
+          },
+          "premium": {
+            "range": "35 mln soʻmdan",
+            "contents": "Har bir kattaga eSIM 3 GB, kengaytirilgan sugʻurta va Toshkentda CIP-zal yoki Fast Track"
+          }
+        },
+        "remove": {
+          "deleteTitle": "Sovgʻa qatori olib tashlansinmi?",
+          "deleteText": "«{name}» buyurtmadan olib tashlanadi. Uni qaytarish uchun sovgʻaning qolgan qatorlarini olib tashlang va sovgʻani qaytadan qoʻshing.",
+          "deleteConfirm": "Olib tashlash",
+          "cancelTitle": "Berilgan sovgʻa bekor qilinsinmi?",
+          "cancelText": "«{name}» allaqachon berilgan. Qator buyurtmada chizilgan holda qoladi.",
+          "cancelConfirm": "Bekor qilish"
+        }
       }
     },
     "operators": {
@@ -1909,7 +1952,29 @@
       "retried": "eSIM chiqarildi",
       "retryFailed": "Yetkazib beruvchi yana rad etdi",
       "empty": "Hozircha eSIM xaridlari yoʻq.",
-      "noMatches": "Hech narsa topilmadi."
+      "noMatches": "Hech narsa topilmadi.",
+      "views": {
+        "purchases": "Xaridlar",
+        "gifts": "Buyurtmalarga sovgʻalar"
+      },
+      "gifts": {
+        "lead": "Berilishi kerak: {open}, ulardan 48 soat ichida uchadiganlar: {due}.",
+        "hint": "eSIMlar hamkor kabinetidan sotib olinadi, QR-kod buyurtmada «Rasmiylashtirish» tugmasi orqali biriktiriladi.",
+        "empty": "Bu yerda sovgʻa eSIMlar yoʻq.",
+        "due": "Uchish yaqin",
+        "states": {
+          "open": "Berilishi kerak",
+          "issued": "Berilganlar",
+          "all": "Hammasi"
+        },
+        "columns": {
+          "order": "Buyurtma",
+          "departure": "Uchish",
+          "traveller": "Sayyoh",
+          "esim": "eSIM",
+          "manager": "Menejer"
+        }
+      }
     },
     "archive": {
       "action": "Arxivga",
@@ -1968,7 +2033,8 @@
         "unread_messages": "oʻqilmagan xabar | oʻqilmagan xabar | oʻqilmagan xabar | oʻqilmagan xabar",
         "requested_orders": "buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda | buyurtma operatorni kutmoqda",
         "draft_orders": "buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi | buyurtma qoralamasi",
-        "overdue_replies": "mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda"
+        "overdue_replies": "mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda | mijoz 5 daqiqadan koʻp javob kutmoqda",
+        "gift_esims_due": "buyurtmada sovgʻa eSIM berilishi kerak | buyurtmada sovgʻa eSIM berilishi kerak | buyurtmada sovgʻa eSIM berilishi kerak | buyurtmada sovgʻa eSIM berilishi kerak"
       }
     },
     "profile": {
@@ -3399,7 +3465,8 @@
         "refundedPart": "{amount} qaytarilgan"
       },
       "dueBy": "{date} gacha toʻlash",
-      "dueLate": "muddat oʻtdi: {date}"
+      "dueLate": "muddat oʻtdi: {date}",
+      "gift": "Sovgʻa"
     },
     "profile": {
       "title": "Profil",

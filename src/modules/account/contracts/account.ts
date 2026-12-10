@@ -38,6 +38,7 @@ export interface ICustomerService {
   when: string
   price: string
   uzs: number | null
+  gift?: boolean
 }
 
 export interface ICustomerOrderDetail extends ICustomerOrder {

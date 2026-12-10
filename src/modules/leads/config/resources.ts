@@ -23,7 +23,7 @@ export const resource: IResource = {
     restoreLead: { url: 'cms/leads/:id/restore', method: 'POST' },
     deleteLead: { url: 'cms/leads/:id', method: 'DELETE' },
 
-    orders: { url: 'cms/orders', method: 'GET', params: ['q', 'status', 'manager', 'page', 'per_page', 'archived'] },
+    orders: { url: 'cms/orders', method: 'GET', params: ['q', 'status', 'manager', 'page', 'per_page', 'archived', 'gift'] },
     leadOrders: { url: 'cms/leads/:id/orders', method: 'GET' },
     createOrder: { url: 'cms/leads/:id/orders', method: 'POST' },
     order: { url: 'cms/orders/:id', method: 'GET' },
@@ -43,6 +43,9 @@ export const resource: IResource = {
     updateItem: { url: 'cms/orders/:id/items/:itemId', method: 'PATCH' },
     removeItem: { url: 'cms/orders/:id/items/:itemId', method: 'DELETE' },
     issueItem: { url: 'cms/orders/:id/items/:itemId/issue', method: 'POST' },
+    giftOffer: { url: 'cms/orders/:id/gift', method: 'GET' },
+    addGift: { url: 'cms/orders/:id/gift', method: 'POST' },
+    giftEsims: { url: 'cms/gift-esims', method: 'GET', params: ['state', 'page', 'per_page'] },
     removeDocument: { url: 'cms/documents/:id', method: 'DELETE' },
     documentUrl: { url: 'cms/documents/:id/url', method: 'GET' },
     patchOrder: { url: 'cms/orders/:id', method: 'PATCH' },

@@ -33,6 +33,7 @@ export interface IMyWork {
   unanswered_leads: number
   draft_orders: number
   requested_orders: number
+  gift_esims_due: number
   unread_messages: number
   overdue_replies: number
 }

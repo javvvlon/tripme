@@ -1308,7 +1308,8 @@
           "insurance": "Insurance",
           "excursion": "Excursion",
           "visa": "Visa",
-          "esim": "eSIM"
+          "esim": "eSIM",
+          "lounge": "CIP lounge / Fast Track"
         },
         "status": {
           "draft": "Draft",
@@ -1499,6 +1500,48 @@
           "terms_operator": "The cancellation terms name an operator: {term}"
         },
         "latinHint": "Names in Latin letters, as in the passport"
+      },
+      "giftDue": "Gift eSIMs to issue",
+      "gift": {
+        "title": "Gift with this order",
+        "byTotal": "By order total · {total}",
+        "add": "Add gift",
+        "modalText": "The gift is free and stays out of the contract. Buy the eSIM in the partner cabinet and send the client the QR code at least 48 hours before departure.",
+        "addConfirm": "Add",
+        "added": "Gift added",
+        "suggested": "By order total",
+        "badge": "Gift",
+        "price": "Free",
+        "traveller": "Traveller {n}",
+        "travellers": "0 travellers | {n} traveller | {n} travellers | {n} travellers",
+        "due": "Departure is less than 48 hours away, send the QR code",
+        "issueQr": "eSIM QR code (image or PDF)",
+        "status": {
+          "open": "To issue",
+          "issued": "Issued"
+        },
+        "tiers": {
+          "basic": {
+            "range": "Under 12M sum",
+            "contents": "1 GB eSIM for each adult"
+          },
+          "plus": {
+            "range": "12–35M sum",
+            "contents": "2 GB eSIM for each adult and insurance with cancellation cover"
+          },
+          "premium": {
+            "range": "35M sum and above",
+            "contents": "3 GB eSIM for each adult, extended insurance and a CIP lounge or Fast Track in Tashkent"
+          }
+        },
+        "remove": {
+          "deleteTitle": "Remove this gift line?",
+          "deleteText": "\"{name}\" leaves the order. To bring it back, remove the other gift lines and add the gift again.",
+          "deleteConfirm": "Remove",
+          "cancelTitle": "Cancel an issued gift?",
+          "cancelText": "\"{name}\" is already issued. The line stays in the order, struck through.",
+          "cancelConfirm": "Cancel"
+        }
       }
     },
     "operators": {
@@ -1909,7 +1952,29 @@
       "retried": "eSIM issued",
       "retryFailed": "The provider refused again",
       "empty": "No eSIM purchases yet.",
-      "noMatches": "Nothing found."
+      "noMatches": "Nothing found.",
+      "views": {
+        "purchases": "Purchases",
+        "gifts": "Order gifts"
+      },
+      "gifts": {
+        "lead": "{open} to issue, {due} of them leave within 48 hours.",
+        "hint": "Buy the eSIMs in the partner cabinet and attach the QR code in the order with «Issue».",
+        "empty": "No gift eSIMs here.",
+        "due": "Leaves soon",
+        "states": {
+          "open": "To issue",
+          "issued": "Issued",
+          "all": "All"
+        },
+        "columns": {
+          "order": "Order",
+          "departure": "Departure",
+          "traveller": "Traveller",
+          "esim": "eSIM",
+          "manager": "Manager"
+        }
+      }
     },
     "archive": {
       "action": "Archive",
@@ -1968,7 +2033,8 @@
         "unread_messages": "unread messages | unread message | unread messages | unread messages",
         "requested_orders": "orders await the operator | order awaits the operator | orders await the operator | orders await the operator",
         "draft_orders": "draft orders | draft order | draft orders | draft orders",
-        "overdue_replies": "clients waiting over 5 minutes | client waiting over 5 minutes | clients waiting over 5 minutes | clients waiting over 5 minutes"
+        "overdue_replies": "clients waiting over 5 minutes | client waiting over 5 minutes | clients waiting over 5 minutes | clients waiting over 5 minutes",
+        "gift_esims_due": "orders with a gift eSIM to issue | order with a gift eSIM to issue | orders with a gift eSIM to issue | orders with a gift eSIM to issue"
       }
     },
     "profile": {
@@ -3399,7 +3465,8 @@
         "refundedPart": "{amount} refunded"
       },
       "dueBy": "pay by {date}",
-      "dueLate": "was due {date}"
+      "dueLate": "was due {date}",
+      "gift": "Gift"
     },
     "profile": {
       "title": "Profile",

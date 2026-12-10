@@ -5,6 +5,11 @@
     flex: 1 0 auto;
     flex-direction: column;
 
+    &__views {
+        align-self: flex-start;
+        margin-top: 24px;
+    }
+
     &__actions {
         display: flex;
         align-items: center;

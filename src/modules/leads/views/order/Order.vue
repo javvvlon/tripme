@@ -95,6 +95,14 @@
                     @issue="issueService"
                 />
 
+                <GiftOffer
+                    v-if="giftAllowed"
+                    :order-id="order.uuid"
+                    :version="financeVersion"
+                    :busy="rateBusy"
+                    @add="addGiftLines"
+                />
+
                 <EsimOffer v-if="TRIP_STATUSES.includes(order.status)" :country="order.country" staff />
 
                 <section v-if="links.search || links.booking || links.hotel" class="tm-cms-order__group">
@@ -365,6 +373,8 @@ import { PASSPORT_MARGIN_MONTHS } from '~/modules/leads/contracts/leads'
 import EditorSkeleton from '~/modules/content/components/editorSkeleton/EditorSkeleton.vue'
 import OrderItems from '~/modules/leads/components/orderItems/OrderItems.vue'
 import EsimOffer from '~/modules/esim/components/esimOffer/EsimOffer.vue'
+import GiftOffer from '~/modules/leads/components/giftOffer/GiftOffer.vue'
+import { productOf } from '~/modules/leads/helpers/product'
 import ChatButton from '~/modules/messages/components/chatButton/ChatButton.vue'
 import MoreMenu from '~/shared/components/moreMenu/MoreMenu.vue'
 import OrderChecklist from '~/modules/leads/components/orderChecklist/OrderChecklist.vue'
@@ -375,7 +385,7 @@ import OrderFinance from '~/modules/finance/components/orderFinance/OrderFinance
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
 import { useLeadsRepository } from '~/modules/leads/repositories'
 import type { IFinanceRaw } from '~/modules/finance/contracts/finance'
-import type { IOrderItemBody, IOrderRaw } from '~/modules/leads/contracts/leads'
+import type { GiftTier, IOrderItemBody, IOrderRaw } from '~/modules/leads/contracts/leads'
 import type { ITraveller } from '~/modules/account/contracts/account'
 import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import { useOrder } from './Order.hooks'
@@ -400,7 +410,7 @@ const {
     cancelling, cancelReason, confirmCancel,
 } = useOrder()
 
-const { order: fetchOrder, orderHistory, uploadContract, confirmItem, addItem, updateItem, removeItem, issueItem } = useLeadsRepository()
+const { order: fetchOrder, orderHistory, uploadContract, confirmItem, addItem, updateItem, removeItem, issueItem, addGift } = useLeadsRepository()
 const { failed: rateFailed, saved: rateSaved } = useToast()
 
 const financeVersion = ref(0)
@@ -588,6 +598,12 @@ const removeService = (itemId: string) => changeServices(orderId => removeItem(o
 
 const issueService = (itemId: string, file: File | null) =>
     changeServices(orderId => issueItem(orderId, itemId, file), t('cms.orders.items.issued'), Boolean(file))
+
+const giftAllowed = computed(() => Boolean(order.value)
+    && productOf(order.value?.trip) !== 'esim'
+    && !['cancelled', 'completed'].includes(order.value?.status ?? ''))
+
+const addGiftLines = (tier: GiftTier) => changeServices(orderId => addGift(orderId, tier), t('cms.orders.gift.added'))
 
 const CHECK_LABELS = {
     suppliers: 'cms.orders.checklist.suppliers',

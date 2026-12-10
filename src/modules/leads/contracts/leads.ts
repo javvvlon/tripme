@@ -238,11 +238,11 @@ export interface IOrderConfirmation {
   request?: { ready: boolean, missing: ConfirmationCheck[] }
 }
 
-export const ORDER_ITEM_KINDS = ['package', 'flight', 'hotel', 'transfer', 'insurance', 'excursion', 'visa', 'esim'] as const
+export const ORDER_ITEM_KINDS = ['package', 'flight', 'hotel', 'transfer', 'insurance', 'excursion', 'visa', 'esim', 'lounge'] as const
 
 export type OrderItemKind = typeof ORDER_ITEM_KINDS[number]
 
-export const MANUAL_ITEM_KINDS = ['visa', 'insurance', 'transfer', 'excursion', 'flight', 'hotel'] as const satisfies readonly OrderItemKind[]
+export const MANUAL_ITEM_KINDS = ['visa', 'insurance', 'transfer', 'excursion', 'flight', 'hotel', 'lounge'] as const satisfies readonly OrderItemKind[]
 
 export type ManualItemKind = typeof MANUAL_ITEM_KINDS[number]
 
@@ -251,6 +251,48 @@ export const TRACKED_ITEM_KINDS: OrderItemKind[] = ['package', 'flight', 'hotel'
 export const MAIN_ITEM_KINDS: OrderItemKind[] = ['package', 'esim']
 
 export const ITEM_CURRENCIES = ['USD', 'EUR', 'UZS'] as const
+
+export const GIFT_TIERS = ['basic', 'plus', 'premium'] as const
+
+export type GiftTier = typeof GIFT_TIERS[number]
+
+export interface IGiftLine {
+  kind: OrderItemKind
+  title: string
+  details: Record<string, unknown>
+}
+
+export interface IGiftOffer {
+  tier: GiftTier
+  total_uzs: number
+  adults: number
+  added: boolean
+  lines: IGiftLine[]
+}
+
+export type GiftEsimState = 'open' | 'issued' | 'all'
+
+export interface IGiftEsim {
+  id: string
+  status: OrderItemStatus
+  order_id: string
+  order_ref: string
+  traveller_name: string
+  country: string
+  check_in: string | null
+  data_gb: number
+  traveller: number
+  manager_name: string
+  due: boolean
+}
+
+export interface IGiftEsimCounts {
+  open: number
+  issued: number
+  due: number
+}
+
+export const isGiftItem = (item: { details?: Record<string, unknown> | null }): boolean => typeof item.details?.gift === 'string'
 
 export interface IOrderItemBody {
   kind: ManualItemKind

@@ -12,4 +12,5 @@ export const ITEM_ICONS: Record<OrderItemKind, string> = {
   excursion: 'pin',
   visa: 'doc',
   esim: 'sim',
+  lounge: 'armchair',
 }

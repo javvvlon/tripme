@@ -374,6 +374,18 @@
         font-variant-numeric: tabular-nums;
     }
 
+    &__gift {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 10px;
+        border: 1px solid var(--tm-border-1);
+        border-radius: radius('pill');
+        background: var(--tm-badge-soft);
+        color: var(--tm-badge-ink);
+        font-size: size(13);
+    }
+
     &__totals {
         display: flex;
         flex-direction: column;

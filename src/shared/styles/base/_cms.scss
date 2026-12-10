@@ -166,6 +166,11 @@ html.is-cms {
             min-width: 20px;
             background: var(--tm-hig-fill);
             font-size: size(11);
+
+            &.is-attention {
+                background: var(--tm-cms-accent);
+                color: var(--tm-common-white);
+            }
         }
     }
 

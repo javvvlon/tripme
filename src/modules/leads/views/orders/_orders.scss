@@ -44,6 +44,12 @@
 
     &__person { min-width: 190px; }
 
+    &__scope {
+        display: flex;
+        gap: 8px;
+        margin: -4px 0 16px;
+    }
+
     &__filter { margin-left: auto; }
 
     &__empty {

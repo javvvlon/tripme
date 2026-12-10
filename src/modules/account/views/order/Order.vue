@@ -81,8 +81,11 @@
                             <span>{{ [service.kind, service.when].filter(Boolean).join(' · ') }}</span>
                         </div>
                         <div class="tm-my-order__service-price">
-                            <strong>{{ service.price }}</strong>
-                            <span v-if="service.uzs && !service.price.includes('сум')">≈ {{ sum(service.uzs) }}</span>
+                            <strong v-if="service.gift" class="tm-my-order__gift"><Icon name="gift" :size="14" />{{ t('account.order.gift') }}</strong>
+                            <template v-else>
+                                <strong>{{ service.price }}</strong>
+                                <span v-if="service.uzs && !service.price.includes('сум')">≈ {{ sum(service.uzs) }}</span>
+                            </template>
                         </div>
                     </li>
                 </ul>

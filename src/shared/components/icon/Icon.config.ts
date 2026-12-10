@@ -74,6 +74,8 @@ export const ICON_PATHS: Record<string, string> = {
   desktop: 'M3.5 5h17v11h-17zM9 20h6M12 16v4',
   tablet: 'M6 3h12v18H6zM11 18h2',
   mobile: 'M8 3h8v18H8zM11 18h2',
+  gift: 'M4 8h16v4H4zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5',
+  armchair: 'M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0zM5 18v2M19 18v2',
   sim: 'M7 3h7.5L18 6.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9.5 11h5a.75.75 0 0 1 .75.75v5a.75.75 0 0 1-.75.75h-5a.75.75 0 0 1-.75-.75v-5A.75.75 0 0 1 9.5 11zM12 11v6.5M8.75 14.25h6.5',
   'align-left': 'M4 6h16M4 10h9M4 14h16M4 18h9',
   'align-center': 'M4 6h16M7.5 10h9M4 14h16M7.5 18h9',

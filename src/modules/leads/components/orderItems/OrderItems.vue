@@ -19,7 +19,11 @@
                 <div class="tm-order-items__main">
                     <div class="tm-order-items__labels">
                         <span class="tm-order-items__kind-name">{{ t(`cms.orders.items.kinds.${item.kind}`) }}</span>
-                        <span v-if="item.tracked || item.inactive" class="tm-order-items__status" :class="`is-${item.status}`">
+                        <span v-if="item.gift" class="tm-order-items__status is-gift"><Icon name="gift" :size="12" />{{ t('cms.orders.gift.badge') }}</span>
+                        <span v-if="item.gift && !item.inactive" class="tm-order-items__status" :class="item.status === 'issued' ? 'is-issued' : 'is-requested'">
+                            {{ t(`cms.orders.gift.status.${item.status === 'issued' ? 'issued' : 'open'}`) }}
+                        </span>
+                        <span v-else-if="item.tracked || item.inactive" class="tm-order-items__status" :class="`is-${item.status}`">
                             {{ t(`cms.orders.items.status.${item.status}`) }}
                         </span>
                     </div>
@@ -28,6 +32,7 @@
                     <p v-if="item.meta" class="tm-order-items__meta">{{ item.meta }}</p>
                     <p v-if="item.when" class="tm-order-items__meta">{{ item.when }}</p>
                     <p v-if="item.note" class="tm-order-items__meta">{{ item.note }}</p>
+                    <p v-if="item.giftDue" class="tm-order-items__due">{{ t('cms.orders.gift.due') }}</p>
                     <p v-if="item.supplier_ref" class="tm-order-items__ref">
                         {{ t('cms.orders.items.ref', { ref: item.supplier_ref }) }}
                     </p>
@@ -50,7 +55,7 @@
                 </div>
 
                 <div v-if="item.price" class="tm-order-items__money">
-                    <p class="tm-order-items__price">{{ item.price }}</p>
+                    <p class="tm-order-items__price" :class="{ 'is-gift': item.gift }">{{ item.price }}</p>
                     <template v-if="item.foreign && !item.inactive">
                         <p v-if="item.uzs" class="tm-order-items__uzs">{{ item.uzs }}</p>
                         <p class="tm-order-items__rate" :class="{ 'is-missing': !item.fx_rate }">
@@ -95,7 +100,7 @@
             @confirm="saveIssue"
         >
             <label class="tm-order-items__file">
-                <span class="tm-order-items__file-label">{{ t('cms.orders.items.issueFile') }}</span>
+                <span class="tm-order-items__file-label">{{ issuingQr ? t('cms.orders.gift.issueQr') : t('cms.orders.items.issueFile') }}</span>
                 <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" @change="pickIssueFile">
             </label>
         </Modal>
@@ -117,7 +122,7 @@ const { t } = useI18n()
 
 const {
     rows, activeCount, confirming, refDraft, confirmingTitle,
-    serviceOpen, serviceItem, issuing, issuingTitle,
+    serviceOpen, serviceItem, issuing, issuingTitle, issuingQr,
     startConfirm, saveConfirm, addService, editService, saveService,
     startIssue, pickIssueFile, saveIssue, removeService, done,
 } = useOrderItems(props, emit)

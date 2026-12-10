@@ -1,6 +1,8 @@
 import { useEsimRepository } from '~/modules/esim/repositories'
+import { useLeadsRepository } from '~/modules/leads/repositories'
 import { ESIM_PURCHASE_STATUSES } from '~/modules/esim/contracts/esim'
 import type { IEsimPurchaseRow } from '~/modules/esim/contracts/esim'
+import type { LocationQueryRaw } from 'vue-router'
 
 /**
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
@@ -9,7 +11,36 @@ export const useEsimPurchases = () => {
   const { t } = useI18n()
   const { failed, saved } = useToast()
   const { purchases, retry } = useEsimRepository()
+  const { giftEsims } = useLeadsRepository()
   const { page, perPage, pageQuery, setPage, setPerPage, toFirst } = usePageQuery()
+  const route = useRoute()
+  const router = useRouter()
+
+  const view = computed({
+    get: () => (route.query.view === 'gifts' ? 'gifts' : 'purchases'),
+    set: (value: string) => {
+      const query: LocationQueryRaw = { ...route.query, view: value === 'gifts' ? 'gifts' : undefined }
+
+      delete query.page
+      void router.replace({ query })
+    },
+  })
+
+  const { data: giftData } = useAsyncData(
+    'cms:esim-gift-counts',
+    () => giftEsims('open', { page: 1, perPage: 10 }),
+    { default: () => null, watch: [view] },
+  )
+
+  const giftCounts = computed(() => ({
+    open: giftData.value?.counts.open ?? 0,
+    due: giftData.value?.counts.due ?? 0,
+  }))
+
+  const views = computed(() => [
+    { value: 'purchases', label: t('cms.esim.views.purchases') },
+    { value: 'gifts', label: t('cms.esim.views.gifts'), count: giftCounts.value.open, attention: giftCounts.value.due > 0 },
+  ])
 
   const query = ref('')
   const filter = ref('')
@@ -71,6 +102,6 @@ export const useEsimPurchases = () => {
 
   return {
     rows, status, query, filter, filterOptions, counts, retrying, issueAgain,
-    page, pages, total, perPage, setPage, setPerPage,
+    page, pages, total, perPage, setPage, setPerPage, view, views, giftCounts,
   }
 }

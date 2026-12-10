@@ -31,13 +31,20 @@ export const useOrders = () => {
   })
 
   const archived = computed(() => route.query.archived === '1')
+  const giftDue = computed(() => !archived.value && route.query.gift === 'due')
 
-  watch([debounced, filter, managerFilter, archived], toFirst)
+  watch([debounced, filter, managerFilter, archived, giftDue], toFirst)
 
   const { data, status, refresh } = useAsyncData(
     'cms:orders',
-    () => ordersPage({ q: debounced.value, status: filter.value, manager: managerFilter.value, archived: archived.value }, pageQuery.value),
-    { default: () => null, watch: [debounced, filter, managerFilter, archived, pageQuery] },
+    () => ordersPage({
+      q: debounced.value,
+      status: filter.value,
+      manager: managerFilter.value,
+      archived: archived.value,
+      gift: giftDue.value ? 'due' : undefined,
+    }, pageQuery.value),
+    { default: () => null, watch: [debounced, filter, managerFilter, archived, giftDue, pageQuery] },
   )
 
   const orders = computed<IOrderRaw[]>(() => data.value?.items ?? [])
@@ -85,6 +92,9 @@ export const useOrders = () => {
     if (timer) clearTimeout(timer)
   })
 
+  const router = useRouter()
+  const clearGift = () => router.replace({ query: { ...route.query, gift: undefined } })
+
   const removeOrder = async (order: IOrderRaw) => {
     const subject = [order.traveller_name, order.ref].filter(Boolean).join(' · ')
 
@@ -92,7 +102,7 @@ export const useOrders = () => {
   }
 
   return {
-    orders, status, error, query, filter, filterOptions, counts, refresh, archived, removing, removeOrder,
+    orders, status, error, query, filter, filterOptions, counts, refresh, archived, removing, removeOrder, giftDue, clearGift,
     elevated, me, tab, tabs, person, personOptions,
     page, pages, total, perPage, setPage, setPerPage,
   }

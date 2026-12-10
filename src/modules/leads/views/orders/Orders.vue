@@ -22,10 +22,14 @@
             <SelectMenu v-model="filter" :options="filterOptions" align="right" class="tm-cms-orders__filter" />
         </div>
 
+        <div v-if="giftDue" class="tm-cms-orders__scope">
+            <Chip active icon="close" @click="clearGift">{{ t('cms.orders.giftDue') }}</Chip>
+        </div>
+
         <EditorSkeleton v-if="status === 'pending' && !orders.length" variant="rows" />
 
         <p v-else-if="!orders?.length" class="tm-cms-orders__empty">
-            {{ archived ? t('cms.archive.empty') : query || filter ? t('cms.orders.noMatches') : t('cms.orders.empty') }}
+            {{ archived ? t('cms.archive.empty') : query || filter || giftDue ? t('cms.orders.noMatches') : t('cms.orders.empty') }}
         </p>
 
         <table v-else class="tm-cms-orders__table">
@@ -112,6 +116,7 @@ import SelectMenu from '~/shared/components/selectMenu/SelectMenu.vue'
 import Pagination from '~/shared/components/pagination/Pagination.vue'
 import PaymentBadge from '~/modules/finance/components/paymentBadge/PaymentBadge.vue'
 import Tabs from '~/shared/components/tabs/Tabs.vue'
+import Chip from '~/shared/components/chip/Chip.vue'
 import DeleteButton from '~/shared/components/deleteButton/DeleteButton.vue'
 import { useOrders } from './Orders.hooks'
 import type { IOrderRaw } from '~/modules/leads/contracts/leads'
@@ -120,7 +125,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const {
-  orders, status, query, filter, filterOptions, counts, archived, removing, removeOrder,
+  orders, status, query, filter, filterOptions, counts, archived, removing, removeOrder, giftDue, clearGift,
   elevated, me, tab, tabs, person, personOptions,
   page, pages, total, perPage, setPage, setPerPage,
 } = useOrders()

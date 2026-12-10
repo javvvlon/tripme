@@ -113,6 +113,21 @@
         &.is-issued { background: var(--tm-status-success-soft); color: var(--tm-status-success-ink); }
         &.is-rejected,
         &.is-cancelled { background: var(--tm-status-danger-soft); color: var(--tm-status-danger-dark); }
+        &.is-gift {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--tm-border-1);
+            background: var(--tm-badge-soft);
+            color: var(--tm-badge-ink);
+        }
+    }
+
+    &__due {
+        margin: 0;
+        color: var(--tm-status-danger-dark);
+        font-size: size(13);
+        font-weight: 600;
     }
 
     &__name {
@@ -233,5 +248,12 @@
         font-size: size(16);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
+
+        &.is-gift {
+            font-family: inherit;
+            color: var(--tm-ink-2);
+            font-size: size(14);
+            font-weight: 600;
+        }
     }
 }

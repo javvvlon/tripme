@@ -1,5 +1,6 @@
 import { toE164 } from '~/shared/helpers/phone'
 import type {
+  GiftEsimState, GiftTier, IGiftEsim, IGiftEsimCounts, IGiftOffer,
   ILeadDraft, ILeadEvent, ILeadManualDraft, ILeadRaw, ILeadRelated, ILeadSearchPlan, ILeadTrip, IOrderDocument, IOrderEvent, IOrderItemBody, IOrderRaw,
   IStaffMember, LeadSort, LeadStatus, ManagerFilter, OrderStatus, SortDirection,
 } from '../contracts/leads'
@@ -191,7 +192,7 @@ export const useLeadsRepository = () => {
   }
 
   const ordersPage = async (
-    query: { q?: string, status?: string, manager?: ManagerFilter, archived?: boolean },
+    query: { q?: string, status?: string, manager?: ManagerFilter, archived?: boolean, gift?: 'due' },
     paging: IPageQuery,
   ): Promise<IPageRaw<IOrderRaw, { all: number, live: number, mine?: number, free?: number }>> => {
     const params: Record<string, string> = { page: String(paging.page), per_page: String(paging.perPage) }
@@ -200,6 +201,7 @@ export const useLeadsRepository = () => {
     if (query.status) params.status = query.status
     if (query.manager && query.manager !== 'all') params.manager = query.manager
     if (query.archived) params.archived = '1'
+    if (query.gift) params.gift = query.gift
 
     const response = await http.call<IPageRaw<IOrderRaw, { all: number, live: number, mine?: number, free?: number }>>('Leads', 'orders', params)
 
@@ -293,6 +295,25 @@ export const useLeadsRepository = () => {
     return response.data
   }
 
+  const giftOffer = async (id: string): Promise<IGiftOffer> => {
+    const response = await http.call<IGiftOffer>('Leads', 'giftOffer', { id })
+
+    return response.data
+  }
+
+  const addGift = async (id: string, tier: GiftTier): Promise<IOrderRaw> => {
+    const response = await http.call<IOrderRaw>('Leads', 'addGift', { id }, { tier } as AnyObject)
+
+    return response.data
+  }
+
+  const giftEsims = async (state: GiftEsimState, paging: IPageQuery): Promise<IPageRaw<IGiftEsim, IGiftEsimCounts>> => {
+    const params = { state, page: String(paging.page), per_page: String(paging.perPage) }
+    const response = await http.call<IPageRaw<IGiftEsim, IGiftEsimCounts>>('Leads', 'giftEsims', params)
+
+    return response.data
+  }
+
   const removeDocument = async (id: string): Promise<void> => {
     await http.call<void>('Leads', 'removeDocument', { id })
   }
@@ -365,6 +386,6 @@ export const useLeadsRepository = () => {
     signing, saveSigningTravellers, saveSigningTerms, sendSigning, remindSigning, withdrawSigning,
     orders, ordersPage, ordersFor, createOrder, order, orderHistory, patchOrder, archiveOrder, restoreOrder, removeOrder, orderTravellers,
     orderDocuments, generateDocument, attachDocument, removeDocument, documentUrl, uploadContract, confirmItem,
-    addItem, updateItem, removeItem, issueItem,
+    addItem, updateItem, removeItem, issueItem, giftOffer, addGift, giftEsims,
   }
 }
