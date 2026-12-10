@@ -3418,13 +3418,11 @@
       "total": "Jami",
       "paid": "Toʻlangan",
       "due": "Toʻlash kerak",
-      "dueAt": "turoperator kursi boʻyicha, {date}",
       "upload": "Hujjat yuklash",
       "uploading": "Yuklanmoqda…",
       "uploaded": "Hujjat yuklandi — menejer uni koʻradi",
       "removeFile": "Faylni oʻchirish",
       "removeFileTitle": "Fayl oʻchirilsinmi?",
-      "dueAtCbu": "MB kursi + 2% boʻyicha, {date}",
       "uzum": {
         "title": "Onlayn karta orqali toʻlash",
         "lead": "Uzcard, Humo, Visa yoki Mastercard — Uzum Bankning himoyalangan sahifasida. Toʻlov darhol buyurtmada koʻrinadi, chek avtomatik keladi.",

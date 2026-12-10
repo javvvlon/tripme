@@ -29,11 +29,9 @@ export const useOrderWords = () => {
   }
 
   const price = (order: Pick<ICustomerOrder, 'price_amount' | 'price_currency'>): string => {
-    if (order.price_amount === null) return t('account.orders.priceLater')
+    if (order.price_amount === null || (order.price_currency && order.price_currency !== 'UZS')) return t('account.orders.priceLater')
 
-    const amount = order.price_amount.toLocaleString(locale.value, { maximumFractionDigits: 2 })
-
-    return `${amount} ${order.price_currency}`.trim()
+    return `${order.price_amount.toLocaleString(locale.value, { maximumFractionDigits: 0 })} ${t('cms.finance.sum')}`
   }
 
   return { day, moment, span, travellers, price }

@@ -83,8 +83,7 @@
                         <div class="tm-my-order__service-price">
                             <strong v-if="service.gift" class="tm-my-order__gift"><Icon name="gift" :size="14" />{{ t('account.order.gift') }}</strong>
                             <template v-else>
-                                <strong>{{ service.price }}</strong>
-                                <span v-if="service.uzs && !service.price.includes('сум')">≈ {{ sum(service.uzs) }}</span>
+                                <strong>{{ service.uzs !== null ? sum(service.uzs) : t('account.orders.priceLater') }}</strong>
                             </template>
                         </div>
                     </li>
@@ -97,7 +96,6 @@
                         <dt>
                             {{ t('account.order.due') }}
                             <small v-if="order.balance_due" class="tm-my-order__rate" :class="{ 'is-late': order.balance_due.overdue }">{{ t(order.balance_due.overdue ? 'account.order.dueLate' : 'account.order.dueBy', { date: dueDate(order.balance_due.date) }) }}</small>
-                            <small v-if="order.balance_uzs && order.rates_date" class="tm-my-order__rate">{{ t(order.rates_basis === 'cbu' ? 'account.order.dueAtCbu' : 'account.order.dueAt', { date: order.rates_date.split('-').reverse().join('.') }) }}</small>
                         </dt>
                         <dd>{{ sum(order.balance_uzs) }}</dd>
                     </div>

@@ -3418,13 +3418,11 @@
       "total": "Total",
       "paid": "Paid",
       "due": "Due",
-      "dueAt": "at the tour operator's rate of {date}",
       "upload": "Upload a document",
       "uploading": "Uploading…",
       "uploaded": "Uploaded — your manager will see it",
       "removeFile": "Delete file",
       "removeFileTitle": "Delete this file?",
-      "dueAtCbu": "at the Central Bank rate + 2% of {date}",
       "uzum": {
         "title": "Pay online by card",
         "lead": "Uzcard, Humo, Visa or Mastercard on Uzum Bank’s secure page. The payment shows in your order right away and the receipt arrives automatically.",
