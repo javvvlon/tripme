@@ -1735,7 +1735,7 @@
       "noSales": "Davrda toʻlangan buyurtmalar yoʻq",
       "unknown": "Koʻrsatilmagan",
       "noCategory": "Toifasiz",
-      "footnote": "Tushum — davrdagi bekor qilinmagan toʻlangan buyurtmalar, OʻzR MB kursi boʻyicha dollarda; soʻmdagi summa taxminiy. Marja buyurtmalarda tannarx paydo boʻlganda koʻrinadi.",
+      "footnote": "Tushum — davrdagi bekor qilinmagan toʻlangan buyurtmalar. Soʻmdagi summa taxminiy. Marja buyurtmalarda tannarx paydo boʻlganda koʻrinadi.",
       "views": {
         "overview": "Umumiy",
         "sales": "Savdo",
@@ -2821,6 +2821,22 @@
           "more": "va yana {n}"
         },
         "saved": "{key} saqlandi"
+      },
+      "errors": {
+        "titleRequired": "Nima qilish kerakligini yozing",
+        "statusUnknown": "Bunday vazifa holati yoʻq",
+        "priorityUnknown": "Bunday muhimlik darajasi yoʻq",
+        "dueFormat": "Muddatni 2026-10-31 koʻrinishida kiriting",
+        "parentMissing": "Asosiy vazifa topilmadi",
+        "parentSelf": "Vazifa oʻzining kichik vazifasi boʻla olmaydi",
+        "parentNested": "Kichik vazifaning oʻz kichik vazifalari boʻlmaydi",
+        "parentArchived": "Avval asosiy vazifani tiklang",
+        "hasSubtasks": "Kichik vazifalari bor vazifa kichik vazifa boʻla olmaydi",
+        "commentEmpty": "Izoh boʻsh",
+        "archived": "Avval vazifani arxivdan tiklang",
+        "assignForbidden": "Vazifani boshqa xodimga faqat rahbar biriktira oladi",
+        "assigneeInactive": "Faol xodimni tanlang",
+        "notFound": "Vazifa topilmadi"
       }
     },
     "hotels": {

@@ -2,7 +2,7 @@
  * @author Javlon Khalimjonov <khalimjanov2000@gmail.com>
  */
 export interface IApiFailure {
-  data?: { message?: string | string[] }
+  data?: { code?: string, message?: string | string[] }
   statusCode?: number
 }
 
@@ -76,6 +76,23 @@ const KNOWN: Array<[RegExp, string]> = [
   [/^The passport must stay valid \d+ months after the trip ends$/i, 'cms.errors.guards.passportShort'],
 ]
 
+const CODES: Record<string, string> = {
+  task_title_required: 'cms.tasks.errors.titleRequired',
+  task_status_unknown: 'cms.tasks.errors.statusUnknown',
+  task_priority_unknown: 'cms.tasks.errors.priorityUnknown',
+  task_due_format: 'cms.tasks.errors.dueFormat',
+  task_parent_missing: 'cms.tasks.errors.parentMissing',
+  task_parent_self: 'cms.tasks.errors.parentSelf',
+  task_parent_nested: 'cms.tasks.errors.parentNested',
+  task_parent_archived: 'cms.tasks.errors.parentArchived',
+  task_has_subtasks: 'cms.tasks.errors.hasSubtasks',
+  task_comment_empty: 'cms.tasks.errors.commentEmpty',
+  task_archived: 'cms.tasks.errors.archived',
+  task_assign_forbidden: 'cms.tasks.errors.assignForbidden',
+  task_assignee_inactive: 'cms.tasks.errors.assigneeInactive',
+  task_not_found: 'cms.tasks.errors.notFound',
+}
+
 const TRANSITION = /^An order cannot go from (\w+) to (\w+)$/i
 
 const first = (message: string | string[] | undefined): string =>
@@ -85,7 +102,12 @@ export function readFailure(
   error: unknown,
   translate: (key: string, params?: Record<string, unknown>) => string,
 ): string {
-  const message = first((error as IApiFailure)?.data?.message).trim()
+  const data = (error as IApiFailure)?.data
+  const coded = data?.code ? CODES[data.code] : undefined
+
+  if (coded) return translate(coded)
+
+  const message = first(data?.message).trim()
 
   if (!message) return translate('cms.errors.save')
 

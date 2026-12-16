@@ -1735,7 +1735,7 @@
       "noSales": "No paid orders in the period",
       "unknown": "Not set",
       "noCategory": "No category",
-      "footnote": "Revenue is the period’s paid orders without cancellations, in dollars at the Central Bank of Uzbekistan rate; the sum amount is approximate. Margin will appear once orders record their cost.",
+      "footnote": "Revenue is the period’s paid orders without cancellations. The sum amount is approximate. Margin will appear once orders record their cost.",
       "views": {
         "overview": "Overview",
         "sales": "Sales",
@@ -2821,6 +2821,22 @@
           "more": "and {n} more"
         },
         "saved": "{key} saved"
+      },
+      "errors": {
+        "titleRequired": "Write what needs to be done",
+        "statusUnknown": "Unknown status",
+        "priorityUnknown": "Unknown priority",
+        "dueFormat": "The due date must look like 2026-10-31",
+        "parentMissing": "Parent task not found",
+        "parentSelf": "A task cannot be its own parent",
+        "parentNested": "A subtask cannot have subtasks of its own",
+        "parentArchived": "Restore the parent task first",
+        "hasSubtasks": "A task with subtasks cannot become a subtask",
+        "commentEmpty": "The comment is empty",
+        "archived": "Restore the task before changing it",
+        "assignForbidden": "Only a manager can give a task to someone else",
+        "assigneeInactive": "Choose an active team member",
+        "notFound": "Task not found"
       }
     },
     "hotels": {
