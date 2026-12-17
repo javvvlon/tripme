@@ -2,6 +2,7 @@ import { useToursRepository } from '~/search_engine/repositories/tours.repositor
 import { useHotelLabels } from '~/shared/composables/useHotelLabels'
 import { earliestDeparture } from '~/shared/helpers/hot'
 import { useAuthSession } from '~/modules/auth/hooks/use-auth-session'
+import { useMessagesRepository } from '~/modules/messages/repositories/messages.repository'
 import { SearchCriteriaIntention } from '~/search_engine/intentions/search'
 import { SearchSort, isProductMode } from '~/search_engine/contracts/search'
 import type { Tour } from '~/search_engine/models/Tour'
@@ -139,6 +140,7 @@ async function withRetry<T>(task: () => Promise<T>): Promise<T> {
 export const useSearch = () => {
   const { search, stream, soonestDeparture } = useToursRepository()
   const { isStaff } = useAuthSession()
+  const { streamTicket } = useMessagesRepository()
 
   const criteria = useAppliedCriteria()
   const route = useRoute()
@@ -320,6 +322,25 @@ export const useSearch = () => {
 
     streaming.value = true
 
+    void staffPass().then((pass) => {
+      if (mine !== ticket) return
+
+      open(mine, forDate, pass)
+    })
+  }
+
+  const staffPass = async (): Promise<string | null> => {
+    if (!isStaff.value) return null
+
+    try {
+      return await streamTicket()
+    }
+    catch {
+      return null
+    }
+  }
+
+  const open = (mine: number, forDate: string, pass: string | null) => {
     stop = stream(
       request.value,
       (event) => {
@@ -344,6 +365,7 @@ export const useSearch = () => {
         if (received) finish(mine, forDate)
         else void fallback(mine, forDate)
       },
+      pass,
     )
   }
 

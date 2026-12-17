@@ -148,10 +148,13 @@ export const useToursRepository = () => {
     request: SearchRequest,
     onEvent: (event: SearchStreamEvent) => void,
     onError: (received: boolean) => void,
+    pass: string | null = null,
   ): (() => void) => {
     const params = new URLSearchParams(
       Object.entries(new SearchCriteriaIntention().toRequest(request)).map(([k, v]) => [k, String(v)]),
     )
+
+    if (pass) params.set('ticket', pass)
     const base = String(useRuntimeConfig().public.apiBase).replace(/\/+$/, '')
     const source = new EventSource(`${base}/search/offers/stream?${params.toString()}`)
 
